@@ -1,5 +1,6 @@
 """Component tests: payment, confirmation, and e-ticket rules with a real database, without HTTP (FR-09, FR-10)."""
 
+import re
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -136,3 +137,25 @@ def test_customer_can_book_the_seat_again_after_a_failed_payment(db, lina, fligh
     service.start_payment(db, lina, second, NOW)
     service.finish_payment(db, second, "SUCCESSFUL", NOW)
     assert state(db, second) == ("SUCCESSFUL", "CONFIRMED", "BOOKED", 1)
+
+
+def test_ticket_shows_the_passenger_the_flight_and_the_amount(db, lina, omar, booking_id):
+    service.start_payment(db, lina, booking_id, NOW)
+    with pytest.raises(bookings.NotFound):
+        service.get_ticket(db, lina, booking_id)
+    service.finish_payment(db, booking_id, "SUCCESSFUL", NOW)
+    ticket = dict(service.get_ticket(db, lina, booking_id))
+    assert re.fullmatch(r"TK-[A-Z0-9]{10}", ticket.pop("ticket_number"))
+    assert ticket == {
+        "passenger_name": "Lina",
+        "flight_number": "FB101",
+        "origin": "AMM",
+        "destination": "DXB",
+        "departure_time": "2027-01-16T10:00Z",
+        "arrival_time": "2027-01-16T13:00Z",
+        "seat_number": "1A",
+        "amount_fils": 120_500,
+        "issued_at": "2027-01-15T10:00:00Z",
+    }
+    with pytest.raises(bookings.NotFound):
+        service.get_ticket(db, omar, booking_id)
