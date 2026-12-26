@@ -49,6 +49,66 @@ async function showSeats(flightId) {
   $("booking").hidden = false;
 }
 
+function detail(name, value) {
+  return [element("dt", name), element("dd", value)];
+}
+
+function showBooking(booking) {
+  const pending = booking.status === "PENDING";
+  clearInterval(holdTimer);
+  $("booking-title").textContent = "Your booking";
+  $("booking-hint").textContent = "";
+  $("held-title").textContent = pending ? `Seat ${booking.seat_number} is held for you` : "Your hold has ended";
+  $("held-text").textContent = pending
+    ? "Payment will be added in the next version. The seat is released when the time ends."
+    : `The booking expired and seat ${booking.seat_number} was released.`;
+  $("held-details").replaceChildren(
+    ...detail("Flight", booking.flight_number),
+    ...detail("Route", `${booking.origin} to ${booking.destination}`),
+    ...detail("Departure (UTC)", shownTime(booking.departure_time)),
+    ...detail("Seat", booking.seat_number),
+    ...detail("Amount", `JOD ${booking.total}`),
+    ...detail("Status", pending ? "Pending" : "Expired"),
+  );
+  $("time-left").hidden = !pending;
+  $("seat-choice").hidden = true;
+  $("held").hidden = false;
+  if (pending) countDown(booking);
+}
+
+function countDown(booking) {
+  // The server sends the seconds left, so a wrong clock on the customer's device has no effect.
+  const end = Date.now() + Math.max(booking.seconds_left, 1) * 1000;
+  const tick = () => {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    $("time-left").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    if (left) return;
+    clearInterval(holdTimer);
+    // The server decides whether the hold has ended.
+    attempt(async () => showBooking(await api("GET", `/bookings/${booking.id}`)));
+  };
+  holdTimer = setInterval(tick, 1000);
+  tick();
+}
+
+async function bookSeat() {
+  $("book-seat").disabled = true;
+  try {
+    const body = { flight_id: seatFlight.flight_id, seat_id: selectedSeat.id };
+    showBooking(await api("POST", "/bookings", body));
+  } catch (error) {
+    // The seat was taken or the flight was closed, so the map on the page is old.
+    if (error.status === 409) await showSeats(seatFlight.flight_id);
+    throw error;
+  } finally {
+    $("book-seat").disabled = selectedSeat === null;
+  }
+}
+
+$("book-seat").onclick = () => attempt(bookSeat, (text) => { $("seat-error").textContent = text; });
+
+$("another-seat").onclick = () => attempt(() => showSeats(seatFlight.flight_id));
+
 $("back-to-results").onclick = () => {
   closeSeats();
   $("customer").hidden = false;

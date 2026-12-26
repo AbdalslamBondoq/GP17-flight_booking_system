@@ -81,6 +81,12 @@ button:disabled:not(.seat) { opacity: .5; cursor: not-allowed; }
 #seat-summary p { margin: 0; }
 #seat-error { flex-basis: 100%; order: -1; }
 #seat-error:empty { display: none; }
+#held { text-align: center; }
+#held .hint { margin: 0 0 16px; }
+#time-left { margin: 0 0 8px; font-size: 2.4rem; font-weight: 700; color: var(--blue-light); }
+#held-details { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 0 20px; text-align: left; }
+#held-details dt { color: var(--muted); }
+#held-details dd { margin: 0; text-align: right; }
 dialog { width: min(440px, calc(100% - 32px)); padding: 24px; color: var(--text); background: var(--panel);
   border: 1px solid var(--line); border-radius: 14px; }
 #flight-dialog { width: min(640px, calc(100% - 32px)); }
