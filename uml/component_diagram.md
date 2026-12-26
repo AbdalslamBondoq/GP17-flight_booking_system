@@ -40,6 +40,7 @@ flowchart TB
         subgraph Reservations["Booking Services"]
             Booking["Booking Management"]
             Seats["Seat Availability and Holding"]
+            Expiry["Seat Hold Expiry<br/>(background task)"]
             Cancellation["Cancellation and Refund Calculation"]
         end
 
@@ -73,6 +74,7 @@ flowchart TB
     Import -->|Request flight schedules and prices| Airline
 
     Booking -->|Acquire, confirm or release a seat hold| Seats
+    Expiry -->|Expire overdue holds every 30 seconds| Booking
     Booking -->|Process payment| Payment
     Booking -->|Issue ticket after confirmation| Ticket
     Booking -->|Record confirmation| Notification
@@ -104,6 +106,7 @@ flowchart TB
 | Airline Data Import | Reads flight schedules and prices from the simulated Airline Flight Data System and passes them to Flight Management, which validates and saves them. |
 | Flight Search | Finds flights by origin, destination, and date. Supports filtering and sorting results by price and time. |
 | Seat Availability and Holding | Displays seat availability, manages 10-minute holds, and releases seats when a hold expires or a booking is cancelled. |
+| Seat Hold Expiry | Runs in the background while the backend is running. Every 30 seconds it asks Booking Management to expire the pending bookings whose hold has ended and to release their seats. |
 | Booking Management | Creates pending bookings, retrieves the customer's own bookings, and coordinates payment, confirmation, ticket issuance, and cancellation. |
 | Simulated Payment Processing | Produces a simulated payment result, records the transaction, and processes eligible simulated refunds. |
 | E-ticket Generation | Generates a unique e-ticket for a confirmed booking and stores it in the database. |
