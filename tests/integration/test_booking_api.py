@@ -1,6 +1,8 @@
 """Integration tests: seat and booking endpoints with the database (FR-06, FR-07, FR-08)."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from threading import Barrier
 
 import pytest
 
@@ -86,3 +88,18 @@ def test_only_a_customer_can_view_seats_and_book(new_client, admin, manager, cus
 def test_customer_cannot_read_the_booking_of_another_customer(customer, new_customer, flight):
     booking = book(customer, flight, seat_map(customer, flight)["seats"][0]).json()
     assert new_customer("Omar").get(f"/api/bookings/{booking['id']}").status_code == 404
+
+
+def test_only_one_of_two_simultaneous_requests_gets_the_seat(db, new_customer, flight):
+    clients = [new_customer("Lina"), new_customer("Omar")]
+    # Each round uses another seat. The barrier makes both requests start together.
+    for seat in seat_map(clients[0], flight)["seats"][:4]:
+        barrier = Barrier(2)
+
+        def request(client, seat=seat, barrier=barrier):
+            barrier.wait()
+            return book(client, flight, seat).status_code
+
+        with ThreadPoolExecutor(2) as pool:
+            assert sorted(pool.map(request, clients)) == [201, 409]
+        assert db.execute("SELECT COUNT(*) FROM bookings WHERE seat_id = ?", (seat["id"],)).fetchone()[0] == 1
