@@ -81,10 +81,10 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Use Case Name | View Available Seats |
 | Primary Actor | Customer |
 | Description | Allows customers to view the available seats for a selected flight. |
-| Preconditions | The customer has selected a flight. |
+| Preconditions | The customer is logged in and has selected a flight from the search results. |
 | Trigger | The customer opens the seat selection page. |
-| Main Flow | 1. The customer selects a flight. 2. The system retrieves the seats associated with that flight. 3. The system checks their current availability. 4. The system displays available, held, and booked seats. |
-| Alternative Flow | If seat information cannot be retrieved, the system displays an error message. |
+| Main Flow | 1. The customer selects a flight. 2. The system retrieves the seats associated with that flight. 3. The system checks their current availability. 4. The system displays every seat with its number and status: available, held, or booked. |
+| Alternative Flow | If the flight has departed or been cancelled, the system displays a message that it can no longer be booked. If seat information cannot be retrieved, the system displays an error message. |
 | Postconditions | The customer can view the current seat availability. |
 
 ### UC-06: Select Seat
@@ -97,8 +97,8 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Allows a customer to select an available seat on a chosen flight. |
 | Preconditions | The customer has selected a flight and available seats are displayed. |
 | Trigger | The customer selects a seat. |
-| Main Flow | 1. The customer views available seats. 2. The customer selects a seat. 3. The system checks the seat's current availability. 4. The system allows the customer to proceed with booking. |
-| Alternative Flow | If the seat is no longer available, the system displays a message and asks the customer to select another seat. |
+| Main Flow | 1. The customer views available seats. 2. The customer selects a seat. 3. The system checks the seat's current availability. 4. The system displays the seat number and price and allows the customer to proceed with booking. |
+| Alternative Flow | A held or booked seat cannot be selected. If the seat is no longer available, the system displays a message, updates the seat map, and asks the customer to select another seat. |
 | Postconditions | A valid seat is selected for the booking process. |
 
 ### UC-07: Create Booking
