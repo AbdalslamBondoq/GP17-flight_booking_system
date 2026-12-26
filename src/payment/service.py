@@ -67,3 +67,9 @@ def finish_payment(db: sqlite3.Connection, booking_id: int, result: str, now: da
             db.execute("UPDATE bookings SET status = ? WHERE id = ?", (booking_status, booking_id))
             db.execute("UPDATE seats SET status = ? WHERE id = ?", (seat_status, booking["seat_id"]))
     return payment_status
+
+
+def pay(db: sqlite3.Connection, user_id: int, booking_id: int, result: str) -> str:
+    """FR-09. Pays for a booking. The payment service is simulated: it returns the result the customer selected."""
+    start_payment(db, user_id, booking_id)
+    return finish_payment(db, booking_id, result)
