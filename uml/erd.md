@@ -76,7 +76,6 @@ erDiagram
         int flight_id FK
         string seat_number
         string status
-        datetime hold_expires_at
     }
 
     BOOKING {
@@ -170,12 +169,13 @@ erDiagram
 - Deleting a flight that has no bookings also deletes its seats. Changing its aircraft creates its seats again.
 - The combination of `flight_id` and `seat_number` must be unique.
 - Seat status can be AVAILABLE, HELD, or BOOKED.
-- A temporary seat hold expires after 10 minutes if payment is not completed.
+- A HELD seat has one PENDING booking, which stores when the hold expires.
 
 ### BOOKING
 - Each booking belongs to one customer.
 - Each booking is associated with one flight and one seat.
 - Booking status can be PENDING, CONFIRMED, CANCELLED, EXPIRED, or COMPLETED.
+- `hold_expires_at` is 10 minutes after `created_at`. It is stored only in BOOKING, so the seat and the booking cannot have different expiry times.
 - A booking must not be confirmed if its temporary seat hold has expired.
 - The system must prevent multiple active bookings for the same seat on the same flight.
 
