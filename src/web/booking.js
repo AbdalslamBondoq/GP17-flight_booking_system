@@ -1,10 +1,16 @@
 "use strict";
 
-// Seat selection and booking page (FR-06, FR-07, FR-08). The shared functions are in app.js and search.js.
+// Seat selection, booking, payment, and e-ticket page (FR-06 to FR-10). The shared functions are in app.js and search.js.
 
 let seatFlight = null;
 let selectedSeat = null;
 let holdTimer = null;
+let heldBooking = null;
+
+const ENDED = {
+  CANCELLED: { label: "Cancelled", title: "The payment failed" },
+  EXPIRED: { label: "Expired", title: "Your hold has ended" },
+};
 
 function closeSeats() {
   clearInterval(holdTimer);
@@ -44,6 +50,7 @@ async function showSeats(flightId) {
   $("seat-error").textContent = "";
   $("book-seat").disabled = true;
   $("held").hidden = true;
+  $("ticket").hidden = true;
   $("seat-choice").hidden = false;
   $("customer").hidden = true;
   $("booking").hidden = false;
@@ -53,27 +60,79 @@ function detail(name, value) {
   return [element("dt", name), element("dd", value)];
 }
 
-function showBooking(booking) {
+function endText(booking, paymentStatus) {
+  if (booking.status === "CANCELLED") return `The booking was cancelled and seat ${booking.seat_number} was released.`;
+  const text = `The booking expired and seat ${booking.seat_number} was released.`;
+  return paymentStatus === "REFUNDED" ? `${text} Your payment arrived too late and was refunded.` : text;
+}
+
+function showBooking(booking, paymentStatus) {
   const pending = booking.status === "PENDING";
   clearInterval(holdTimer);
+  heldBooking = booking;
   $("booking-title").textContent = "Your booking";
   $("booking-hint").textContent = "";
-  $("held-title").textContent = pending ? `Seat ${booking.seat_number} is held for you` : "Your hold has ended";
+  $("held-title").textContent = pending ? `Seat ${booking.seat_number} is held for you` : ENDED[booking.status].title;
   $("held-text").textContent = pending
-    ? "Payment will be added in the next version. The seat is released when the time ends."
-    : `The booking expired and seat ${booking.seat_number} was released.`;
+    ? "Pay before the time ends to confirm your booking." : endText(booking, paymentStatus);
   $("held-details").replaceChildren(
     ...detail("Flight", booking.flight_number),
     ...detail("Route", `${booking.origin} to ${booking.destination}`),
     ...detail("Departure (UTC)", shownTime(booking.departure_time)),
     ...detail("Seat", booking.seat_number),
     ...detail("Amount", `JOD ${booking.total}`),
-    ...detail("Status", pending ? "Pending" : "Expired"),
+    ...detail("Status", pending ? "Pending" : ENDED[booking.status].label),
   );
   $("time-left").hidden = !pending;
+  $("payment-form").hidden = !pending;
+  $("payment-form").reset();
+  $("payment-error").textContent = "";
+  $("pay").textContent = `Pay JOD ${booking.total}`;
   $("seat-choice").hidden = true;
   $("held").hidden = false;
   if (pending) countDown(booking);
+}
+
+function showTicket(ticket) {
+  clearInterval(holdTimer);
+  $("booking-title").textContent = "Your booking is confirmed";
+  $("booking-hint").textContent = `Your payment of JOD ${ticket.amount_paid} was successful.`;
+  $("ticket-number").textContent = ticket.ticket_number;
+  $("ticket-details").replaceChildren(
+    ...detail("Passenger", ticket.passenger_name),
+    ...detail("Flight", ticket.flight_number),
+    ...detail("Route", `${ticket.origin} to ${ticket.destination}`),
+    ...detail("Departure (UTC)", shownTime(ticket.departure_time)),
+    ...detail("Arrival (UTC)", shownTime(ticket.arrival_time)),
+    ...detail("Seat", ticket.seat_number),
+    ...detail("Amount paid", `JOD ${ticket.amount_paid}`),
+    ...detail("Issued (UTC)", shownTime(ticket.issued_at)),
+  );
+  $("seat-choice").hidden = true;
+  $("held").hidden = true;
+  $("ticket").hidden = false;
+}
+
+// Shows the state that the server has now, for example after the hold ended or an answer was lost.
+async function refreshBooking() {
+  const booking = await api("GET", `/bookings/${heldBooking.id}`);
+  if (booking.status === "CONFIRMED") showTicket(await api("GET", `/bookings/${booking.id}/ticket`));
+  else showBooking(booking);
+}
+
+async function pay() {
+  $("pay").disabled = true;
+  try {
+    const result = new FormData($("payment-form")).get("result");
+    const payment = await api("POST", "/payments", { booking_id: heldBooking.id, result });
+    if (payment.ticket) showTicket(payment.ticket);
+    else showBooking(payment.booking, payment.status);
+  } catch (error) {
+    await refreshBooking();
+    throw error;
+  } finally {
+    $("pay").disabled = false;
+  }
 }
 
 function countDown(booking) {
@@ -85,7 +144,7 @@ function countDown(booking) {
     if (left) return;
     clearInterval(holdTimer);
     // The server decides whether the hold has ended.
-    attempt(async () => showBooking(await api("GET", `/bookings/${booking.id}`)));
+    attempt(refreshBooking);
   };
   holdTimer = setInterval(tick, 1000);
   tick();
@@ -106,6 +165,11 @@ async function bookSeat() {
 }
 
 $("book-seat").onclick = () => attempt(bookSeat, (text) => { $("seat-error").textContent = text; });
+
+$("payment-form").onsubmit = (event) => {
+  event.preventDefault();
+  attempt(pay, (text) => { $("payment-error").textContent = text; });
+};
 
 $("another-seat").onclick = () => attempt(() => showSeats(seatFlight.flight_id));
 
