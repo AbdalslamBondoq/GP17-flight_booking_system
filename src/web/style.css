@@ -58,6 +58,7 @@ td .actions { flex-wrap: nowrap; }
 .route b, .price b { font-size: 1.25rem; }
 .route > :nth-child(2) { text-align: center; }
 .price { text-align: right; }
+.price button { margin-top: 8px; }
 .flight small.off { color: #ff9a9a; }
 #legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 16px; padding: 0; list-style: none; color: var(--muted); }
 #legend li { display: flex; gap: 8px; align-items: center; }

@@ -46,7 +46,8 @@ function flightCard(flight) {
     block("route", stop(flight.departure_time, flight.origin, flight.origin_city), element("small", duration),
       stop(flight.arrival_time, flight.destination, flight.destination_city)),
     block("price", element("b", `JOD ${flight.price}`),
-      element("small", seats ? `Available seats: ${seats}` : "Full", seats ? "" : "off")),
+      element("small", seats ? `Available seats: ${seats}` : "Full", seats ? "" : "off"),
+      button("View seats", () => showSeats(flight.id))),
   );
   return card;
 }
