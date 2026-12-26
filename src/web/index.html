@@ -96,6 +96,16 @@
         <p id="time-left" role="timer"></p>
         <p id="held-text" class="hint"></p>
         <dl id="held-details"></dl>
+        <form id="payment-form">
+          <fieldset>
+            <legend>Simulated payment</legend>
+            <p>No real money is paid and no card details are needed. Choose the result to simulate.</p>
+            <label><input type="radio" name="result" value="SUCCESSFUL" checked> Successful payment</label>
+            <label><input type="radio" name="result" value="FAILED"> Failed payment</label>
+          </fieldset>
+          <p id="payment-error" class="error" role="alert"></p>
+          <button id="pay"></button>
+        </form>
         <button id="another-seat" class="secondary">Choose another seat</button>
       </div>
     </section>
