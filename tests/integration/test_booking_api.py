@@ -1,10 +1,14 @@
 """Integration tests: seat and booking endpoints with the database (FR-06, FR-07, FR-08)."""
 
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from threading import Barrier
 
 import pytest
+from fastapi.testclient import TestClient
+
+from src.main import create_app
 
 TRAVEL_DATE = str(datetime.now(timezone.utc).date() + timedelta(days=30))
 
@@ -103,3 +107,33 @@ def test_only_one_of_two_simultaneous_requests_gets_the_seat(db, new_customer, f
         with ThreadPoolExecutor(2) as pool:
             assert sorted(pool.map(request, clients)) == [201, 409]
         assert db.execute("SELECT COUNT(*) FROM bookings WHERE seat_id = ?", (seat["id"],)).fetchone()[0] == 1
+
+
+def end_holds(db):
+    with db:
+        db.execute("UPDATE bookings SET hold_expires_at = '2020-01-01T00:00:00Z'")
+
+
+def test_search_counts_a_seat_again_after_its_hold_ends(db, customer, flight):
+    search = {"origin_id": flight["origin_id"], "destination_id": flight["destination_id"], "travel_date": TRAVEL_DATE}
+
+    def available():
+        return customer.get("/api/search/flights", params=search).json()["flights"][0]["available_seats"]
+
+    booking = book(customer, flight, seat_map(customer, flight)["seats"][0]).json()
+    assert available() == 11
+    end_holds(db)
+    assert available() == 12
+    assert customer.get(f"/api/bookings/{booking['id']}").json()["status"] == "EXPIRED"
+
+
+def test_background_task_expires_holds_without_a_request(db, db_path, customer, flight):
+    assert book(customer, flight, seat_map(customer, flight)["seats"][0]).status_code == 201
+    end_holds(db)
+    # The task runs only while the application is running, which starts with this block.
+    with TestClient(create_app(db_path)):
+        deadline = time.monotonic() + 5
+        while db.execute("SELECT status FROM bookings").fetchone()["status"] == "PENDING":
+            assert time.monotonic() < deadline, "The hold was not expired."
+            time.sleep(0.05)
+    assert db.execute("SELECT COUNT(*) FROM seats WHERE status = 'HELD'").fetchone()[0] == 0
