@@ -67,3 +67,27 @@ def test_customer_pays_and_receives_the_ticket(seats_page):
     expect(page.locator("#ticket-number")).to_have_text(re.compile(r"^TK-[A-Z0-9]{10}$"))
     for text in ("Lina", "FB101", "AMM to DXB", "1A", "JOD 120.500"):
         expect(page.locator("#ticket-details")).to_contain_text(text)
+
+
+def test_page_shows_the_ticket_when_the_answer_was_lost(seats_page):
+    page, expect = seats_page, playwright_api.expect
+
+    def lose_answer(route):
+        route.fetch()
+        route.abort()
+
+    book(page, "1A")
+    page.route("**/api/payments", lose_answer)
+    page.get_by_role("button", name="Pay JOD 120.500").click()
+    expect(page.locator("#ticket-number")).to_be_visible()
+
+
+def test_page_shows_that_the_hold_ended_before_the_payment(db, seats_page):
+    page, expect = seats_page, playwright_api.expect
+    book(page, "1A")
+    expect(page.locator("#held-title")).to_have_text("Seat 1A is held for you")
+    with db:
+        db.execute("UPDATE bookings SET hold_expires_at = '2020-01-01T00:00:00Z'")
+    page.get_by_role("button", name="Pay JOD 120.500").click()
+    expect(page.locator("#held-title")).to_have_text("Your hold has ended")
+    expect(page.locator("#payment-form")).to_be_hidden()
