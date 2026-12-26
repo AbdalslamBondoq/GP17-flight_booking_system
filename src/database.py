@@ -87,6 +87,13 @@ CREATE TABLE IF NOT EXISTS payments (
     status       TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SUCCESSFUL', 'FAILED', 'REFUNDED')),
     payment_date TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS tickets (
+    id            INTEGER PRIMARY KEY,
+    booking_id    INTEGER NOT NULL UNIQUE REFERENCES bookings (id),
+    ticket_number TEXT NOT NULL UNIQUE,
+    issued_at     TEXT NOT NULL
+);
 """
 
 
