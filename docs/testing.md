@@ -61,7 +61,7 @@ This document describes how the system is tested and records the test results fo
 | v0.2.0 | 52 | 52 | 0 | 4 unit, 10 component, 38 integration, including the 22 tests of v0.1.0. The administration pages were also checked in Chrome at widths from 360 px to 1920 px. |
 | v0.3.0 | 75 | 75 | 0 | 4 unit, 20 component, 50 integration, 1 system, including the 52 tests of v0.2.0. In the system test, 1,000 flights with 150 seats each, all on one route and date, were displayed in Chrome 0.3 seconds after submitting the search (NFR-02). The search page was also checked at widths from 360 px to 1920 px. |
 | v0.4.0 | 97 | 97 | 0 | 4 unit, 33 component, 58 integration, 2 system, including the 75 tests of v0.3.0. One integration test sends two simultaneous requests for the same seat four times, and only one request obtains the hold each time. The seat map and booking pages were also checked in Chrome at 360 px and 1280 px. |
-| v0.5.0 | - | - | - | Not yet implemented |
+| v0.5.0 | 125 | 125 | 0 | 5 unit, 47 component, 68 integration, 5 system, including the 97 tests of v0.4.0. One integration test sends two simultaneous payments for the same booking four times, and only one is accepted each time. The payment and e-ticket pages were also checked in Chrome at 360 px and 1280 px. |
 | v0.6.0 | - | - | - | Not yet implemented |
 | v1.0.0 | - | - | - | Not yet implemented |
 
