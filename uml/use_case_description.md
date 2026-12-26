@@ -111,8 +111,8 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Creates a pending booking for a selected flight and seat. |
 | Preconditions | The customer is logged in and has selected an available seat. |
 | Trigger | The customer confirms the booking request. |
-| Main Flow | 1. The customer confirms the selected flight and seat. 2. The system verifies that the seat is still available. 3. The system creates a pending booking. 4. The system records the booking details. 5. The system holds the selected seat for 10 minutes. 6. The system displays the booking status and payment option. |
-| Alternative Flow | If the seat is unavailable, the system rejects the booking request and asks the customer to select another seat. |
+| Main Flow | 1. The customer confirms the selected flight and seat. 2. The system verifies that the flight can be booked and the seat is still available. 3. In the same database transaction, the system creates a pending booking with the current flight price and holds the seat for 10 minutes. 4. The system displays the booking details, the amount, and the time left on the hold. |
+| Alternative Flow | If the seat is unavailable, the system rejects the booking request and asks the customer to select another seat. If the flight has departed or been cancelled, or the customer already has 4 pending bookings on this flight, the system rejects the request with a message. |
 | Postconditions | A pending booking is created and the selected seat is temporarily held. |
 
 ### UC-08: Hold Seat for 10 Minutes
@@ -126,7 +126,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Preconditions | A valid pending booking has been created and the seat is available. |
 | Trigger | The system creates a pending booking. |
 | Main Flow | 1. The system marks the selected seat as held. 2. The system records the hold expiration time. 3. The system allows the customer to complete payment within 10 minutes. 4. If payment is completed successfully while the hold is active, the booking can be confirmed. |
-| Alternative Flow | If the 10-minute period expires before successful payment, the system expires the pending booking and releases the seat. |
+| Alternative Flow | If the 10-minute period expires before successful payment, the system marks the booking as EXPIRED and the seat as AVAILABLE in one transaction. A late payment cannot confirm the booking. |
 | Postconditions | The seat remains held until payment succeeds or the hold expires. |
 
 ### UC-09: Complete Simulated Payment
