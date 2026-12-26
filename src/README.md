@@ -9,7 +9,7 @@ Planned modules (see `docs/incremental_development_plan.md`):
 | `auth` | v0.1.0 (implemented) | Registration, login/logout, password hashing, roles, administrator accounts |
 | `flights` | v0.2.0 (implemented) | Flight, airport, and aircraft administration, seat creation, and the airline data import |
 | `search` | v0.3.0 (implemented) | Flight search, filtering, and sorting |
-| `booking` | v0.4.0 | Seat availability, pending bookings, and 10-minute seat holds |
+| `booking` | v0.4.0 (implemented) | Seat availability, pending bookings, 10-minute seat holds, and the background task that ends them |
 | `payment` | v0.5.0 | Simulated payment, booking confirmation, and e-tickets |
 | `bookings_mgmt`, `notifications` | v0.6.0 | My Bookings, cancellation, refunds, and confirmation notifications |
 
@@ -31,6 +31,8 @@ uvicorn --factory src.main:create_app
 To manage flights, log in as the System Manager, create an administrator account, and log in with that account.
 
 To search for flights, sign up as a customer and log in.
+
+To book a seat, select **View seats** on a flight in the search results, choose an available seat, and select **Book seat**. The seat is held for 10 minutes. Payment is added in v0.5.0.
 
 | Environment variable | Purpose |
 |---|---|

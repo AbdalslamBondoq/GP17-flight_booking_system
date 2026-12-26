@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 from ..auth.access import Database, require_role
 from ..auth.service import CUSTOMER
+from ..booking.service import expire_holds
 from ..flights.models import price_in_jod
 from ..flights.service import list_airports
 from . import service
@@ -63,6 +64,8 @@ def airport_options(db: Database) -> list[AirportOption]:
 
 @router.get("/flights")
 def search_flights(search: Annotated[FlightSearch, Query()], db: Database) -> SearchResult:
+    # A seat whose hold has ended must be counted as available.
+    expire_holds(db)
     try:
         flights, message = service.find_flights(db, search)
     except service.InvalidSearch as error:

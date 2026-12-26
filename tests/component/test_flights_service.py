@@ -4,6 +4,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from src.auth import service as accounts
+from src.booking import service as booking
 from src.flights import service
 from src.flights.models import AircraftInput, AirportInput, FlightChanges, NewFlight
 
@@ -67,11 +69,15 @@ def test_deleting_a_flight_deletes_its_seats(db, flight_data):
     assert seats(db, flight["id"]) == []
 
 
-def test_flight_with_a_booked_seat_can_only_be_cancelled(db, flight_data):
+@pytest.mark.parametrize("status", ["PENDING", "EXPIRED"])
+def test_flight_with_a_booking_can_only_be_cancelled(db, flight_data, status):
     details, large = flight_data
     flight_id = service.create_flight(db, NewFlight(**details))["id"]
+    customer = accounts.register_customer(db, "Lina", "lina@example.com", "test-password-1")["id"]
+    seat = db.execute("SELECT id FROM seats WHERE flight_id = ?", (flight_id,)).fetchone()["id"]
+    booking.create_booking(db, customer, flight_id, seat, DEPARTURE - timedelta(days=1))
     with db:
-        db.execute("UPDATE seats SET status = 'BOOKED' WHERE flight_id = ? AND seat_number = '1A'", (flight_id,))
+        db.execute("UPDATE bookings SET status = ?", (status,))
     with pytest.raises(service.RuleBroken, match="cannot be deleted"):
         service.delete_flight(db, flight_id)
     with pytest.raises(service.RuleBroken, match="aircraft cannot be changed"):

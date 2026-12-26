@@ -58,7 +58,35 @@ td .actions { flex-wrap: nowrap; }
 .route b, .price b { font-size: 1.25rem; }
 .route > :nth-child(2) { text-align: center; }
 .price { text-align: right; }
+.price button { margin-top: 8px; }
 .flight small.off { color: #ff9a9a; }
+#legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 16px; padding: 0; list-style: none; color: var(--muted); }
+#legend li { display: flex; gap: 8px; align-items: center; }
+#legend .seat { width: 22px; height: 22px; }
+#seats { display: grid; grid-template-columns: repeat(3, 1fr) 20px repeat(3, 1fr); gap: 8px; max-width: 440px;
+  margin: 0 auto; padding: 20px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+/* Rows have six seats. The fourth seat starts after the aisle. */
+#seats .seat:nth-child(6n + 1) { grid-column: 1; }
+#seats .seat:nth-child(6n + 4) { grid-column: 5; }
+.seat { height: 44px; padding: 0; border: 1px solid #5b7199; border-radius: 8px; }
+.seat.available { background: var(--field); }
+.seat.available:hover { background: #1a2a4a; }
+.seat.held { color: #f5c26b; background: #3a2c10; border-color: #8a6a2a; }
+.seat.booked { color: #ff9a9a; background: #3a1720; border-color: #8a3f4d; }
+.seat:disabled { cursor: not-allowed; }
+.seat.available[aria-pressed="true"] { background: var(--blue); border-color: var(--blue-light); }
+button:disabled:not(.seat) { opacity: .5; cursor: not-allowed; }
+#seat-summary { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  justify-content: space-between; max-width: 440px; margin: 0 auto; padding: 14px 0; background: var(--page); }
+#seat-summary p { margin: 0; }
+#seat-error { flex-basis: 100%; order: -1; }
+#seat-error:empty { display: none; }
+#held { text-align: center; }
+#held .hint { margin: 0 0 16px; }
+#time-left { margin: 0 0 8px; font-size: 2.4rem; font-weight: 700; color: var(--blue-light); }
+#held-details { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 0 20px; text-align: left; }
+#held-details dt { color: var(--muted); }
+#held-details dd { margin: 0; text-align: right; }
 dialog { width: min(440px, calc(100% - 32px)); padding: 24px; color: var(--text); background: var(--panel);
   border: 1px solid var(--line); border-radius: 14px; }
 #flight-dialog { width: min(640px, calc(100% - 32px)); }

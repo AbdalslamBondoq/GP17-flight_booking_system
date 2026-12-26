@@ -159,8 +159,9 @@ def _create_seats(db: sqlite3.Connection, flight_id: int, aircraft_id: int) -> N
     )
 
 
-def _has_taken_seats(db: sqlite3.Connection, flight_id: int) -> bool:
-    query = "SELECT 1 FROM seats WHERE flight_id = ? AND status <> 'AVAILABLE'"
+def _has_bookings(db: sqlite3.Connection, flight_id: int) -> bool:
+    """Cancelled and expired bookings count too, so that booking records are never lost."""
+    query = "SELECT 1 FROM bookings WHERE flight_id = ?"
     return db.execute(query, (flight_id,)).fetchone() is not None
 
 
@@ -192,7 +193,7 @@ def update_flight(db: sqlite3.Connection, flight_id: int, flight: FlightChanges)
     values = _flight_values(flight)
     with _change(db, duplicate=FLIGHT_DUPLICATE, reference=FLIGHT_REFERENCE):
         new_aircraft = _get(db, "flights", flight_id)["aircraft_id"] != flight.aircraft_id
-        if new_aircraft and _has_taken_seats(db, flight_id):
+        if new_aircraft and _has_bookings(db, flight_id):
             raise RuleBroken("This flight has bookings, so its aircraft cannot be changed.")
         db.execute(
             """UPDATE flights SET flight_number = ?, origin_id = ?, destination_id = ?, aircraft_id = ?,
@@ -209,6 +210,6 @@ def update_flight(db: sqlite3.Connection, flight_id: int, flight: FlightChanges)
 def delete_flight(db: sqlite3.Connection, flight_id: int) -> None:
     with _change(db):
         _get(db, "flights", flight_id)
-        if _has_taken_seats(db, flight_id):
+        if _has_bookings(db, flight_id):
             raise RuleBroken("This flight has bookings and cannot be deleted. Set its status to CANCELLED instead.")
         db.execute("DELETE FROM flights WHERE id = ?", (flight_id,))

@@ -54,13 +54,30 @@ CREATE TABLE IF NOT EXISTS flights (
 );
 
 CREATE TABLE IF NOT EXISTS seats (
-    id              INTEGER PRIMARY KEY,
-    flight_id       INTEGER NOT NULL REFERENCES flights (id) ON DELETE CASCADE,
-    seat_number     TEXT NOT NULL,
-    status          TEXT NOT NULL DEFAULT 'AVAILABLE' CHECK (status IN ('AVAILABLE', 'HELD', 'BOOKED')),
-    hold_expires_at TEXT,
+    id          INTEGER PRIMARY KEY,
+    flight_id   INTEGER NOT NULL REFERENCES flights (id) ON DELETE CASCADE,
+    seat_number TEXT NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'AVAILABLE' CHECK (status IN ('AVAILABLE', 'HELD', 'BOOKED')),
     UNIQUE (flight_id, seat_number)
 );
+
+-- total_fils is the flight price when the booking was created.
+CREATE TABLE IF NOT EXISTS bookings (
+    id              INTEGER PRIMARY KEY,
+    user_id         INTEGER NOT NULL REFERENCES users (id),
+    flight_id       INTEGER NOT NULL REFERENCES flights (id),
+    seat_id         INTEGER NOT NULL REFERENCES seats (id),
+    created_at      TEXT NOT NULL,
+    hold_expires_at TEXT NOT NULL,
+    status          TEXT NOT NULL DEFAULT 'PENDING'
+                    CHECK (status IN ('PENDING', 'CONFIRMED', 'CANCELLED', 'EXPIRED', 'COMPLETED')),
+    total_fils      INTEGER NOT NULL CHECK (total_fils > 0),
+    refund_fils     INTEGER
+);
+
+-- A seat can have many past bookings, but only one active booking (FR-08).
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_booking_per_seat
+    ON bookings (seat_id) WHERE status IN ('PENDING', 'CONFIRMED', 'COMPLETED');
 """
 
 

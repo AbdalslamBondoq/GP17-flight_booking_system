@@ -72,6 +72,34 @@
       </div>
     </section>
 
+    <section id="booking" hidden>
+      <div class="title">
+        <h1 id="booking-title"></h1>
+        <button id="back-to-results" class="secondary">Back to results</button>
+      </div>
+      <p id="booking-hint" class="hint"></p>
+      <div id="seat-choice">
+        <ul id="legend">
+          <li><span class="seat available"></span>Available</li>
+          <li><span class="seat held"></span>Held</li>
+          <li><span class="seat booked"></span>Booked</li>
+        </ul>
+        <div id="seats" role="group" aria-label="Seats"></div>
+        <div id="seat-summary">
+          <p id="seat-text" role="status"></p>
+          <p id="seat-error" class="error" role="alert"></p>
+          <button id="book-seat">Book seat</button>
+        </div>
+      </div>
+      <div id="held" class="card" hidden>
+        <h2 id="held-title"></h2>
+        <p id="time-left" role="timer"></p>
+        <p id="held-text" class="hint"></p>
+        <dl id="held-details"></dl>
+        <button id="another-seat" class="secondary">Choose another seat</button>
+      </div>
+    </section>
+
     <section id="admin" hidden>
       <nav id="admin-nav" aria-label="Flight administration">
         <button class="secondary" data-section="flights">Flights</button>
@@ -188,5 +216,6 @@
   <script src="app.js"></script>
   <script src="admin.js"></script>
   <script src="search.js"></script>
+  <script src="booking.js"></script>
 </body>
 </html>
