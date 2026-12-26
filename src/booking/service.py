@@ -9,10 +9,12 @@ from datetime import datetime, timedelta, timezone
 from ..flights.service import utc_text
 
 HOLD_TIME = timedelta(minutes=10)
+MAX_PENDING = 4
 
 FLIGHT_CLOSED = "This flight can no longer be booked."
 SEAT_UNKNOWN = "The selected seat does not exist on this flight."
 SEAT_TAKEN = "This seat is no longer available. Select another seat."
+TOO_MANY_HOLDS = f"You can hold up to {MAX_PENDING} seats on a flight at the same time."
 
 FLIGHT_QUERY = """
 SELECT flights.id, flights.flight_number, flights.departure_time, flights.arrival_time,
@@ -72,6 +74,9 @@ def create_booking(
         seat = db.execute("SELECT status FROM seats WHERE id = ? AND flight_id = ?", (seat_id, flight_id)).fetchone()
         if seat is None:
             raise BookingRefused(SEAT_UNKNOWN)
+        query = "SELECT COUNT(*) FROM bookings WHERE user_id = ? AND flight_id = ? AND status = 'PENDING'"
+        if db.execute(query, (user_id, flight_id)).fetchone()[0] >= MAX_PENDING:
+            raise BookingRefused(TOO_MANY_HOLDS)
         if seat["status"] != "AVAILABLE":
             raise BookingRefused(SEAT_TAKEN)
         cursor = db.execute(
