@@ -39,7 +39,7 @@ sequenceDiagram
 
         par Customer payment attempt
             C->>UI: Confirm payment
-            UI->>API: POST /payments (bookingId)
+            UI->>API: POST /payments (bookingId, simulated result)
             API->>BM: Pay for booking
             BM->>SH: Verify booking is PENDING and hold is active
             SH->>D: Read booking and hold status
@@ -48,14 +48,14 @@ sequenceDiagram
 
             alt Hold is still active
                 BM->>PP: Process simulated payment
-                PP->>D: Save payment with status SUCCESSFUL or FAILED
+                PP->>D: Save payment with status PENDING
                 PP-->>BM: Payment result
 
                 alt Payment successful and hold is still valid
                     BM->>SH: Confirm hold
-                    SH->>D: In one transaction: booking CONFIRMED, seat BOOKED
+                    SH->>D: In one transaction with the ticket: payment SUCCESSFUL, booking CONFIRMED, seat BOOKED
                     BM->>T: Generate e-ticket
-                    T->>D: Save ticket
+                    T->>D: Save ticket in the same transaction
                     BM->>N: Record booking confirmation
                     N->>D: Save notification
                     BM-->>API: Booking confirmed + e-ticket
@@ -64,14 +64,14 @@ sequenceDiagram
 
                 else Payment failed
                     BM->>SH: Release seat
-                    SH->>D: Mark booking CANCELLED and release seat
+                    SH->>D: In one transaction: payment FAILED, booking CANCELLED, seat released
                     BM-->>API: Payment failed
                     API-->>UI: Payment failed
                     UI-->>C: Display payment failure message
 
                 else Hold expired during payment processing
                     BM->>SH: Expire booking
-                    SH->>D: Mark booking EXPIRED and release seat
+                    SH->>D: In one transaction: payment REFUNDED if it succeeded, booking EXPIRED, seat released
                     BM-->>API: Booking expired
                     API-->>UI: Booking expired
                     UI-->>C: Display expiration message
@@ -111,7 +111,7 @@ sequenceDiagram
 | 5. Payment | The customer confirms payment through the simulated payment service. |
 | 6. Payment Verification | The backend verifies the payment result and checks that the seat hold is still valid. |
 | 7. Confirm Booking | If payment succeeds within the hold period, the backend confirms the booking and marks the seat as booked. |
-| 8. Generate E-ticket | The system generates an e-ticket after successful payment and booking confirmation. |
+| 8. Generate E-ticket | The system generates the e-ticket in the same transaction that confirms the booking. |
 | 9. Notification | The system records a simulated booking confirmation notification. |
 | 10. Release Seat | If payment fails or the hold expires, the system releases the seat. |
 
@@ -141,7 +141,7 @@ sequenceDiagram
 ### 4.4 Payment Processing During Expiration
 
 - The backend checks the seat hold again before confirming the booking.
-- If the hold has expired, the booking cannot be confirmed.
+- If the hold has expired, the booking cannot be confirmed. A simulated payment that had succeeded is marked as REFUNDED.
 - No e-ticket is generated for an expired booking.
 
 ## 5. Important Business Rules

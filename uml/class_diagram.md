@@ -225,7 +225,7 @@ classDiagram
    
 5. If payment fails or the 10-minute hold expires, the booking is cancelled or expired, and the seat is released.
    
-6. An electronic ticket is issued only after successful payment.
+6. An electronic ticket is issued only after successful payment, in the same transaction that confirms the booking.
    
 7. Customers can cancel confirmed bookings before departure.
    

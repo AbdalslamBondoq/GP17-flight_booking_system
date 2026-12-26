@@ -139,9 +139,10 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | The customer pays for a pending booking through simulated payment processing. |
 | Preconditions | The customer is logged in, owns the pending booking, and has an active seat hold for that booking. |
 | Trigger | The customer confirms the simulated payment for the displayed booking amount. |
-| Main Flow | 1. The system verifies that the booking is pending and still holds the selected seat. 2. The system processes the simulated payment. 3. When payment succeeds, the system checks the hold again. 4. If the hold is still active and belongs to this booking, the system confirms the booking and marks the seat as booked in one transaction. 5. The system generates the e-ticket (UC-10) and records the simulated booking confirmation (UC-11). |
+| Main Flow | 1. The customer selects a successful or a failed simulated payment. 2. The system verifies that the booking is pending, still holds the selected seat, and has no payment yet. 3. The system saves the payment as PENDING and processes it. 4. When payment succeeds, the system checks the hold again. 5. If the hold is still active, the system confirms the booking, marks the seat as booked, and generates the e-ticket (UC-10) in one transaction. 6. The system records the simulated booking confirmation (UC-11). |
+| Alternative Flow — Payment Refused | If the flight is cancelled or has departed, or the booking already has a payment, the system displays a message and does not process a payment. |
 | Alternative Flow — Payment Failure | If payment fails while the hold is active, the system marks the booking as CANCELLED, releases its seat, and displays a payment failure message. |
-| Alternative Flow — Hold Expiration | If the hold expires before or during payment processing, the booking becomes EXPIRED and its seat hold is released. The system displays an expiration message and does not issue an e-ticket. |
+| Alternative Flow — Hold Expiration | If the hold expires before or during payment processing, the booking becomes EXPIRED and its seat hold is released. The system displays an expiration message and does not issue an e-ticket. If the simulated payment had already succeeded, it is marked as REFUNDED. |
 | Postconditions | On success, the booking is CONFIRMED and the seat is BOOKED. On payment failure, the booking is CANCELLED. On timeout, the booking is EXPIRED. |
 | Related Use Cases | In the use case diagram, **Confirm Booking** extends **Complete Simulated Payment** when payment succeeds and the hold is still active. **Confirm Booking** includes **Generate E-ticket** (UC-10) and **Record Booking Confirmation** (UC-11). |
 
@@ -155,8 +156,8 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Generates an electronic ticket for a successfully confirmed booking. |
 | Preconditions | The booking is confirmed after successful simulated payment. |
 | Trigger | The system successfully confirms a booking. |
-| Main Flow | 1. The system retrieves the confirmed booking details. 2. The system generates a unique ticket. 3. The system stores the ticket information. 4. The system makes the e-ticket available to the customer. |
-| Alternative Flow | If ticket generation fails, the system records the error for handling and does not display an invalid ticket. |
+| Main Flow | 1. The system retrieves the confirmed booking details. 2. The system generates a unique ticket number. 3. The system stores the ticket in the same transaction that confirms the booking. 4. The system displays the e-ticket to the customer. |
+| Alternative Flow | If the ticket cannot be stored, the whole transaction is undone, so no booking is confirmed without an e-ticket. |
 | Postconditions | An e-ticket is stored and associated with the confirmed booking. |
 
 ### UC-11: Record Booking Confirmation
@@ -283,7 +284,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Confirms a pending booking after a successful simulated payment while the seat hold is still active. |
 | Preconditions | A PENDING booking exists, the simulated payment for it succeeded, and the booking still owns an active seat hold. |
 | Trigger | The simulated payment in UC-09 returns a successful result. |
-| Main Flow | 1. The system checks that the booking is still PENDING and that its seat hold has not expired. 2. In one database transaction, the system marks the booking as CONFIRMED and the seat as BOOKED. 3. The system generates the e-ticket (UC-10). 4. The system records the simulated booking confirmation (UC-11). 5. The system displays the confirmation and e-ticket to the customer. |
+| Main Flow | 1. The system checks that the booking is still PENDING and that its seat hold has not expired. 2. In one database transaction, the system marks the booking as CONFIRMED and the seat as BOOKED and generates the e-ticket (UC-10). 3. The system records the simulated booking confirmation (UC-11). 4. The system displays the confirmation and e-ticket to the customer. |
 | Alternative Flow | If the seat hold has expired, the booking becomes EXPIRED, the seat is released, and no e-ticket or confirmation is created. |
 | Postconditions | The booking is CONFIRMED, the seat is BOOKED, and the e-ticket and confirmation notification are stored. |
 | Related Use Cases | Extends UC-09 Complete Simulated Payment when payment succeeds and the hold is active. Includes UC-10 Generate E-ticket and UC-11 Record Booking Confirmation. |

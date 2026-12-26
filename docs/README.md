@@ -10,4 +10,5 @@
 | [traceability_matrix.md](traceability_matrix.md) | Requirement to design, implementation, and test mapping |
 | [search_specification.md](search_specification.md) | Search inputs, results, filters, sorting, and response time |
 | [booking_specification.md](booking_specification.md) | Seat map, pending bookings, and the 10-minute seat hold |
+| [payment_specification.md](payment_specification.md) | Simulated payment, booking confirmation, and e-tickets |
 | [testing.md](testing.md) | Test strategy and results for each version |

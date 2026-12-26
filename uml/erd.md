@@ -92,7 +92,7 @@ erDiagram
 
     PAYMENT {
         int id PK
-        int booking_id FK
+        int booking_id FK, UK
         int amount_fils
         string status
         datetime payment_date
@@ -100,7 +100,7 @@ erDiagram
 
     TICKET {
         int id PK
-        int booking_id FK
+        int booking_id FK, UK
         string ticket_number UK
         datetime issued_at
     }
@@ -183,14 +183,18 @@ erDiagram
 
 ### PAYMENT
 - Each payment belongs to one booking.
-- Payment status can be PENDING, SUCCESSFUL, FAILED, or REFUNDED.
+- A booking has at most one payment, because `booking_id` is unique in PAYMENT.
+- Payment status can be PENDING, SUCCESSFUL, FAILED, or REFUNDED. A payment is PENDING while it is processed.
+- A payment that succeeds after the hold has ended is REFUNDED, and the booking is not confirmed.
+- `amount_fils` is the `total_fils` of the booking. No card details are stored.
 - Payment processing and refunds are simulated.
 - A booking can be confirmed only after successful payment.
 
 ### TICKET
 - Each ticket belongs to one booking.
-- A ticket is generated only after successful payment.
-- Each ticket has a unique ticket number.
+- A booking has at most one ticket, because `booking_id` is unique in TICKET.
+- A ticket is saved in the same transaction that confirms the booking, only after successful payment.
+- Each ticket has a unique ticket number: `TK-` followed by 10 random letters and digits.
 
 ### NOTIFICATION
 - Each notification belongs to one booking.

@@ -48,9 +48,9 @@ When a customer requests a booking, the backend checks that the seat belongs to 
 
 | Outcome | Backend action |
 |---------|----------------|
-| Payment succeeds while the hold is active | Recheck the hold and update the booking to `CONFIRMED` and the seat to `BOOKED` in one transaction. Then issue the e-ticket and record the simulated confirmation. |
+| Payment succeeds while the hold is active | Recheck the hold. In one transaction, update the booking to `CONFIRMED` and the seat to `BOOKED` and issue the e-ticket. Then record the simulated confirmation. |
 | Payment fails while the hold is active | Mark the pending booking as `CANCELLED` and release its seat. |
-| The hold expires before confirmation | Mark the pending booking as `EXPIRED` and release its seat. A late payment result cannot confirm the expired booking. |
+| The hold expires before confirmation | Mark the pending booking as `EXPIRED` and release its seat. A late payment result cannot confirm the expired booking, and a payment that succeeded is marked as `REFUNDED`. |
 
 FR-07 covers seat selection and booking creation. FR-08 covers the 10-minute hold that prevents double booking. See [Requirements](requirements.md).
 
