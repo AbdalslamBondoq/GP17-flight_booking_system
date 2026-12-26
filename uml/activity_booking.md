@@ -45,6 +45,7 @@ flowchart LR
         S15[Release held seat]
         S15b[Display payment failed]
         S16{Seat hold still active?}
+        S16r[Mark payment REFUNDED]
         S17[Mark booking CONFIRMED and seat BOOKED]
         S18[Generate e-ticket]
         S19[Record simulated booking confirmation]
@@ -67,7 +68,7 @@ flowchart LR
     S9 -- "[yes]" --> C6 --> P1 --> S13
     S13 -- "[failed]" --> S14
     S13 -- "[succeeded]" --> S16
-    S16 -- "[expired]" --> S10
+    S16 -- "[expired]" --> S16r --> S10
     S16 -- "[active]" --> S17 --> S18 --> S19 --> S20 --> M1
     S10 --> S11 --> S12 --> M1
     S14 --> S15 --> S15b --> M1
@@ -93,7 +94,7 @@ flowchart LR
 | Temporary Seat Hold | The system creates a pending booking and holds the selected seat for 10 minutes. |
 | Simulated Payment | The customer submits payment while the seat hold is active. |
 | Payment Failure | The system cancels the pending booking, releases the seat, and displays a payment failure message. |
-| Hold Expiration | When the hold expires before confirmation, the system marks the pending booking as expired, releases the seat, and displays an expiration message. |
+| Hold Expiration | When the hold expires before confirmation, the system marks the pending booking as expired, releases the seat, and displays an expiration message. A simulated payment that had already succeeded is marked as refunded. |
 | Booking Confirmation | After successful payment, the system verifies that the hold is still valid, confirms the booking, and marks the seat as booked. |
 | Ticket and Notification | The system generates an e-ticket, records a simulated booking confirmation, and displays the confirmation and ticket to the customer. |
 
@@ -111,7 +112,7 @@ flowchart LR
     
 6. The system confirms a booking only if payment succeeds and the booking still owns an active hold on the seat.
     
-7. The system generates an e-ticket only after confirming the booking.
+7. The system generates the e-ticket in the same transaction that confirms the booking, so a confirmed booking always has an e-ticket.
     
 8. Payment processing and booking notifications are simulated.
 
