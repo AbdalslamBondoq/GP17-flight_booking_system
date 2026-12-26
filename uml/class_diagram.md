@@ -72,7 +72,6 @@ classDiagram
         +int id
         +string seatNumber
         +SeatStatus status
-        +datetime holdExpiresAt
         +hold()
         +release()
         +markAsBooked()
@@ -242,7 +241,7 @@ classDiagram
 
 - The `Seat` status represents whether a seat is AVAILABLE, HELD, or BOOKED.
   
-- The `holdExpiresAt` attribute records when a temporary seat hold expires.
+- The `holdExpiresAt` attribute of `Booking` records when its temporary seat hold expires.
   
 - The `BookingStatus` enumeration represents the booking lifecycle.
   

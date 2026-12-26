@@ -35,6 +35,12 @@ This document describes how the system is tested and records the test results fo
 | Reject the same origin and destination, and a date in the past | FR-04 | Integration | v0.3.0 |
 | Filter by maximum price and departure time; sort by time and price | FR-05 | Integration | v0.3.0 |
 | Search responds within 3 seconds on the documented test data | NFR-02 | System | v0.3.0 |
+| Show every seat of a flight with its current status | FR-06 | Integration | v0.4.0 |
+| Book an available seat: the booking is PENDING, the seat is HELD, and the hold ends 10 minutes later | FR-07, FR-08 | Integration | v0.4.0 |
+| Reject a held or booked seat, a seat of another flight, and a cancelled or departed flight | FR-07 | Component | v0.4.0 |
+| Reject a fifth pending booking by the same customer on one flight | FR-07 | Component | v0.4.0 |
+| Only a logged-in customer can view seats and create a booking | FR-06, FR-07 | Integration | v0.4.0 |
+| Reject deleting a flight that has a booking, or changing its aircraft | FR-15 | Component | v0.4.0 |
 | Two simultaneous requests for the same seat: only one obtains the hold | FR-07, FR-08 | Integration | v0.4.0 |
 | An expired 10-minute hold releases the seat and expires the booking | FR-08 | Component | v0.4.0 |
 | Successful payment confirms the booking and issues an e-ticket | FR-09, FR-10 | Integration | v0.5.0 |

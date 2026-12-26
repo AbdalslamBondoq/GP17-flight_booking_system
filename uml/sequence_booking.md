@@ -27,11 +27,11 @@ sequenceDiagram
     UI->>API: POST /bookings (flightId, seatId)
     API->>BM: Create booking request
     BM->>SH: Acquire seat hold
-    SH->>D: In one transaction: check seat, hold seat, create PENDING booking
+    SH->>D: In one transaction: check flight and seat, hold seat, create PENDING booking
 
     alt Seat is available
         D-->>SH: Booking ID and hold expiration time
-        Note over SH,D: Hold expires after 10 minutes (expiresAt)
+        Note over SH,D: Hold expires after 10 minutes (hold_expires_at)
         SH-->>BM: Hold acquired
         BM-->>API: Booking PENDING + expiration time
         API-->>UI: Booking PENDING + expiration time
@@ -134,7 +134,7 @@ sequenceDiagram
 ### 4.3 Seat Hold Expiration
 
 - The customer has 10 minutes to complete payment.
-- A background expiration task checks expired pending bookings.
+- A background expiration task checks expired pending bookings every 30 seconds. The backend also checks them before it shows seats or creates a booking.
 - If payment has not been completed, the booking is marked as expired.
 - The seat is released and becomes available to other customers.
 
