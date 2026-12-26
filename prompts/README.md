@@ -19,3 +19,4 @@ The summary of every task is in [`docs/ai_development_log.md`](../docs/ai_develo
 | [v0.3.0-flight-search-implementation.md](v0.3.0-flight-search-implementation.md) | v0.3.0 | Implementing flight search, filtering, and sorting |
 | [v0.4.0-seat-booking-design.md](v0.4.0-seat-booking-design.md) | v0.4.0-design | Design of seat selection, pending bookings, and seat holds |
 | [v0.4.0-seat-booking-implementation.md](v0.4.0-seat-booking-implementation.md) | v0.4.0 | Implementing seat selection, pending bookings, and seat holds |
+| [v0.5.0-payment-design.md](v0.5.0-payment-design.md) | v0.5.0-design | Design of simulated payment, booking confirmation, and e-tickets |
