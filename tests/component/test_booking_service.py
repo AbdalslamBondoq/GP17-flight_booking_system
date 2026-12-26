@@ -1,5 +1,6 @@
 """Component tests: seat and booking rules with a real database, without HTTP (FR-06, FR-07, FR-08)."""
 
+import sqlite3
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -108,3 +109,42 @@ def test_a_customer_can_hold_four_seats_on_a_flight(db, flight_id, seats, custom
     # The limit is for each customer, and ended holds are not counted.
     service.create_booking(db, customers[1], flight_id, seats["1E"], NOW)
     service.create_booking(db, customers[0], flight_id, seats["1F"], NOW + service.HOLD_TIME)
+
+
+def test_hold_ends_after_exactly_ten_minutes(db, flight_id, seats, customers):
+    booking_id = service.create_booking(db, customers[0], flight_id, seats["1A"], NOW)
+    end = NOW + timedelta(minutes=10)
+    service.expire_holds(db, end - timedelta(seconds=1))
+    assert service.get_booking(db, customers[0], booking_id, end - timedelta(seconds=1))[0]["status"] == "PENDING"
+    service.expire_holds(db, end)
+    booking, seconds_left = service.get_booking(db, customers[0], booking_id, end)
+    assert (booking["status"], seconds_left) == ("EXPIRED", 0)
+    assert seat_status(db, flight_id, "1A", end) == "AVAILABLE"
+
+
+def test_a_released_seat_can_be_booked_again(db, flight_id, seats, customers):
+    first = service.create_booking(db, customers[0], flight_id, seats["1A"], NOW)
+    end = NOW + service.HOLD_TIME
+    second = service.create_booking(db, customers[1], flight_id, seats["1A"], end)
+    assert service.get_booking(db, customers[0], first, end)[0]["status"] == "EXPIRED"
+    assert service.get_booking(db, customers[1], second, end)[0]["status"] == "PENDING"
+    assert seat_status(db, flight_id, "1A", end) == "HELD"
+
+
+def test_expiry_does_not_change_a_confirmed_booking(db, flight_id, seats, customers):
+    booking_id = service.create_booking(db, customers[0], flight_id, seats["1A"], NOW)
+    with db:
+        db.execute("UPDATE bookings SET status = 'CONFIRMED'")
+        db.execute("UPDATE seats SET status = 'BOOKED' WHERE id = ?", (seats["1A"],))
+    later = NOW + timedelta(hours=1)
+    assert service.get_booking(db, customers[0], booking_id, later)[0]["status"] == "CONFIRMED"
+    assert seat_status(db, flight_id, "1A", later) == "BOOKED"
+
+
+def test_database_allows_only_one_active_booking_for_a_seat(db, flight_id, seats, customers):
+    service.create_booking(db, customers[0], flight_id, seats["1A"], NOW)
+    with db:
+        # Even if the seat status were wrong, the unique index stops the second booking.
+        db.execute("UPDATE seats SET status = 'AVAILABLE'")
+    with pytest.raises(sqlite3.IntegrityError):
+        service.create_booking(db, customers[1], flight_id, seats["1A"], NOW)
