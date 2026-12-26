@@ -116,8 +116,8 @@ flowchart TB
 |---|---|
 | Users | Customer, airline administrator, and System Manager accounts, including roles and password hashes. |
 | Airports, aircraft, and flights | Airport codes, aircraft capacity, flight schedules, routes, and prices. |
-| Seats | Seat number, associated flight, availability status, and hold expiration time. |
-| Bookings | Booking owner, flight, seat, booking status, amount, and applicable refund. |
+| Seats | Seat number, associated flight, and availability status. |
+| Bookings | Booking owner, flight, seat, booking status, hold expiration time, amount, and applicable refund. |
 | Payments and tickets | Simulated payment results and electronic tickets linked to bookings. |
 | Booking confirmations | Simulated confirmation records associated with confirmed bookings. |
 
