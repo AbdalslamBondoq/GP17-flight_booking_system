@@ -1,0 +1,92 @@
+"""Component tests: payment, confirmation, and e-ticket rules with a real database, without HTTP (FR-09, FR-10)."""
+
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from src.auth import service as accounts
+from src.booking import service as bookings
+from src.flights import service as flights
+from src.flights.models import AircraftInput, AirportInput, NewFlight
+from src.payment import service
+
+NOW = datetime(2027, 1, 15, 10, 0, tzinfo=timezone.utc)
+HOLD_END = NOW + bookings.HOLD_TIME
+LAST_SECOND = HOLD_END - timedelta(seconds=1)
+
+
+@pytest.fixture
+def details(db):
+    return {
+        "flight_number": "FB101",
+        "origin_id": flights.create_airport(db, AirportInput(code="AMM", city="Amman"))["id"],
+        "destination_id": flights.create_airport(db, AirportInput(code="DXB", city="Dubai"))["id"],
+        "aircraft_id": flights.create_aircraft(db, AircraftInput(registration="S1", model="Small", capacity=8))["id"],
+        "departure_time": NOW + timedelta(days=1),
+        "arrival_time": NOW + timedelta(days=1, hours=3),
+        "price": "120.500",
+    }
+
+
+@pytest.fixture
+def flight_id(db, details):
+    return flights.create_flight(db, NewFlight(**details))["id"]
+
+
+@pytest.fixture
+def seat_id(db, flight_id):
+    return bookings.seat_map(db, flight_id, NOW)[1][0]["id"]
+
+
+@pytest.fixture
+def lina(db):
+    return accounts.register_customer(db, "Lina", "lina@example.com", "test-password-1")["id"]
+
+
+@pytest.fixture
+def omar(db):
+    return accounts.register_customer(db, "Omar", "omar@example.com", "test-password-1")["id"]
+
+
+@pytest.fixture
+def booking_id(db, lina, flight_id, seat_id):
+    return bookings.create_booking(db, lina, flight_id, seat_id, NOW)
+
+
+def state(db, booking_id):
+    """The status of the payment, booking, and seat, and the number of tickets."""
+    query = """SELECT payments.status, bookings.status, seats.status,
+                      (SELECT COUNT(*) FROM tickets WHERE booking_id = bookings.id)
+               FROM bookings JOIN seats ON seats.id = bookings.seat_id
+               LEFT JOIN payments ON payments.booking_id = bookings.id WHERE bookings.id = ?"""
+    return tuple(db.execute(query, (booking_id,)).fetchone())
+
+
+def test_payment_is_pending_until_its_result_is_saved(db, lina, booking_id):
+    service.start_payment(db, lina, booking_id, NOW)
+    assert state(db, booking_id) == ("PENDING", "PENDING", "HELD", 0)
+    assert db.execute("SELECT amount_fils FROM payments").fetchone()[0] == 120_500
+
+
+@pytest.mark.parametrize(
+    ("result", "time", "expected"),
+    [
+        ("SUCCESSFUL", LAST_SECOND, ("SUCCESSFUL", "CONFIRMED", "BOOKED", 1)),
+        ("FAILED", LAST_SECOND, ("FAILED", "CANCELLED", "AVAILABLE", 0)),
+        ("SUCCESSFUL", HOLD_END, ("REFUNDED", "EXPIRED", "AVAILABLE", 0)),
+        ("FAILED", HOLD_END, ("FAILED", "EXPIRED", "AVAILABLE", 0)),
+    ],
+)
+def test_outcome_depends_on_the_result_and_the_hold(db, lina, booking_id, result, time, expected):
+    service.start_payment(db, lina, booking_id, NOW)
+    assert service.finish_payment(db, booking_id, result, time) == expected[0]
+    assert state(db, booking_id) == expected
+
+
+def test_a_late_payment_does_not_change_the_seat_of_the_next_customer(db, lina, omar, flight_id, seat_id, booking_id):
+    service.start_payment(db, lina, booking_id, NOW)
+    # The hold ends during the payment, and Omar holds the same seat.
+    second = bookings.create_booking(db, omar, flight_id, seat_id, HOLD_END)
+    assert service.finish_payment(db, booking_id, "SUCCESSFUL", HOLD_END) == "REFUNDED"
+    assert state(db, booking_id) == ("REFUNDED", "EXPIRED", "HELD", 0)
+    assert state(db, second) == (None, "PENDING", "HELD", 0)
