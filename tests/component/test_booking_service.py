@@ -70,3 +70,41 @@ def test_booking_keeps_its_price_when_the_flight_price_changes(db, details, flig
     booking_id = service.create_booking(db, customers[0], flight_id, seats["1A"], NOW)
     flights.update_flight(db, flight_id, FlightChanges(**details | {"price": "200"}, status="SCHEDULED"))
     assert service.get_booking(db, customers[0], booking_id, NOW)[0]["total_fils"] == 120_500
+
+
+@pytest.mark.parametrize("status", ["HELD", "BOOKED"])
+def test_a_held_or_booked_seat_is_refused(db, flight_id, seats, customers, status):
+    with db:
+        db.execute("UPDATE seats SET status = ? WHERE id = ?", (status, seats["1A"]))
+    with pytest.raises(service.BookingRefused, match="no longer available"):
+        service.create_booking(db, customers[0], flight_id, seats["1A"], NOW)
+    assert db.execute("SELECT COUNT(*) FROM bookings").fetchone()[0] == 0
+
+
+def test_a_seat_of_another_flight_is_refused(db, details, flight_id, seats, customers):
+    other = flights.create_flight(db, NewFlight(**details | {"flight_number": "FB102"}))["id"]
+    with pytest.raises(service.BookingRefused, match="does not exist on this flight"):
+        service.create_booking(db, customers[0], other, seats["1A"], NOW)
+
+
+def test_cancelled_and_departed_flights_cannot_be_booked(db, details, flight_id, seats, customers):
+    departure = details["departure_time"]
+    with pytest.raises(service.BookingRefused, match="can no longer be booked"):
+        service.create_booking(db, customers[0], flight_id, seats["1A"], departure)
+    flights.update_flight(db, flight_id, FlightChanges(**details, status="DELAYED"))
+    service.create_booking(db, customers[0], flight_id, seats["1A"], NOW)
+    flights.update_flight(db, flight_id, FlightChanges(**details, status="CANCELLED"))
+    with pytest.raises(service.BookingRefused, match="can no longer be booked"):
+        service.create_booking(db, customers[0], flight_id, seats["1B"], NOW)
+    with pytest.raises(service.BookingRefused, match="can no longer be booked"):
+        service.seat_map(db, flight_id, NOW)
+
+
+def test_a_customer_can_hold_four_seats_on_a_flight(db, flight_id, seats, customers):
+    for number in ("1A", "1B", "1C", "1D"):
+        service.create_booking(db, customers[0], flight_id, seats[number], NOW)
+    with pytest.raises(service.BookingRefused, match="up to 4 seats"):
+        service.create_booking(db, customers[0], flight_id, seats["1E"], NOW)
+    # The limit is for each customer, and ended holds are not counted.
+    service.create_booking(db, customers[1], flight_id, seats["1E"], NOW)
+    service.create_booking(db, customers[0], flight_id, seats["1F"], NOW + service.HOLD_TIME)
