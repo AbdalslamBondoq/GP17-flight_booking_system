@@ -3,17 +3,14 @@
 They need Playwright (pip install playwright) and Google Chrome, and are skipped without them.
 """
 
-import threading
 import time
 from datetime import datetime, timedelta, timezone
 
 import pytest
-import uvicorn
 
 from src.auth import service as accounts
 from src.flights import service as flights
 from src.flights.models import AircraftInput, AirportInput
-from src.main import create_app
 
 playwright_api = pytest.importorskip("playwright.sync_api")
 
@@ -46,32 +43,6 @@ def many_flights(db):
             rows,
         )
         db.executemany("INSERT INTO seats (flight_id, seat_number) VALUES (?, ?)", seats)
-
-
-@pytest.fixture
-def address(db_path):
-    server = uvicorn.Server(uvicorn.Config(create_app(db_path), port=0, log_level="warning"))
-    thread = threading.Thread(target=server.run)
-    thread.start()
-    while not server.started:
-        assert thread.is_alive(), "The server did not start."
-        time.sleep(0.05)
-    yield f"http://127.0.0.1:{server.servers[0].sockets[0].getsockname()[1]}"
-    server.should_exit = True
-    thread.join()
-
-
-@pytest.fixture
-def page(address):
-    with playwright_api.sync_playwright() as playwright:
-        try:
-            browser = playwright.chromium.launch(channel="chrome")
-        except playwright_api.Error as error:
-            pytest.skip(f"Google Chrome is not available: {error}")
-        page = browser.new_page()
-        page.goto(address)
-        yield page
-        browser.close()
 
 
 def test_customer_searches_filters_and_sorts_within_three_seconds(many_flights, page):
