@@ -25,6 +25,18 @@ JOIN airports AS destination ON destination.id = flights.destination_id
 WHERE flights.id = ?
 """
 
+BOOKING_QUERY = """
+SELECT bookings.id, bookings.status, bookings.hold_expires_at, bookings.total_fils, bookings.flight_id,
+       seats.seat_number, flights.flight_number, flights.departure_time, flights.arrival_time,
+       origin.code AS origin, destination.code AS destination
+FROM bookings
+JOIN seats ON seats.id = bookings.seat_id
+JOIN flights ON flights.id = bookings.flight_id
+JOIN airports AS origin ON origin.id = flights.origin_id
+JOIN airports AS destination ON destination.id = flights.destination_id
+WHERE bookings.id = ? AND bookings.user_id = ?
+"""
+
 
 class NotFound(Exception):
     pass
@@ -102,3 +114,18 @@ def create_booking(
         )
         db.execute("UPDATE seats SET status = 'HELD' WHERE id = ?", (seat_id,))
     return cursor.lastrowid
+
+
+def get_booking(
+    db: sqlite3.Connection, user_id: int, booking_id: int, now: datetime | None = None
+) -> tuple[sqlite3.Row, int]:
+    """Returns the customer's own booking and the seconds left on its hold."""
+    now = now or _now()
+    expire_holds(db, now)
+    booking = db.execute(BOOKING_QUERY, (booking_id, user_id)).fetchone()
+    if booking is None:
+        raise NotFound
+    if booking["status"] != "PENDING":
+        return booking, 0
+    left = datetime.fromisoformat(booking["hold_expires_at"].replace("Z", "+00:00")) - now
+    return booking, max(0, int(left.total_seconds()))
