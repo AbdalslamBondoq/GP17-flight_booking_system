@@ -90,3 +90,11 @@ def test_a_late_payment_does_not_change_the_seat_of_the_next_customer(db, lina, 
     assert service.finish_payment(db, booking_id, "SUCCESSFUL", HOLD_END) == "REFUNDED"
     assert state(db, booking_id) == ("REFUNDED", "EXPIRED", "HELD", 0)
     assert state(db, second) == (None, "PENDING", "HELD", 0)
+
+
+def test_nothing_is_confirmed_when_the_ticket_cannot_be_saved(db, lina, booking_id, monkeypatch):
+    service.start_payment(db, lina, booking_id, NOW)
+    monkeypatch.setattr(service, "new_ticket_number", lambda: None)
+    with pytest.raises(Exception, match="NOT NULL"):
+        service.finish_payment(db, booking_id, "SUCCESSFUL", NOW)
+    assert state(db, booking_id) == ("PENDING", "PENDING", "HELD", 0)
