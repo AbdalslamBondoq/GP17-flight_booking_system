@@ -30,7 +30,7 @@
 | [C4 System Context](uml/c4_context.md) | The system as a black box with the Customer, Airline Administrator, System Manager, and the external Airline Flight Data System (simulated). |
 | [C4 Container](uml/c4_container.md) | Web application, Backend API, and SQLite database and how they communicate. |
 | [Component Diagram](uml/component_diagram.md) | Components inside the web application and the Backend API. |
-| [Deployment Diagram](uml/deployment_diagram.md) | Client device and application server on which the system runs. |
+| [Deployment Diagram](uml/deployment_diagram.md) | Client device and application server on which the system runs, and the external Airline Flight Data System (simulated). |
 | [Use Case Diagram](uml/use_case_diagram.md) | Actors, use cases, and include/extend relationships. |
 | [Use Case Descriptions](uml/use_case_description.md) | Preconditions, main flows, and alternative flows of each use case. |
 | [Class Diagram](uml/class_diagram.md) | Main domain classes, attributes, operations, and relationships. |
@@ -71,8 +71,8 @@ Details are in [docs/incremental_development_plan.md](docs/incremental_developme
 
 | Team member | Main responsibility | Commits |
 |---|---|---|
-| Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions | 70 |
-| Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews | 55 |
-| Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan | 69 |
+| Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0) and seat booking (v0.4.0) | 150 |
+| Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0) | 96 |
+| Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) | 116 |
 
-Commit counts are the commits on the `main` branch, including merge commits, as of 21 November 2026 (after PR #55). They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
+Commit counts are the commits on the `main` branch, including merge commits, as of 26 December 2026 (after PR #67). They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
