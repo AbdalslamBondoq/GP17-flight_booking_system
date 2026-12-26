@@ -4,11 +4,15 @@ The rules are described in docs/booking_specification.md.
 """
 
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from ..flights.service import utc_text
 
+HOLD_TIME = timedelta(minutes=10)
+
 FLIGHT_CLOSED = "This flight can no longer be booked."
+SEAT_UNKNOWN = "The selected seat does not exist on this flight."
+SEAT_TAKEN = "This seat is no longer available. Select another seat."
 
 FLIGHT_QUERY = """
 SELECT flights.id, flights.flight_number, flights.departure_time, flights.arrival_time,
@@ -32,6 +36,11 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _time_text(value: datetime) -> str:
+    """UTC text with seconds, such as 2027-01-15T08:30:05Z, which also sorts correctly."""
+    return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _open_flight(db: sqlite3.Connection, flight_id: int, now: datetime) -> sqlite3.Row:
     """Returns the flight if customers can still book it."""
     flight = db.execute(FLIGHT_QUERY, (flight_id,)).fetchone()
@@ -49,3 +58,26 @@ def seat_map(
     flight = _open_flight(db, flight_id, now or _now())
     seats = db.execute("SELECT id, seat_number, status FROM seats WHERE flight_id = ? ORDER BY id", (flight_id,))
     return flight, seats.fetchall()
+
+
+def create_booking(
+    db: sqlite3.Connection, user_id: int, flight_id: int, seat_id: int, now: datetime | None = None
+) -> int:
+    """FR-07, FR-08. Creates a PENDING booking, holds its seat, and returns the booking id."""
+    now = now or _now()
+    with db:
+        # Take the write lock before the seat is checked, so two requests cannot hold the same seat.
+        db.execute("BEGIN IMMEDIATE")
+        flight = _open_flight(db, flight_id, now)
+        seat = db.execute("SELECT status FROM seats WHERE id = ? AND flight_id = ?", (seat_id, flight_id)).fetchone()
+        if seat is None:
+            raise BookingRefused(SEAT_UNKNOWN)
+        if seat["status"] != "AVAILABLE":
+            raise BookingRefused(SEAT_TAKEN)
+        cursor = db.execute(
+            """INSERT INTO bookings (user_id, flight_id, seat_id, created_at, hold_expires_at, total_fils)
+               VALUES (?, ?, ?, ?, ?, ?)""",
+            (user_id, flight_id, seat_id, _time_text(now), _time_text(now + HOLD_TIME), flight["price_fils"]),
+        )
+        db.execute("UPDATE seats SET status = 'HELD' WHERE id = ?", (seat_id,))
+    return cursor.lastrowid
