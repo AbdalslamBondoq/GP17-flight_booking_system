@@ -53,11 +53,26 @@ def _open_flight(db: sqlite3.Connection, flight_id: int, now: datetime) -> sqlit
     return flight
 
 
+def expire_holds(db: sqlite3.Connection, now: datetime | None = None) -> None:
+    """FR-08. Expires the pending bookings whose hold has ended and releases their seats."""
+    time = _time_text(now or _now())
+    ended = "FROM bookings WHERE status = 'PENDING' AND hold_expires_at <= ?"
+    # Most of the time no hold has ended, and then the write lock is not needed.
+    if db.execute(f"SELECT 1 {ended}", (time,)).fetchone() is None:
+        return
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute(f"UPDATE seats SET status = 'AVAILABLE' WHERE id IN (SELECT seat_id {ended})", (time,))
+        db.execute("UPDATE bookings SET status = 'EXPIRED' WHERE status = 'PENDING' AND hold_expires_at <= ?", (time,))
+
+
 def seat_map(
     db: sqlite3.Connection, flight_id: int, now: datetime | None = None
 ) -> tuple[sqlite3.Row, list[sqlite3.Row]]:
     """FR-06. Returns the flight and all its seats in order."""
-    flight = _open_flight(db, flight_id, now or _now())
+    now = now or _now()
+    expire_holds(db, now)
+    flight = _open_flight(db, flight_id, now)
     seats = db.execute("SELECT id, seat_number, status FROM seats WHERE flight_id = ? ORDER BY id", (flight_id,))
     return flight, seats.fetchall()
 
@@ -67,6 +82,7 @@ def create_booking(
 ) -> int:
     """FR-07, FR-08. Creates a PENDING booking, holds its seat, and returns the booking id."""
     now = now or _now()
+    expire_holds(db, now)
     with db:
         # Take the write lock before the seat is checked, so two requests cannot hold the same seat.
         db.execute("BEGIN IMMEDIATE")
