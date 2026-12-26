@@ -15,6 +15,21 @@ ALREADY_PAID = "This booking already has a payment."
 
 TICKET_CHARACTERS = string.ascii_uppercase + string.digits
 
+TICKET_QUERY = """
+SELECT tickets.ticket_number, tickets.issued_at, users.name AS passenger_name, payments.amount_fils,
+       seats.seat_number, flights.flight_number, flights.departure_time, flights.arrival_time,
+       origin.code AS origin, destination.code AS destination
+FROM tickets
+JOIN bookings ON bookings.id = tickets.booking_id
+JOIN payments ON payments.booking_id = bookings.id
+JOIN users ON users.id = bookings.user_id
+JOIN seats ON seats.id = bookings.seat_id
+JOIN flights ON flights.id = bookings.flight_id
+JOIN airports AS origin ON origin.id = flights.origin_id
+JOIN airports AS destination ON destination.id = flights.destination_id
+WHERE bookings.id = ? AND bookings.user_id = ?
+"""
+
 
 def new_ticket_number() -> str:
     """The number is random, so it cannot be guessed from another ticket."""
@@ -73,3 +88,11 @@ def pay(db: sqlite3.Connection, user_id: int, booking_id: int, result: str) -> s
     """FR-09. Pays for a booking. The payment service is simulated: it returns the result the customer selected."""
     start_payment(db, user_id, booking_id)
     return finish_payment(db, booking_id, result)
+
+
+def get_ticket(db: sqlite3.Connection, user_id: int, booking_id: int) -> sqlite3.Row:
+    """FR-10. Returns the e-ticket of the customer's own booking."""
+    ticket = db.execute(TICKET_QUERY, (booking_id, user_id)).fetchone()
+    if ticket is None:
+        raise NotFound
+    return ticket
