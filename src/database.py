@@ -78,6 +78,22 @@ CREATE TABLE IF NOT EXISTS bookings (
 -- A seat can have many past bookings, but only one active booking (FR-08).
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_booking_per_seat
     ON bookings (seat_id) WHERE status IN ('PENDING', 'CONFIRMED', 'COMPLETED');
+
+-- booking_id is unique, so a booking cannot be paid twice (FR-09). No card details are stored.
+CREATE TABLE IF NOT EXISTS payments (
+    id           INTEGER PRIMARY KEY,
+    booking_id   INTEGER NOT NULL UNIQUE REFERENCES bookings (id),
+    amount_fils  INTEGER NOT NULL CHECK (amount_fils > 0),
+    status       TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SUCCESSFUL', 'FAILED', 'REFUNDED')),
+    payment_date TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS tickets (
+    id            INTEGER PRIMARY KEY,
+    booking_id    INTEGER NOT NULL UNIQUE REFERENCES bookings (id),
+    ticket_number TEXT NOT NULL UNIQUE,
+    issued_at     TEXT NOT NULL
+);
 """
 
 

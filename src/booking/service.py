@@ -46,16 +46,16 @@ class BookingRefused(Exception):
     """The booking breaks a rule. The message is shown to the customer."""
 
 
-def _now() -> datetime:
+def current_time() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _time_text(value: datetime) -> str:
+def time_text(value: datetime) -> str:
     """UTC text with seconds, such as 2027-01-15T08:30:05Z, which also sorts correctly."""
     return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _open_flight(db: sqlite3.Connection, flight_id: int, now: datetime) -> sqlite3.Row:
+def open_flight(db: sqlite3.Connection, flight_id: int, now: datetime) -> sqlite3.Row:
     """Returns the flight if customers can still book it."""
     flight = db.execute(FLIGHT_QUERY, (flight_id,)).fetchone()
     if flight is None:
@@ -67,7 +67,7 @@ def _open_flight(db: sqlite3.Connection, flight_id: int, now: datetime) -> sqlit
 
 def expire_holds(db: sqlite3.Connection, now: datetime | None = None) -> None:
     """FR-08. Expires the pending bookings whose hold has ended and releases their seats."""
-    time = _time_text(now or _now())
+    time = time_text(now or current_time())
     ended = "FROM bookings WHERE status = 'PENDING' AND hold_expires_at <= ?"
     # Most of the time no hold has ended, and then the write lock is not needed.
     if db.execute(f"SELECT 1 {ended}", (time,)).fetchone() is None:
@@ -82,9 +82,9 @@ def seat_map(
     db: sqlite3.Connection, flight_id: int, now: datetime | None = None
 ) -> tuple[sqlite3.Row, list[sqlite3.Row]]:
     """FR-06. Returns the flight and all its seats in order."""
-    now = now or _now()
+    now = now or current_time()
     expire_holds(db, now)
-    flight = _open_flight(db, flight_id, now)
+    flight = open_flight(db, flight_id, now)
     seats = db.execute("SELECT id, seat_number, status FROM seats WHERE flight_id = ? ORDER BY id", (flight_id,))
     return flight, seats.fetchall()
 
@@ -93,12 +93,12 @@ def create_booking(
     db: sqlite3.Connection, user_id: int, flight_id: int, seat_id: int, now: datetime | None = None
 ) -> int:
     """FR-07, FR-08. Creates a PENDING booking, holds its seat, and returns the booking id."""
-    now = now or _now()
+    now = now or current_time()
     expire_holds(db, now)
     with db:
         # Take the write lock before the seat is checked, so two requests cannot hold the same seat.
         db.execute("BEGIN IMMEDIATE")
-        flight = _open_flight(db, flight_id, now)
+        flight = open_flight(db, flight_id, now)
         seat = db.execute("SELECT status FROM seats WHERE id = ? AND flight_id = ?", (seat_id, flight_id)).fetchone()
         if seat is None:
             raise BookingRefused(SEAT_UNKNOWN)
@@ -110,7 +110,7 @@ def create_booking(
         cursor = db.execute(
             """INSERT INTO bookings (user_id, flight_id, seat_id, created_at, hold_expires_at, total_fils)
                VALUES (?, ?, ?, ?, ?, ?)""",
-            (user_id, flight_id, seat_id, _time_text(now), _time_text(now + HOLD_TIME), flight["price_fils"]),
+            (user_id, flight_id, seat_id, time_text(now), time_text(now + HOLD_TIME), flight["price_fils"]),
         )
         db.execute("UPDATE seats SET status = 'HELD' WHERE id = ?", (seat_id,))
     return cursor.lastrowid
@@ -120,7 +120,7 @@ def get_booking(
     db: sqlite3.Connection, user_id: int, booking_id: int, now: datetime | None = None
 ) -> tuple[sqlite3.Row, int]:
     """Returns the customer's own booking and the seconds left on its hold."""
-    now = now or _now()
+    now = now or current_time()
     expire_holds(db, now)
     booking = db.execute(BOOKING_QUERY, (booking_id, user_id)).fetchone()
     if booking is None:

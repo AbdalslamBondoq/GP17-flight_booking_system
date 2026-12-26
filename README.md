@@ -61,7 +61,7 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 | v0.2.0-design / v0.2.0 | Flight, airport, and aircraft administration | Implemented and tested, pending review |
 | v0.3.0-design / v0.3.0 | Flight search, filtering, and sorting | Implemented and tested, pending review |
 | v0.4.0-design / v0.4.0 | Seat availability, pending bookings, and 10-minute seat holds | Implemented and tested, pending review |
-| v0.5.0-design / v0.5.0 | Simulated payment, booking confirmation, and e-tickets | Design ready |
+| v0.5.0-design / v0.5.0 | Simulated payment, booking confirmation, and e-tickets | Implemented and tested, pending review |
 | v0.6.0-design / v0.6.0 | My Bookings, cancellation, refunds, and confirmation notifications | Planned |
 | v1.0.0 | Final integrated release | Planned |
 
@@ -72,7 +72,7 @@ Details are in [docs/incremental_development_plan.md](docs/incremental_developme
 | Team member | Main responsibility | Commits |
 |---|---|---|
 | Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0) and seat booking (v0.4.0) | 150 |
-| Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0) | 96 |
+| Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0) and payment (v0.5.0) | 118 |
 | Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) | 116 |
 
-Commit counts are the commits on the `main` branch, including merge commits, as of 26 December 2026 (after PR #67). They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
+Commit counts are the commits on the `main` branch, including merge commits, as of 26 December 2026 (after PR #69). They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
