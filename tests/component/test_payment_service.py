@@ -7,7 +7,7 @@ import pytest
 from src.auth import service as accounts
 from src.booking import service as bookings
 from src.flights import service as flights
-from src.flights.models import AircraftInput, AirportInput, NewFlight
+from src.flights.models import AircraftInput, AirportInput, FlightChanges, NewFlight
 from src.payment import service
 
 NOW = datetime(2027, 1, 15, 10, 0, tzinfo=timezone.utc)
@@ -98,3 +98,32 @@ def test_nothing_is_confirmed_when_the_ticket_cannot_be_saved(db, lina, booking_
     with pytest.raises(Exception, match="NOT NULL"):
         service.finish_payment(db, booking_id, "SUCCESSFUL", NOW)
     assert state(db, booking_id) == ("PENDING", "PENDING", "HELD", 0)
+
+
+def test_a_booking_cannot_be_paid_after_its_hold_ends(db, lina, booking_id):
+    with pytest.raises(bookings.BookingRefused, match="The hold on this seat has ended"):
+        service.start_payment(db, lina, booking_id, HOLD_END)
+    assert state(db, booking_id) == (None, "EXPIRED", "AVAILABLE", 0)
+
+
+def test_a_cancelled_flight_cannot_be_paid(db, details, lina, flight_id, booking_id):
+    flights.update_flight(db, flight_id, FlightChanges(**details, status="CANCELLED"))
+    with pytest.raises(bookings.BookingRefused, match="can no longer be booked"):
+        service.start_payment(db, lina, booking_id, NOW)
+    assert state(db, booking_id) == (None, "PENDING", "HELD", 0)
+
+
+def test_a_departed_flight_cannot_be_paid(db, details, lina, flight_id, seat_id):
+    departure = details["departure_time"]
+    booking_id = bookings.create_booking(db, lina, flight_id, seat_id, departure - timedelta(minutes=1))
+    with pytest.raises(bookings.BookingRefused, match="can no longer be booked"):
+        service.start_payment(db, lina, booking_id, departure)
+
+
+@pytest.mark.parametrize("result", ["SUCCESSFUL", "FAILED"])
+def test_a_booking_has_only_one_payment(db, lina, booking_id, result):
+    service.start_payment(db, lina, booking_id, NOW)
+    for _ in ("while the first payment is processed", "after it ended"):
+        with pytest.raises(bookings.BookingRefused, match="already has a payment"):
+            service.start_payment(db, lina, booking_id, NOW)
+        service.finish_payment(db, booking_id, result, NOW)
