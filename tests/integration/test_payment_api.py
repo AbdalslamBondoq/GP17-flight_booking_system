@@ -1,6 +1,8 @@
 """Integration tests: payment and e-ticket endpoints with the database (FR-09, FR-10)."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from threading import Barrier
 
 import pytest
 
@@ -71,3 +73,32 @@ def test_failed_payment_cancels_the_booking_and_issues_no_ticket(customer, fligh
     assert (payment["status"], payment["booking"]["status"], payment["ticket"]) == ("FAILED", "CANCELLED", None)
     assert customer.get(f"/api/bookings/{booking_id}/ticket").status_code == 404
     assert seats(customer, flight)[0]["status"] == "AVAILABLE"
+
+
+def test_a_second_payment_and_a_late_payment_are_refused(db, customer, flight):
+    paid, late = book(customer, flight, 0), book(customer, flight, 1)
+    assert pay(customer, paid).status_code == 201
+    second = pay(customer, paid)
+    assert (second.status_code, second.json()["detail"]) == (409, "This booking already has a payment.")
+    with db:
+        db.execute("UPDATE bookings SET hold_expires_at = '2020-01-01T00:00:00Z' WHERE id = ?", (late,))
+    refused = pay(customer, late)
+    assert (refused.status_code, refused.json()["detail"]) == (
+        409,
+        "The hold on this seat has ended. Choose a seat again.",
+    )
+
+
+def test_only_one_of_two_simultaneous_payments_is_accepted(db, customer, flight):
+    for number in range(4):
+        booking_id = book(customer, flight, number)
+        barrier = Barrier(2)
+
+        def request(result, booking_id=booking_id, barrier=barrier):
+            barrier.wait()
+            return pay(customer, booking_id, result).status_code
+
+        with ThreadPoolExecutor(2) as pool:
+            assert sorted(pool.map(request, ["SUCCESSFUL", "SUCCESSFUL"])) == [201, 409]
+        assert db.execute("SELECT COUNT(*) FROM payments WHERE booking_id = ?", (booking_id,)).fetchone()[0] == 1
+        assert db.execute("SELECT COUNT(*) FROM tickets WHERE booking_id = ?", (booking_id,)).fetchone()[0] == 1
