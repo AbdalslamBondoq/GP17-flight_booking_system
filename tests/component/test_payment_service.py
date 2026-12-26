@@ -127,3 +127,12 @@ def test_a_booking_has_only_one_payment(db, lina, booking_id, result):
         with pytest.raises(bookings.BookingRefused, match="already has a payment"):
             service.start_payment(db, lina, booking_id, NOW)
         service.finish_payment(db, booking_id, result, NOW)
+
+
+def test_customer_can_book_the_seat_again_after_a_failed_payment(db, lina, flight_id, seat_id, booking_id):
+    service.start_payment(db, lina, booking_id, NOW)
+    service.finish_payment(db, booking_id, "FAILED", NOW)
+    second = bookings.create_booking(db, lina, flight_id, seat_id, NOW)
+    service.start_payment(db, lina, second, NOW)
+    service.finish_payment(db, second, "SUCCESSFUL", NOW)
+    assert state(db, second) == ("SUCCESSFUL", "CONFIRMED", "BOOKED", 1)
