@@ -4,7 +4,7 @@
 
 This document describes the physical deployment architecture of the Flight Booking System, including the hardware nodes, software components, and communication between them.
 
-The system is deployed on two nodes: the client device and the application server, which also stores the SQLite database file.
+The system is deployed on two nodes: the client device and the application server, which also stores the SQLite database file. The backend also reads flight schedules from the external Airline Flight Data System, which is simulated in this project.
 
 ## 2. Deployment Diagram
 
@@ -24,8 +24,10 @@ flowchart TB
         Accounts["Admin Account Management"]
         Search["Flight Search"]
         FlightAdmin["Flight Management"]
+        Import["Airline Data Import"]
         Booking["Booking Management"]
         Seats["Seat Availability and Holding"]
+        Expiry["Seat Hold Expiry<br/>(background task)"]
         Cancellation["Cancellation and Refund Calculation"]
         Payment["Simulated Payment Processing"]
         Ticket["E-ticket Generation"]
@@ -37,6 +39,8 @@ flowchart TB
         Access --> Accounts
         Access --> FlightAdmin
         Access --> Booking
+        FlightAdmin --> Import
+        Expiry --> Booking
         Booking --> Seats
         Booking --> Payment
         Booking --> Ticket
@@ -48,8 +52,11 @@ flowchart TB
         DB[("SQLite database file<br/>flight_booking.db")]
     end
 
+    Airline["«External System»<br/>Airline Flight Data System<br/>(simulated by a JSON file)"]
+
     UI <-->|HTTPS Requests and Responses| FastAPI
     FastAPI <-->|SQL queries through the Python SQLite driver| DB
+    Import -->|Requests flight schedules and prices| Airline
 ```
 
 ## 3. Deployment Nodes
@@ -61,6 +68,7 @@ flowchart TB
 | Web Interface | Built using HTML, CSS, and JavaScript. |
 | Application Server | Hosts and runs the Python FastAPI backend. |
 | FastAPI Backend | Handles requests, business logic, authentication, and communication with the database. |
+| Airline Flight Data System | An external system of the airline companies. In this project it is simulated by the file `data/airline_schedules.json` on the application server, so it does not need its own node. |
 | SQLite database file | A single database file stored on the application server and accessed by the backend. Stores users, airports, aircraft, flights, seats, bookings, payments, tickets, and notifications. |
 
 ## 4. Software Components
@@ -72,8 +80,10 @@ The modules below are the components of the [Component Diagram](component_diagra
 - **Admin Account Management:** Allows the System Manager to create and configure administrator accounts.
 - **Flight Search:** Finds flights by origin, destination, and date, and supports filtering and sorting by price and time.
 - **Flight Management:** Allows airline administrators to manage flights, schedules, airports, and aircraft.
+- **Airline Data Import:** Reads flight schedules and prices from the simulated Airline Flight Data System and passes them to Flight Management.
 - **Booking Management:** Creates pending bookings, retrieves the customer's own bookings, and coordinates payment, confirmation, ticket issuance, and cancellation.
 - **Seat Availability and Holding:** Displays seat availability, manages 10-minute holds, and releases seats when a hold expires or a booking is cancelled.
+- **Seat Hold Expiry:** Runs in the background and expires overdue holds every 30 seconds.
 - **Cancellation and Refund Calculation:** Checks booking ownership and cancellation eligibility, calculates the refund, and coordinates seat release.
 - **Simulated Payment Processing:** Produces a simulated payment result, records the transaction, and processes eligible simulated refunds.
 - **E-ticket Generation:** Generates a unique e-ticket for a confirmed booking and stores it in the database.
@@ -87,7 +97,8 @@ The modules below are the components of the [Component Diagram](component_diagra
 4. The backend communicates with the SQLite database to retrieve or update information.
 5. The Simulated Payment Processing component processes payment requests internally.
 6. The Simulated Booking Confirmation component records the booking confirmation.
-7. The backend returns the appropriate response to the web interface.
+7. When an airline administrator starts an import, the Airline Data Import component requests flight schedules from the simulated Airline Flight Data System.
+8. The backend returns the appropriate response to the web interface.
 
 ## 6. Deployment Considerations
 
@@ -100,6 +111,7 @@ The modules below are the components of the [Component Diagram](component_diagra
 - Passwords must be stored as secure hashes.
 - Seat reservations expire automatically after 10 minutes if payment is not completed.
 - Payment and notification services are simulated internal modules.
+- The airline system is simulated. A real airline service would run outside the application server and would be reached through HTTPS.
 - No real external payment gateway or email service is required.
 
 ## 7. Related Documents
