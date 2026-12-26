@@ -102,3 +102,25 @@ def test_only_one_of_two_simultaneous_payments_is_accepted(db, customer, flight)
             assert sorted(pool.map(request, ["SUCCESSFUL", "SUCCESSFUL"])) == [201, 409]
         assert db.execute("SELECT COUNT(*) FROM payments WHERE booking_id = ?", (booking_id,)).fetchone()[0] == 1
         assert db.execute("SELECT COUNT(*) FROM tickets WHERE booking_id = ?", (booking_id,)).fetchone()[0] == 1
+
+
+def test_customer_cannot_use_the_booking_of_another_customer(customer, new_customer, flight):
+    omar = new_customer("Omar")
+    booking_id = book(customer, flight)
+    assert pay(omar, booking_id).status_code == 404
+    assert pay(customer, booking_id).status_code == 201
+    assert omar.get(f"/api/bookings/{booking_id}/ticket").status_code == 404
+
+
+def test_only_a_customer_can_pay_and_view_a_ticket(new_client, admin, manager, customer, flight):
+    booking_id = book(customer, flight)
+    for client, status in [(new_client(), 401), (admin, 403), (manager, 403)]:
+        assert pay(client, booking_id).status_code == status
+        assert client.get(f"/api/bookings/{booking_id}/ticket").status_code == status
+
+
+@pytest.mark.parametrize("extra", [{"result": "REFUNDED"}, {"amount": "1"}, {"card_number": "test"}])
+def test_an_unknown_result_an_amount_and_card_details_are_refused(db, customer, flight, extra):
+    body = {"booking_id": book(customer, flight), "result": "SUCCESSFUL"} | extra
+    assert customer.post("/api/payments", json=body).status_code == 422
+    assert db.execute("SELECT COUNT(*) FROM payments").fetchone()[0] == 0
