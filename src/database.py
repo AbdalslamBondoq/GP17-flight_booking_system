@@ -54,11 +54,10 @@ CREATE TABLE IF NOT EXISTS flights (
 );
 
 CREATE TABLE IF NOT EXISTS seats (
-    id              INTEGER PRIMARY KEY,
-    flight_id       INTEGER NOT NULL REFERENCES flights (id) ON DELETE CASCADE,
-    seat_number     TEXT NOT NULL,
-    status          TEXT NOT NULL DEFAULT 'AVAILABLE' CHECK (status IN ('AVAILABLE', 'HELD', 'BOOKED')),
-    hold_expires_at TEXT,
+    id          INTEGER PRIMARY KEY,
+    flight_id   INTEGER NOT NULL REFERENCES flights (id) ON DELETE CASCADE,
+    seat_number TEXT NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'AVAILABLE' CHECK (status IN ('AVAILABLE', 'HELD', 'BOOKED')),
     UNIQUE (flight_id, seat_number)
 );
 """
