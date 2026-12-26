@@ -43,6 +43,20 @@ def manager(new_client, db):
 
 
 @pytest.fixture
+def new_customer(new_client):
+    """Registers and logs in a customer. Returns the client of that customer."""
+
+    def register(name):
+        client = new_client()
+        account = {"name": name, "email": f"{name.lower()}@example.com", "password": PASSWORD}
+        assert client.post("/api/register", json=account).status_code == 201
+        assert client.post("/api/login", json={"email": account["email"], "password": PASSWORD}).status_code == 200
+        return client
+
+    return register
+
+
+@pytest.fixture
 def admin(new_client, db):
     service.create_admin(db, "Test Admin", "admin@example.com", PASSWORD)
     client = new_client()
