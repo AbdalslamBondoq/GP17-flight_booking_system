@@ -161,7 +161,7 @@ erDiagram
 - The price must be greater than zero. It is stored as whole fils (1 JOD = 1000 fils) in the `price_fils` column, so amounts are never rounded.
 - A flight number is an airline code of two characters, with at least one letter, followed by one to four digits, such as FB101.
 - Flight status can be SCHEDULED, DELAYED, or CANCELLED. A new flight is SCHEDULED.
-- A flight that has bookings cannot be deleted, and its aircraft cannot be changed. The administrator can set its status to CANCELLED instead.
+- A flight that has bookings, including cancelled and expired ones, cannot be deleted, and its aircraft cannot be changed. The administrator can set its status to CANCELLED instead.
 
 ### SEAT
 - Each seat belongs to one flight.
@@ -178,7 +178,8 @@ erDiagram
 - `hold_expires_at` is 10 minutes after `created_at`. It is stored only in BOOKING, so the seat and the booking cannot have different expiry times.
 - `total_fils` is the flight price when the booking is created. A later price change does not affect it. Booking and payment amounts are stored in whole fils, like flight prices.
 - A booking must not be confirmed if its temporary seat hold has expired.
-- The system must prevent multiple active bookings for the same seat on the same flight.
+- A unique index on `seat_id` for PENDING, CONFIRMED, and COMPLETED bookings prevents multiple active bookings for the same seat on the same flight.
+- A customer can have at most 4 PENDING bookings on the same flight.
 
 ### PAYMENT
 - Each payment belongs to one booking.
