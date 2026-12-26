@@ -10,7 +10,7 @@ Planned modules (see `docs/incremental_development_plan.md`):
 | `flights` | v0.2.0 (implemented) | Flight, airport, and aircraft administration, seat creation, and the airline data import |
 | `search` | v0.3.0 (implemented) | Flight search, filtering, and sorting |
 | `booking` | v0.4.0 (implemented) | Seat availability, pending bookings, 10-minute seat holds, and the background task that ends them |
-| `payment` | v0.5.0 | Simulated payment, booking confirmation, and e-tickets |
+| `payment` | v0.5.0 (implemented) | Simulated payment, booking confirmation, and e-tickets |
 | `bookings_mgmt`, `notifications` | v0.6.0 | My Bookings, cancellation, refunds, and confirmation notifications |
 
 Shared files: `main.py` starts the application, `database.py` holds the SQLite schema, `setup_manager.py` creates the System Manager account, `load_sample_data.py` adds the demo airports and aircraft, and `web/` holds the pages.
@@ -32,7 +32,7 @@ To manage flights, log in as the System Manager, create an administrator account
 
 To search for flights, sign up as a customer and log in.
 
-To book a seat, select **View seats** on a flight in the search results, choose an available seat, and select **Book seat**. The seat is held for 10 minutes. Payment is added in v0.5.0.
+To book a seat, select **View seats** on a flight in the search results, choose an available seat, and select **Book seat**. The seat is held for 10 minutes. To confirm the booking, choose the result of the simulated payment and select **Pay**. A successful payment displays the e-ticket.
 
 | Environment variable | Purpose |
 |---|---|
