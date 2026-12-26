@@ -42,3 +42,28 @@ def start_payment(db: sqlite3.Connection, user_id: int, booking_id: int, now: da
             "INSERT INTO payments (booking_id, amount_fils, payment_date) VALUES (?, ?, ?)",
             (booking_id, booking["total_fils"], time_text(now)),
         )
+
+
+def finish_payment(db: sqlite3.Connection, booking_id: int, result: str, now: datetime | None = None) -> str:
+    """Step 3. Saves the outcome of the payment in one transaction and returns the payment status."""
+    time = time_text(now or current_time())
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        booking = db.execute("SELECT seat_id, status, hold_expires_at FROM bookings WHERE id = ?", (booking_id,)).fetchone()
+        # The background task may have expired the booking, and then the seat may belong to another customer.
+        pending = booking["status"] == "PENDING"
+        active = pending and booking["hold_expires_at"] > time
+        if active and result == "SUCCESSFUL":
+            payment_status, booking_status, seat_status = "SUCCESSFUL", "CONFIRMED", "BOOKED"
+            db.execute(
+                "INSERT INTO tickets (booking_id, ticket_number, issued_at) VALUES (?, ?, ?)",
+                (booking_id, new_ticket_number(), time),
+            )
+        else:
+            payment_status = "REFUNDED" if result == "SUCCESSFUL" else "FAILED"
+            booking_status, seat_status = "CANCELLED" if active else "EXPIRED", "AVAILABLE"
+        db.execute("UPDATE payments SET status = ? WHERE booking_id = ?", (payment_status, booking_id))
+        if pending:
+            db.execute("UPDATE bookings SET status = ? WHERE id = ?", (booking_status, booking_id))
+            db.execute("UPDATE seats SET status = ? WHERE id = ?", (seat_status, booking["seat_id"]))
+    return payment_status
