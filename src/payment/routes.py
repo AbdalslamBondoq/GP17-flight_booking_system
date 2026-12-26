@@ -47,3 +47,8 @@ def pay(payment: NewPayment, user: CurrentUser, db: Database) -> PaymentView:
         booking=booking_view(db, user["id"], payment.booking_id),
         ticket=ticket_view(db, user["id"], payment.booking_id) if status == "SUCCESSFUL" else None,
     )
+
+
+@router.get("/bookings/{booking_id}/ticket")
+def read_ticket(booking_id: int, user: CurrentUser, db: Database) -> TicketView:
+    return ticket_view(db, user["id"], booking_id)
