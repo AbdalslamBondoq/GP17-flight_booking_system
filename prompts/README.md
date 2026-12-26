@@ -17,3 +17,4 @@ The summary of every task is in [`docs/ai_development_log.md`](../docs/ai_develo
 | [v0.2.0-flight-administration-implementation.md](v0.2.0-flight-administration-implementation.md) | v0.2.0 | Implementing flight, airport, and aircraft administration |
 | [v0.3.0-flight-search-design.md](v0.3.0-flight-search-design.md) | v0.3.0-design | Design of flight search, filtering, and sorting |
 | [v0.3.0-flight-search-implementation.md](v0.3.0-flight-search-implementation.md) | v0.3.0 | Implementing flight search, filtering, and sorting |
+| [v0.4.0-seat-booking-design.md](v0.4.0-seat-booking-design.md) | v0.4.0-design | Design of seat selection, pending bookings, and seat holds |
