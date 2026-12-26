@@ -43,8 +43,12 @@ This document describes how the system is tested and records the test results fo
 | Reject deleting a flight that has a booking, or changing its aircraft | FR-15 | Component | v0.4.0 |
 | Two simultaneous requests for the same seat: only one obtains the hold | FR-07, FR-08 | Integration | v0.4.0 |
 | An expired 10-minute hold releases the seat and expires the booking | FR-08 | Component | v0.4.0 |
-| Successful payment confirms the booking and issues an e-ticket | FR-09, FR-10 | Integration | v0.5.0 |
-| Failed payment cancels the booking and releases the seat | FR-09 | Integration | v0.5.0 |
+| Successful payment confirms the booking, books the seat, and issues an e-ticket with a unique number | FR-09, FR-10 | Integration | v0.5.0 |
+| Failed payment cancels the booking, releases the seat, and issues no e-ticket | FR-09, FR-10 | Integration | v0.5.0 |
+| A hold that ends before or during payment expires the booking; a late successful payment is refunded and issues no e-ticket | FR-09, FR-10 | Component | v0.5.0 |
+| Reject a payment for a cancelled or departed flight | FR-09 | Component | v0.5.0 |
+| Reject a second payment for the same booking, including two simultaneous requests | FR-09 | Integration | v0.5.0 |
+| A customer cannot pay for or view the e-ticket of another customer's booking | FR-09, FR-10 | Integration | v0.5.0 |
 | Refund is 50% at 14 or more days before departure and zero otherwise | FR-13 | Unit | v0.6.0 |
 | A customer sees only their own bookings and can cancel an eligible one | FR-11, FR-12 | Integration | v0.6.0 |
 | Search, book, pay, and view the e-ticket on desktop and mobile widths | NFR-03 | System | v1.0.0 |
