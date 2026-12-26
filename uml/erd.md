@@ -86,14 +86,14 @@ erDiagram
         datetime created_at
         datetime hold_expires_at
         string status
-        decimal total_amount
-        decimal refund_amount
+        int total_fils
+        int refund_fils
     }
 
     PAYMENT {
         int id PK
         int booking_id FK
-        decimal amount
+        int amount_fils
         string status
         datetime payment_date
     }
@@ -176,6 +176,7 @@ erDiagram
 - Each booking is associated with one flight and one seat.
 - Booking status can be PENDING, CONFIRMED, CANCELLED, EXPIRED, or COMPLETED.
 - `hold_expires_at` is 10 minutes after `created_at`. It is stored only in BOOKING, so the seat and the booking cannot have different expiry times.
+- `total_fils` is the flight price when the booking is created. A later price change does not affect it. Booking and payment amounts are stored in whole fils, like flight prices.
 - A booking must not be confirmed if its temporary seat hold has expired.
 - The system must prevent multiple active bookings for the same seat on the same flight.
 
@@ -200,7 +201,7 @@ erDiagram
 - Customers can cancel confirmed bookings before flight departure.
 - If cancellation occurs 14 days or more before departure, the customer receives a 50% refund.
 - If cancellation occurs less than 14 days before departure, no refund is provided.
-- The refund amount is stored in the `refund_amount` attribute of BOOKING.
+- The refund amount is stored in the `refund_fils` attribute of BOOKING.
 - The payment status is updated according to the refund result.
 
 ## 6. Relationship and Cardinality Explanation
