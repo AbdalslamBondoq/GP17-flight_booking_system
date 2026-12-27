@@ -76,6 +76,18 @@ FR-02 assigns administrator account creation to the System Manager. NFR-04 restr
 
 A customer can cancel a confirmed booking before departure. The backend cancels the booking, releases the seat, and records the refund amount. A cancellation at least 14 days before departure receives a 50% refund. A cancellation less than 14 days before departure receives no refund. All these changes are saved in one transaction. See the [booking management specification](booking_management_specification.md).
 
+### 6. Responsive pages
+
+All pages use one HTML document and one style sheet (NFR-03). The layout depends only on the width of the window.
+
+| Window width | Layout |
+|---|---|
+| 360 px to 640 px | The parts of a flight result and the fields of the flight form are placed below each other. Tables are displayed as a list of records. |
+| 641 px to 1100 px | A flight result uses three columns. Tables are still displayed as a list of records. |
+| More than 1100 px | Tables use columns. The content has a maximum width of 1120 px and is centered. |
+
+Long names, cities, and email addresses can break into several lines, so they do not make a page wider than the window.
+
 ## Diagrams
 
 - [C4 System Context Diagram](../uml/c4_context.md)
