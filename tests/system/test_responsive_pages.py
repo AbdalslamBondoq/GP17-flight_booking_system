@@ -88,3 +88,27 @@ def test_search_and_seat_pages_fit_the_screen(db, flight_id, page):
     page.get_by_role("button", name="View seats").click()
     playwright_api.expect(page.locator("#seats .seat")).to_have_count(40)
     check_layout(page)
+
+
+def test_booking_pages_fit_the_screen(db, flight_id, page):
+    customer_id = accounts.register_customer(db, NAME, "customer@example.com", PASSWORD)["id"]
+    seats = bookings.seat_map(db, flight_id)[1]
+    paid = bookings.create_booking(db, customer_id, flight_id, seats[0]["id"])
+    payments.pay(db, customer_id, paid, "SUCCESSFUL")
+    bookings.create_booking(db, customer_id, flight_id, seats[1]["id"])
+    log_in(page, "customer@example.com")
+    my_bookings = page.get_by_role("button", name="My Bookings", exact=True)
+    my_bookings.click()
+    playwright_api.expect(page.locator(".booking")).to_have_count(2)
+    check_layout(page)
+    page.get_by_role("button", name="Cancel booking").click()
+    playwright_api.expect(page.locator("#cancel-dialog")).to_be_visible()
+    check_layout(page)
+    page.get_by_role("button", name="Keep booking").click()
+    page.locator(".booking").get_by_role("button", name="Pay").click()
+    playwright_api.expect(page.locator("#payment-form")).to_be_visible()
+    check_layout(page)
+    my_bookings.click()
+    page.get_by_role("button", name="View e-ticket").click()
+    playwright_api.expect(page.locator("#ticket")).to_be_visible()
+    check_layout(page)
