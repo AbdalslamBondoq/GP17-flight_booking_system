@@ -99,5 +99,6 @@ Long names, cities, and email addresses can break into several lines, so they do
 - [Class Diagram](../uml/class_diagram.md)
 - [Booking Activity Diagram](../uml/activity_booking.md)
 - [Booking Sequence Diagram](../uml/sequence_booking.md)
+- [Cancellation Sequence Diagram](../uml/sequence_cancellation.md)
 - [Booking State Diagram](../uml/state_booking.md)
 - [Entity Relationship Diagram](../uml/erd.md)
