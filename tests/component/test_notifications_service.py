@@ -60,3 +60,16 @@ def test_customer_sees_only_their_own_notifications(db, lina, booking_id):
     omar = accounts.register_customer(db, "Omar", "omar@example.com", "test-password-1")["id"]
     payments.pay(db, lina, booking_id, "SUCCESSFUL")
     assert service.list_notifications(db, omar) == []
+
+
+def test_an_error_does_not_change_the_confirmed_booking(db, lina, booking_id, caplog):
+    db.execute("DROP TABLE notifications")
+    assert payments.pay(db, lina, booking_id, "SUCCESSFUL") == "SUCCESSFUL"
+    assert bookings.get_booking(db, lina, booking_id)[0]["status"] == "CONFIRMED"
+    assert "could not be recorded" in caplog.text
+
+
+def test_a_second_notification_for_the_same_booking_is_not_saved(db, lina, booking_id):
+    payments.pay(db, lina, booking_id, "SUCCESSFUL")
+    service.record_confirmation(db, booking_id)
+    assert len(service.list_notifications(db, lina)) == 1
