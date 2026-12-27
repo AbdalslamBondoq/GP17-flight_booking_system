@@ -1,4 +1,4 @@
-"""Shared fixtures of the system tests: the running application and a page in Google Chrome."""
+"""Shared fixtures of the system tests: the running application, Google Chrome, and an open page."""
 
 import threading
 import time
@@ -23,14 +23,19 @@ def address(db_path):
 
 
 @pytest.fixture
-def page(address):
+def browser():
     playwright_api = pytest.importorskip("playwright.sync_api")
     with playwright_api.sync_playwright() as playwright:
         try:
             browser = playwright.chromium.launch(channel="chrome")
         except playwright_api.Error as error:
             pytest.skip(f"Google Chrome is not available: {error}")
-        page = browser.new_page()
-        page.goto(address)
-        yield page
+        yield browser
         browser.close()
+
+
+@pytest.fixture
+def page(browser, address):
+    page = browser.new_page()
+    page.goto(address)
+    return page
