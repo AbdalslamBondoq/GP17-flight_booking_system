@@ -125,3 +125,17 @@ def test_flight_administration_pages_fit_the_screen(db, flight_id, page):
         playwright_api.expect(page.locator("dialog[open]")).to_be_visible()
         check_layout(page)
         page.locator("dialog[open]").get_by_role("button", name="Cancel").click()
+
+
+def test_administrator_accounts_page_fits_the_screen(db, page):
+    accounts.create_user(db, NAME, "manager@example.com", PASSWORD, accounts.SYSTEM_MANAGER)
+    accounts.create_admin(db, NAME, "a.very.long.administrator.address@subdomain.example.com", PASSWORD)
+    log_in(page, "manager@example.com")
+    row = page.locator("#admins tr")
+    playwright_api.expect(row).to_contain_text("Active")
+    check_layout(page)
+    # One line of text: 24 px, with 10 px of space and a border of 1 px above and below.
+    for button in row.get_by_role("button").all():
+        assert button.bounding_box()["height"] <= 46, "The text of the button is broken into two lines."
+    page.get_by_role("button", name="Add administrator").click()
+    check_layout(page)
