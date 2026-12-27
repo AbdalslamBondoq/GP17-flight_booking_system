@@ -86,3 +86,64 @@ def test_customer_completes_a_booking_on_a_phone_and_on_a_desktop(db, device):
     expect(device.locator("#message")).to_have_text("The booking is cancelled. Refund: JOD 60.250.")
     device.get_by_role("button", name="Log out").click()
     expect(device.locator("#login")).to_be_visible()
+
+
+def add_record(page, section, button, fields, saved):
+    page.locator("#admin-nav").get_by_role("button", name=section).click()
+    page.get_by_role("button", name=button).click()
+    dialog = page.locator("dialog[open]")
+    for name, value in fields.items():
+        field = dialog.locator(f"[name={name}]")
+        if name.endswith("_id"):
+            field.select_option(label=value)
+        else:
+            field.fill(value)
+    dialog.get_by_role("button", name="Save").click()
+    playwright_api.expect(page.locator("#message")).to_have_text(saved)
+
+
+def test_three_roles_use_the_application_together(db, page):
+    """Nothing is prepared in the database except the System Manager, as in a new installation."""
+    expect = playwright_api.expect
+    accounts.create_user(db, "Mona", "mona@example.com", PASSWORD, accounts.SYSTEM_MANAGER)
+    log_in(page, "mona@example.com")
+    page.get_by_role("button", name="Add administrator").click()
+    dialog = page.locator("#add-dialog")
+    for name, value in {"name": "Adam", "email": "adam@example.com", "password": PASSWORD}.items():
+        dialog.locator(f"[name={name}]").fill(value)
+    dialog.get_by_role("button", name="Create account").click()
+    expect(page.locator("#admins")).to_contain_text("adam@example.com")
+    page.get_by_role("button", name="Log out").click()
+
+    log_in(page, "adam@example.com")
+    add_record(page, "Airports", "Add airport", {"code": "AMM", "city": "Amman"}, "The airport was saved.")
+    add_record(page, "Airports", "Add airport", {"code": "CAI", "city": "Cairo"}, "The airport was saved.")
+    aircraft = {"registration": "FB-1", "model": "Small", "capacity": "6"}
+    add_record(page, "Aircraft", "Add aircraft", aircraft, "The aircraft was saved.")
+    flight = {
+        "flight_number": "FB500",
+        "origin_id": "AMM - Amman",
+        "destination_id": "CAI - Cairo",
+        "aircraft_id": "FB-1 - Small, 6 seats",
+        "departure_time": DEPARTURE.strftime("%Y-%m-%dT%H:%M"),
+        "arrival_time": (DEPARTURE + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M"),
+        "price": "80",
+    }
+    add_record(page, "Flights", "Add flight", flight, "The flight was saved.")
+    page.get_by_role("button", name="Log out").click()
+
+    sign_up(page, "Lina", "lina@example.com")
+    log_in(page, "lina@example.com")
+    search(page, "Amman (AMM)", "Cairo (CAI)", DEPARTURE.date())
+    book_and_pay(page, "1A", "80.000")
+    page.get_by_role("button", name="Log out").click()
+
+    # The next customer sees the booked seat, and nothing of the first customer.
+    sign_up(page, "Omar", "omar@example.com")
+    log_in(page, "omar@example.com")
+    page.get_by_role("button", name="My Bookings", exact=True).click()
+    expect(page.locator("#no-bookings")).to_be_visible()
+    page.get_by_role("button", name="Find a flight").click()
+    search(page, "Amman (AMM)", "Cairo (CAI)", DEPARTURE.date())
+    page.get_by_role("button", name="View seats").click()
+    expect(page.get_by_role("button", name="Seat 1A, booked")).to_be_disabled()
