@@ -170,7 +170,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Records a simulated booking confirmation after successful payment. |
 | Preconditions | The booking has been successfully confirmed. |
 | Trigger | The system confirms a booking. |
-| Main Flow | 1. The system retrieves the booking details. 2. The system creates a confirmation notification. 3. The system records the notification. 4. The confirmation can be viewed or saved by the customer. |
+| Main Flow | 1. The system retrieves the booking details. 2. The system creates a confirmation notification with the flight, seat, and ticket number. 3. The system records the notification. 4. The customer can view the notification in My Bookings. |
 | Alternative Flow | If the notification cannot be recorded, the system logs the error without changing the confirmed booking status. |
 | Postconditions | A simulated booking confirmation is recorded. |
 
@@ -184,7 +184,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Allows customers to view their existing bookings. |
 | Preconditions | The customer is logged in. |
 | Trigger | The customer opens the bookings page. |
-| Main Flow | 1. The customer opens My Bookings. 2. The system retrieves bookings belonging to the logged-in customer. 3. The system displays booking details and statuses. |
+| Main Flow | 1. The customer opens My Bookings. 2. The system retrieves bookings belonging to the logged-in customer. 3. The system displays the booking details and statuses, the newest booking first. 4. The customer can pay for a pending booking, view the e-ticket of a confirmed or completed booking, or cancel a confirmed booking (UC-13). |
 | Alternative Flow | If the customer has no bookings, the system displays an appropriate message. |
 | Postconditions | The customer's bookings are displayed. |
 
