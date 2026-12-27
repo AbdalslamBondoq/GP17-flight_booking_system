@@ -94,6 +94,14 @@ CREATE TABLE IF NOT EXISTS tickets (
     ticket_number TEXT NOT NULL UNIQUE,
     issued_at     TEXT NOT NULL
 );
+
+-- The simulated confirmation of a booking (FR-14). A booking has at most one.
+CREATE TABLE IF NOT EXISTS notifications (
+    id         INTEGER PRIMARY KEY,
+    booking_id INTEGER NOT NULL UNIQUE REFERENCES bookings (id),
+    message    TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 """
 
 
