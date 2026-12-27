@@ -51,7 +51,8 @@ td .actions { flex-wrap: nowrap; }
 .panel :is(input, select, button) { height: 48px; }
 #result-text { margin: 0 0 12px; color: var(--muted); }
 #found { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.flight { display: grid; grid-template-columns: 1.2fr 2.4fr 1fr; gap: 12px 24px; align-items: center; padding: 18px 20px;
+.flight { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2.4fr) minmax(0, 1fr); gap: 12px 24px;
+  align-items: center; padding: 18px 20px; overflow-wrap: anywhere;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .flight small { display: block; color: var(--muted); }
 .route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
@@ -126,7 +127,7 @@ dialog .actions { justify-content: flex-end; }
   #flights-section td { white-space: normal; }
 }
 @media (max-width: 640px) {
-  .flight { grid-template-columns: 1fr; }
+  .flight { grid-template-columns: minmax(0, 1fr); }
   .route { gap: 8px; }
   .price { text-align: left; }
   #flight-form { display: block; }
