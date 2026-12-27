@@ -81,3 +81,25 @@ def test_customer_views_the_ticket_and_cancels_the_booking(book, page):
     expect(page.locator("#message")).to_have_text("The booking is cancelled. Refund: JOD 60.250.")
     expect(card).to_contain_text("Cancelled")
     expect(card.get_by_role("button")).to_have_count(0)
+
+
+def test_customer_pays_for_a_pending_booking_from_my_bookings(book, page):
+    expect = playwright_api.expect
+    book(0, paid=False)
+    open_my_bookings(page)
+    page.locator(".booking").get_by_role("button", name="Pay").click()
+    expect(page.locator("#held-title")).to_have_text("Seat 1A is held for you")
+    page.get_by_role("button", name="Pay JOD 120.500").click()
+    expect(page.locator("#booking-title")).to_have_text("Your booking is confirmed")
+    page.get_by_role("button", name="Back to My Bookings").click()
+    expect(page.locator(".booking")).to_contain_text("Confirmed")
+
+
+def test_customer_can_choose_another_seat_from_my_bookings(book, page):
+    expect = playwright_api.expect
+    book(0, paid=False)
+    open_my_bookings(page)
+    page.locator(".booking").get_by_role("button", name="Pay").click()
+    page.get_by_role("button", name="Choose another seat").click()
+    expect(page.get_by_role("button", name="Seat 1A, held")).to_be_disabled()
+    expect(page.get_by_role("button", name="Seat 1B, available")).to_be_enabled()
