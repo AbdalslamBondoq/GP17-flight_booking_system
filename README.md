@@ -64,11 +64,15 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 | v0.4.0-design / v0.4.0 | Seat availability, pending bookings, and 10-minute seat holds | Implemented and tested, pending review |
 | v0.5.0-design / v0.5.0 | Simulated payment, booking confirmation, and e-tickets | Implemented and tested, pending review |
 | v0.6.0-design / v0.6.0 | My Bookings, cancellation, refunds, and confirmation notifications | Implemented and tested, pending review |
-| v1.0.0 | Final integrated release | Planned |
+| v1.0.0 | Final integrated release, responsive pages, and complete workflow tests | Implemented and tested, pending review |
 
 Details are in [docs/incremental_development_plan.md](docs/incremental_development_plan.md).
 
-## 6. Contributions
+## 6. Run the Application
+
+Python 3.10 or newer is required. The commands are in [src/README.md](src/README.md), and the tests are described in [tests/README.md](tests/README.md). The [demonstration guide](docs/demonstration_guide.md) shows all functions in less than 5 minutes.
+
+## 7. Contributions
 
 | Team member | Main responsibility | Commits |
 |---|---|---|
