@@ -92,3 +92,20 @@ def test_booking_is_not_completed_when_the_airline_cancelled_the_flight(db, deta
     booking_id = book(lina, 0, "SUCCESSFUL")
     flights.update_flight(db, flight_id, FlightChanges(**details, status="CANCELLED"))
     assert listed(db, lina, DEPARTURE) == [(booking_id, "CONFIRMED", None)]
+
+
+@pytest.mark.parametrize(
+    ("time", "refund", "payment"), [(LIMIT, 60_250, "REFUNDED"), (LIMIT + timedelta(seconds=1), 0, "SUCCESSFUL")]
+)
+def test_cancellation_releases_the_seat_and_records_the_refund(db, lina, book, time, refund, payment):
+    booking_id = book(lina, 0, "SUCCESSFUL")
+    assert service.cancel_booking(db, lina, booking_id, refund, time) == refund
+    assert state(db, booking_id) == ("CANCELLED", "AVAILABLE", payment, refund)
+
+
+def test_a_cancelled_booking_has_no_ticket_and_its_seat_can_be_booked_again(db, lina, omar, book):
+    booking_id = book(lina, 0, "SUCCESSFUL")
+    service.cancel_booking(db, lina, booking_id, 60_250, NOW)
+    with pytest.raises(bookings.NotFound):
+        payments.get_ticket(db, lina, booking_id)
+    assert state(db, book(omar, 0, "SUCCESSFUL"))[:2] == ("CONFIRMED", "BOOKED")
