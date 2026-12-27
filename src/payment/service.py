@@ -28,7 +28,7 @@ JOIN seats ON seats.id = bookings.seat_id
 JOIN flights ON flights.id = bookings.flight_id
 JOIN airports AS origin ON origin.id = flights.origin_id
 JOIN airports AS destination ON destination.id = flights.destination_id
-WHERE bookings.id = ? AND bookings.user_id = ?
+WHERE bookings.id = ? AND bookings.user_id = ? AND bookings.status IN ('CONFIRMED', 'COMPLETED')
 """
 
 
@@ -95,7 +95,7 @@ def pay(db: sqlite3.Connection, user_id: int, booking_id: int, result: str) -> s
 
 
 def get_ticket(db: sqlite3.Connection, user_id: int, booking_id: int) -> sqlite3.Row:
-    """FR-10. Returns the e-ticket of the customer's own booking."""
+    """FR-10. Returns the e-ticket of the customer's own booking. A cancelled booking has no valid e-ticket."""
     ticket = db.execute(TICKET_QUERY, (booking_id, user_id)).fetchone()
     if ticket is None:
         raise NotFound
