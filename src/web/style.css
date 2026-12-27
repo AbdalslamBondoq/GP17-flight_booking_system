@@ -37,13 +37,15 @@ button.secondary:hover { background: #1a2a4a; }
 .title { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
 th, td { padding: 12px; text-align: left; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+/* Long names and emails can break, but short words such as a status or a button cannot. */
+th, td :is(span, button) { overflow-wrap: normal; }
 th { font-size: .85rem; color: var(--muted); background: #14233f; }
 .on { color: #5fd39a; }
 .off { color: #ff9a9a; }
 nav.tabs { margin-bottom: 24px; }
 nav.tabs [aria-current] { color: #fff; background: var(--blue); border-color: transparent; }
 td .actions { flex-wrap: nowrap; }
-#flights-section :is(th, td) { white-space: nowrap; }
+#flights-section :is(th, td) { padding-inline: 8px; white-space: nowrap; }
 #rejected { margin: 0 0 16px; padding: 0; list-style: none; color: #ff9a9a; }
 .panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; align-items: end;
   margin-bottom: 20px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
@@ -51,12 +53,13 @@ td .actions { flex-wrap: nowrap; }
 .panel :is(input, select, button) { height: 48px; }
 #result-text { margin: 0 0 12px; color: var(--muted); }
 #found { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.flight { display: grid; grid-template-columns: 1.2fr 2.4fr 1fr; gap: 12px 24px; align-items: center; padding: 18px 20px;
+.flight { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2.4fr) minmax(0, 1fr); gap: 12px 24px;
+  align-items: center; padding: 18px 20px; overflow-wrap: anywhere;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .flight small { display: block; color: var(--muted); }
-.route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
+.route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; }
 .route b, .price b { font-size: 1.25rem; }
-.route > :nth-child(2) { text-align: center; }
+.route > :nth-child(2) { text-align: center; white-space: nowrap; }
 .price { text-align: right; }
 .price button { margin-top: 8px; }
 .flight small.off { color: #ff9a9a; }
@@ -123,10 +126,10 @@ dialog .actions { justify-content: flex-end; }
   tr { padding: 10px 0; border-top: 1px solid var(--line); }
   td { padding: 4px 16px; border: 0; }
   td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
-  #flights-section td { white-space: normal; }
+  #flights-section td { padding-inline: 16px; white-space: normal; }
 }
 @media (max-width: 640px) {
-  .flight { grid-template-columns: 1fr; }
+  .flight { grid-template-columns: minmax(0, 1fr); }
   .route { gap: 8px; }
   .price { text-align: left; }
   #flight-form { display: block; }

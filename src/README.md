@@ -2,7 +2,7 @@
 
 This folder contains the application source code. The code is produced and maintained through the Agentic AI workflow described in `docs/ai_development_log.md`, and each module is linked to its requirements in `docs/traceability_matrix.md`.
 
-Planned modules (see `docs/incremental_development_plan.md`):
+Modules (see `docs/incremental_development_plan.md`):
 
 | Module | Increment | Responsibility |
 |---|---|---|
@@ -14,7 +14,7 @@ Planned modules (see `docs/incremental_development_plan.md`):
 | `bookings_mgmt` | v0.6.0 (implemented) | My Bookings, completed bookings, cancellation, and refunds |
 | `notifications` | v0.6.0 (implemented) | Simulated booking confirmations |
 
-Shared files: `main.py` starts the application, `database.py` holds the SQLite schema, `setup_manager.py` creates the System Manager account, `load_sample_data.py` adds the demo airports and aircraft, and `web/` holds the pages.
+Shared files: `main.py` starts the application, `database.py` holds the SQLite schema, `setup_manager.py` creates the System Manager account, `load_sample_data.py` adds the demo airports and aircraft, and `web/` holds the pages, which work from 360 px (mobile) to 1920 px (desktop).
 
 ## Run the application
 
