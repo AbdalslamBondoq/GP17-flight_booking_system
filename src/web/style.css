@@ -55,9 +55,9 @@ td .actions { flex-wrap: nowrap; }
   align-items: center; padding: 18px 20px; overflow-wrap: anywhere;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .flight small { display: block; color: var(--muted); }
-.route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
+.route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; }
 .route b, .price b { font-size: 1.25rem; }
-.route > :nth-child(2) { text-align: center; }
+.route > :nth-child(2) { text-align: center; white-space: nowrap; }
 .price { text-align: right; }
 .price button { margin-top: 8px; }
 .flight small.off { color: #ff9a9a; }
