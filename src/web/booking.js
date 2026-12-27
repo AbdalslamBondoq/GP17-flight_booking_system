@@ -171,7 +171,7 @@ $("payment-form").onsubmit = (event) => {
   attempt(pay, (text) => { $("payment-error").textContent = text; });
 };
 
-$("another-seat").onclick = () => attempt(() => showSeats(seatFlight.flight_id));
+$("another-seat").onclick = () => attempt(() => showSeats(heldBooking.flight_id));
 
 $("back-to-results").onclick = () => {
   closeSeats();
