@@ -57,7 +57,11 @@ This document describes how the system is tested and records the test results fo
 | Two simultaneous cancellations of the same booking: only one is accepted | FR-12, FR-13 | Integration | v0.6.0 |
 | A confirmed booking has one notification; a failed payment and an expired booking have none | FR-14 | Component | v0.6.0 |
 | An error while recording the notification does not change the confirmed booking | FR-14 | Component | v0.6.0 |
-| Search, book, pay, and view the e-ticket on desktop and mobile widths | NFR-03 | System | v1.0.0 |
+| Sign up, search, book, pay, view the e-ticket, and cancel on a phone and on a desktop | NFR-03 | System | v1.0.0 |
+| Every page and dialog fits the window at 360, 768, 1101, and 1920 px, with long names and cities | NFR-03 | System | v1.0.0 |
+| The three roles use a new installation together, from the first administrator account to a booked seat | FR-01 to FR-10, FR-15, FR-16 | System | v1.0.0 |
+| An ended session returns the user to the login page | FR-03 | System | v1.0.0 |
+| Every endpoint needs a login, except registration, login, and logout, and belongs to one role | FR-03, NFR-04 | Integration | v1.0.0 |
 
 ## 4. Results by Version
 
