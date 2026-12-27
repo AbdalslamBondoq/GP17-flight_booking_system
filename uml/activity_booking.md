@@ -78,6 +78,8 @@ flowchart LR
     style End fill:#000,stroke:#000,stroke-width:4px
 ```
 
+Rendered image: [activity_booking.png](rendered/activity_booking.png)
+
 
 
 
