@@ -1,0 +1,66 @@
+"""Integration tests: My Bookings, cancellation, and notification endpoints with the database (FR-11 to FR-14)."""
+
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from threading import Barrier
+
+import pytest
+
+TODAY = datetime.now(timezone.utc).date()
+
+
+@pytest.fixture
+def new_flight(admin):
+    places = {
+        "origin_id": admin.post("/api/airports", json={"code": "AMM", "city": "Amman"}).json()["id"],
+        "destination_id": admin.post("/api/airports", json={"code": "DXB", "city": "Dubai"}).json()["id"],
+        "aircraft_id": admin.post(
+            "/api/aircraft", json={"registration": "FB-1", "model": "A320", "capacity": 12}
+        ).json()["id"],
+    }
+
+    def create(number, days):
+        day = TODAY + timedelta(days=days)
+        times = {"departure_time": f"{day}T08:30Z", "arrival_time": f"{day}T11:35Z"}
+        response = admin.post("/api/flights", json=places | times | {"flight_number": number, "price": "120.5"})
+        assert response.status_code == 201
+        return response.json()["id"]
+
+    return create
+
+
+@pytest.fixture
+def customer(new_customer):
+    return new_customer("Lina")
+
+
+def book(client, flight_id, number=0, result="SUCCESSFUL"):
+    seat = client.get(f"/api/flights/{flight_id}/seats").json()["seats"][number]
+    response = client.post("/api/bookings", json={"flight_id": flight_id, "seat_id": seat["id"]})
+    assert response.status_code == 201
+    if result:
+        payment = client.post("/api/payments", json={"booking_id": response.json()["id"], "result": result})
+        assert payment.status_code == 201
+    return response.json()["id"]
+
+
+def cancel(client, booking_id, refund="60.250"):
+    return client.post(f"/api/bookings/{booking_id}/cancellation", json={"refund": refund})
+
+
+def test_my_bookings_shows_the_details_and_the_refund(customer, new_flight):
+    far, near = new_flight("FB101", 30), new_flight("FB102", 5)
+    first, second = book(customer, far), book(customer, near)
+    result = customer.get("/api/bookings").json()
+    assert [(b["id"], b["flight_number"], b["refund_now"]) for b in result] == [
+        (second, "FB102", "0.000"),
+        (first, "FB101", "60.250"),
+    ]
+    booking = result[1]
+    assert (booking["status"], booking["origin"], booking["destination"]) == ("CONFIRMED", "AMM", "DXB")
+    assert (booking["seat_number"], booking["total"], booking["refund"]) == ("1A", "120.500", None)
+
+
+def test_customer_without_bookings_gets_an_empty_list(customer):
+    assert customer.get("/api/bookings").json() == []
+    assert customer.get("/api/notifications").json() == []
