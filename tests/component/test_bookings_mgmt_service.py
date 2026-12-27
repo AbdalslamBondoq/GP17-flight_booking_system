@@ -109,3 +109,50 @@ def test_a_cancelled_booking_has_no_ticket_and_its_seat_can_be_booked_again(db, 
     with pytest.raises(bookings.NotFound):
         payments.get_ticket(db, lina, booking_id)
     assert state(db, book(omar, 0, "SUCCESSFUL"))[:2] == ("CONFIRMED", "BOOKED")
+
+
+def test_a_booking_cannot_be_cancelled_twice(db, lina, omar, book):
+    booking_id = book(lina, 0, "SUCCESSFUL")
+    service.cancel_booking(db, lina, booking_id, 60_250, NOW)
+    second = book(omar, 0)
+    with pytest.raises(bookings.BookingRefused, match="Only a confirmed booking"):
+        service.cancel_booking(db, lina, booking_id, 60_250, NOW)
+    # The seat of the next customer is not released.
+    assert state(db, second)[:2] == ("PENDING", "HELD")
+
+
+@pytest.mark.parametrize("result", [None, "FAILED"])
+def test_only_a_confirmed_booking_can_be_cancelled(db, lina, book, result):
+    booking_id = book(lina, 0, result)
+    before = state(db, booking_id)
+    with pytest.raises(bookings.BookingRefused, match="Only a confirmed booking"):
+        service.cancel_booking(db, lina, booking_id, 0, NOW)
+    assert state(db, booking_id) == before
+
+
+def test_a_departed_flight_cannot_be_cancelled(db, lina, book):
+    booking_id = book(lina, 0, "SUCCESSFUL")
+    with pytest.raises(bookings.BookingRefused, match="has departed"):
+        service.cancel_booking(db, lina, booking_id, 0, DEPARTURE)
+    assert state(db, booking_id) == ("COMPLETED", "BOOKED", "SUCCESSFUL", None)
+
+
+def test_a_changed_refund_must_be_confirmed_again(db, lina, book):
+    booking_id = book(lina, 0, "SUCCESSFUL")
+    # The page displayed 50%, but the 14-day limit passed before the customer confirmed.
+    with pytest.raises(bookings.BookingRefused, match="refund for this booking has changed"):
+        service.cancel_booking(db, lina, booking_id, 60_250, LIMIT + timedelta(minutes=1))
+    assert state(db, booking_id) == ("CONFIRMED", "BOOKED", "SUCCESSFUL", None)
+
+
+def test_customer_cannot_cancel_the_booking_of_another_customer(db, lina, omar, book):
+    booking_id = book(lina, 0, "SUCCESSFUL")
+    with pytest.raises(bookings.NotFound):
+        service.cancel_booking(db, omar, booking_id, 60_250, NOW)
+    assert state(db, booking_id)[0] == "CONFIRMED"
+
+
+def test_the_same_policy_applies_when_the_airline_cancelled_the_flight(db, details, flight_id, lina, book):
+    booking_id = book(lina, 0, "SUCCESSFUL")
+    flights.update_flight(db, flight_id, FlightChanges(**details, status="CANCELLED"))
+    assert service.cancel_booking(db, lina, booking_id, 60_250, NOW) == 60_250
