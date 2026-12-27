@@ -24,6 +24,22 @@ NAME = "Maximiliana-Alexandrina Konstantinopoulou-Featherstonehaugh"
 CITY = "Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch"
 
 
+@pytest.fixture
+def flight_id(db):
+    flight = NewFlight(
+        flight_number="FB1010",
+        origin_id=flights.create_airport(db, AirportInput(code="AMM", city="Amman"))["id"],
+        destination_id=flights.create_airport(db, AirportInput(code="LLA", city=CITY))["id"],
+        aircraft_id=flights.create_aircraft(
+            db, AircraftInput(registration="JY-ABCDEFG", model="Boeing 787-9 Dreamliner Extended Range", capacity=40)
+        )["id"],
+        departure_time=DEPARTURE,
+        arrival_time=DEPARTURE + timedelta(hours=3),
+        price="99999.999",
+    )
+    return flights.create_flight(db, flight)["id"]
+
+
 @pytest.fixture(params=WIDTHS)
 def page(request, browser, address):
     page = browser.new_page(viewport={"width": request.param, "height": 800})
@@ -55,4 +71,20 @@ def test_guest_pages_fit_the_screen(page):
     check_layout(page)
     page.get_by_role("button", name="Sign up").first.click()
     playwright_api.expect(page.locator("#register")).to_be_visible()
+    check_layout(page)
+
+
+def test_search_and_seat_pages_fit_the_screen(db, flight_id, page):
+    accounts.register_customer(db, NAME, "customer@example.com", PASSWORD)
+    log_in(page, "customer@example.com")
+    check_layout(page)
+    form = page.locator("#search-form")
+    form.locator("[name=origin_id]").select_option(label="Amman (AMM)")
+    form.locator("[name=destination_id]").select_option(label=f"{CITY} (LLA)")
+    form.get_by_label("Travel date").fill(str(DEPARTURE.date()))
+    form.get_by_role("button", name="Search").click()
+    playwright_api.expect(page.locator(".flight")).to_have_count(1)
+    check_layout(page)
+    page.get_by_role("button", name="View seats").click()
+    playwright_api.expect(page.locator("#seats .seat")).to_have_count(40)
     check_layout(page)
