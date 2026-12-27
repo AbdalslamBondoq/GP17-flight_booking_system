@@ -59,6 +59,8 @@ flowchart TB
     Import -->|Requests flight schedules and prices| Airline
 ```
 
+Rendered image: [deployment_diagram.png](rendered/deployment_diagram.png)
+
 ## 3. Deployment Nodes
 
 | Node | Description |
