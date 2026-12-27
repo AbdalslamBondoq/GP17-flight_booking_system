@@ -112,3 +112,16 @@ def test_booking_pages_fit_the_screen(db, flight_id, page):
     page.get_by_role("button", name="View e-ticket").click()
     playwright_api.expect(page.locator("#ticket")).to_be_visible()
     check_layout(page)
+
+
+def test_flight_administration_pages_fit_the_screen(db, flight_id, page):
+    accounts.create_admin(db, NAME, "admin@example.com", PASSWORD)
+    log_in(page, "admin@example.com")
+    for section, add_button in (("Flights", "Add flight"), ("Airports", "Add airport"), ("Aircraft", "Add aircraft")):
+        page.locator("#admin-nav").get_by_role("button", name=section).click()
+        playwright_api.expect(page.locator("tbody:visible tr").first).to_contain_text("Edit")
+        check_layout(page)
+        page.get_by_role("button", name=add_button).click()
+        playwright_api.expect(page.locator("dialog[open]")).to_be_visible()
+        check_layout(page)
+        page.locator("dialog[open]").get_by_role("button", name="Cancel").click()
