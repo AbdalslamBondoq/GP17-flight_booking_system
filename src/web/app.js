@@ -113,11 +113,19 @@ function openDialog(id) {
   dialog.showModal();
 }
 
+async function endSession() {
+  for (const dialog of document.querySelectorAll("dialog[open]")) dialog.close();
+  await showUser(null);
+  showMessage("Your session has ended. Please log in again.", true);
+}
+
 async function attempt(action, showError = (text) => showMessage(text, true)) {
   try {
     await action();
   } catch (error) {
-    showError(error.message);
+    // The session ended while the user was working, for example because the account was deactivated.
+    if (error.status === 401 && !$("account").hidden) await endSession();
+    else showError(error.message);
   }
 }
 
