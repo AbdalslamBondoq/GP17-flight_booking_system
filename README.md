@@ -76,8 +76,8 @@ Python 3.10 or newer is required. The commands are in [src/README.md](src/README
 
 | Team member | Main responsibility | Commits |
 |---|---|---|
-| Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0) and seat booking (v0.4.0) | 150 |
+| Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0), seat booking (v0.4.0), and the final release (v1.0.0) | 190 |
 | Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0) and payment (v0.5.0) | 157 |
-| Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0) | 134 |
+| Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0) | 175 |
 
-Commit counts are the commits on the `main` branch, including merge commits, as of 27 December 2026 (after PR #71). They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
+Commit counts are the commits on the `main` branch, including merge commits, as of 27 December 2026, including the pull request of v1.0.0. They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
