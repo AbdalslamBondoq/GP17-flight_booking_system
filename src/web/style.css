@@ -37,6 +37,8 @@ button.secondary:hover { background: #1a2a4a; }
 .title { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
 th, td { padding: 12px; text-align: left; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+/* Long names and emails can break, but short words such as a status or a button cannot. */
+th, td :is(span, button) { overflow-wrap: normal; }
 th { font-size: .85rem; color: var(--muted); background: #14233f; }
 .on { color: #5fd39a; }
 .off { color: #ff9a9a; }
