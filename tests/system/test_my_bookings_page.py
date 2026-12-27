@@ -1,0 +1,83 @@
+"""System test: My Bookings and cancellation in a real browser (FR-11 to FR-14).
+
+It needs Playwright (pip install playwright) and Google Chrome, and is skipped without them.
+"""
+
+import re
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from src.auth import service as accounts
+from src.booking import service as bookings
+from src.flights import service as flights
+from src.flights.models import AircraftInput, AirportInput, NewFlight
+from src.payment import service as payments
+
+playwright_api = pytest.importorskip("playwright.sync_api")
+
+PASSWORD = "test-password-1"
+DEPARTURE = datetime.now(timezone.utc).replace(hour=8, minute=30) + timedelta(days=30)
+
+
+@pytest.fixture
+def lina(db):
+    return accounts.register_customer(db, "Lina", "lina@example.com", PASSWORD)["id"]
+
+
+@pytest.fixture
+def flight_id(db):
+    flight = NewFlight(
+        flight_number="FB101",
+        origin_id=flights.create_airport(db, AirportInput(code="AMM", city="Amman"))["id"],
+        destination_id=flights.create_airport(db, AirportInput(code="DXB", city="Dubai"))["id"],
+        aircraft_id=flights.create_aircraft(db, AircraftInput(registration="FB-1", model="Small", capacity=12))["id"],
+        departure_time=DEPARTURE,
+        arrival_time=DEPARTURE + timedelta(hours=3),
+        price="120.5",
+    )
+    return flights.create_flight(db, flight)["id"]
+
+
+@pytest.fixture
+def book(db, lina, flight_id):
+    def create(number, paid):
+        seat_id = bookings.seat_map(db, flight_id)[1][number]["id"]
+        booking_id = bookings.create_booking(db, lina, flight_id, seat_id)
+        if paid:
+            payments.pay(db, lina, booking_id, "SUCCESSFUL")
+        return booking_id
+
+    return create
+
+
+def open_my_bookings(page):
+    login = page.locator("#login")
+    login.get_by_label("Email").fill("lina@example.com")
+    login.get_by_label("Password").fill(PASSWORD)
+    login.get_by_role("button").click()
+    page.get_by_role("button", name="My Bookings", exact=True).click()
+
+
+def test_customer_views_the_ticket_and_cancels_the_booking(book, page):
+    expect = playwright_api.expect
+    book(0, paid=True)
+    open_my_bookings(page)
+    card = page.locator(".booking")
+    expect(card).to_contain_text("FB101: AMM to DXB")
+    expect(card).to_contain_text("Confirmed")
+    expect(page.locator("#notification-list")).to_contain_text("is confirmed")
+
+    card.get_by_role("button", name="View e-ticket").click()
+    expect(page.locator("#ticket-number")).to_have_text(re.compile(r"^TK-[A-Z0-9]{10}$"))
+    page.get_by_role("button", name="Back to My Bookings").click()
+
+    card.get_by_role("button", name="Cancel booking").click()
+    expect(page.locator("#cancel-text")).to_contain_text("Your refund is JOD 60.250.")
+    page.get_by_role("button", name="Keep booking").click()
+    expect(card).to_contain_text("Confirmed")
+    card.get_by_role("button", name="Cancel booking").click()
+    page.get_by_role("button", name="Confirm cancellation").click()
+    expect(page.locator("#message")).to_have_text("The booking is cancelled. Refund: JOD 60.250.")
+    expect(card).to_contain_text("Cancelled")
+    expect(card.get_by_role("button")).to_have_count(0)
