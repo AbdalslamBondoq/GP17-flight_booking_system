@@ -6,9 +6,13 @@ The rules are described in docs/booking_management_specification.md.
 import sqlite3
 from datetime import datetime
 
-from ..booking.service import current_time, expire_holds
+from ..booking.service import BookingRefused, NotFound, current_time, expire_holds
 from ..flights.service import utc_text
 from .refund import refund_fils
+
+NOT_CONFIRMED = "Only a confirmed booking can be cancelled."
+DEPARTED = "This flight has departed, so the booking cannot be cancelled."
+REFUND_CHANGED = "The refund for this booking has changed. Check it and confirm again."
 
 BOOKINGS_QUERY = """
 SELECT bookings.id, bookings.status, bookings.total_fils, bookings.refund_fils, bookings.created_at,
@@ -49,3 +53,36 @@ def list_bookings(
     expire_holds(db, now)
     complete_departed(db, now)
     return [(booking, refund_now(booking, now)) for booking in db.execute(BOOKINGS_QUERY, (user_id,)).fetchall()]
+
+
+def cancel_booking(
+    db: sqlite3.Connection, user_id: int, booking_id: int, shown_refund: int, now: datetime | None = None
+) -> int:
+    """FR-12, FR-13. Cancels a confirmed booking, releases its seat, and returns the recorded refund in fils."""
+    now = now or current_time()
+    complete_departed(db, now)
+    with db:
+        # Take the write lock before the checks, so two requests cannot cancel the same booking.
+        db.execute("BEGIN IMMEDIATE")
+        booking = db.execute(
+            """SELECT bookings.status, bookings.seat_id, bookings.total_fils, flights.departure_time
+               FROM bookings JOIN flights ON flights.id = bookings.flight_id
+               WHERE bookings.id = ? AND bookings.user_id = ?""",
+            (booking_id, user_id),
+        ).fetchone()
+        if booking is None:
+            raise NotFound
+        if booking["status"] == "COMPLETED":
+            raise BookingRefused(DEPARTED)
+        if booking["status"] != "CONFIRMED":
+            raise BookingRefused(NOT_CONFIRMED)
+        refund = refund_now(booking, now)
+        if refund is None:
+            raise BookingRefused(DEPARTED)
+        if refund != shown_refund:
+            raise BookingRefused(REFUND_CHANGED)
+        db.execute("UPDATE bookings SET status = 'CANCELLED', refund_fils = ? WHERE id = ?", (refund, booking_id))
+        db.execute("UPDATE seats SET status = 'AVAILABLE' WHERE id = ?", (booking["seat_id"],))
+        if refund:
+            db.execute("UPDATE payments SET status = 'REFUNDED' WHERE booking_id = ?", (booking_id,))
+    return refund
