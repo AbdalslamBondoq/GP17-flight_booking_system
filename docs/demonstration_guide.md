@@ -33,3 +33,9 @@ Use test names and passwords only. The sample flights leave a number of days aft
 | 4:30 | Team | Show the result of `python -m pytest`. | All |
 
 To show a refund of zero, book the flight from Amman to Dubai, 7 days from today, and cancel it.
+
+## 3. Before Recording
+
+- Practice the steps once with a timer. The video must be shorter than 5 minutes.
+- Run the tests before recording, because the complete test run takes about two minutes. Show the finished result.
+- Do not show personal email addresses, passwords, or other browser tabs.
