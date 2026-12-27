@@ -6,15 +6,29 @@ let seatFlight = null;
 let selectedSeat = null;
 let holdTimer = null;
 let heldBooking = null;
+let goBack = null;
 
 const ENDED = {
   CANCELLED: { label: "Cancelled", title: "The payment failed" },
   EXPIRED: { label: "Expired", title: "Your hold has ended" },
 };
 
+function backTo(name, action) {
+  goBack = action;
+  $("back-to-results").textContent = `Back to ${name}`;
+}
+
+function backToResults() {
+  closeSeats();
+  $("customer").hidden = false;
+  // The number of available seats may have changed.
+  return showResults();
+}
+
 function closeSeats() {
   clearInterval(holdTimer);
   $("booking").hidden = true;
+  backTo("results", backToResults);
 }
 
 function selectSeat(seat, choice) {
@@ -173,9 +187,4 @@ $("payment-form").onsubmit = (event) => {
 
 $("another-seat").onclick = () => attempt(() => showSeats(heldBooking.flight_id));
 
-$("back-to-results").onclick = () => {
-  closeSeats();
-  $("customer").hidden = false;
-  // The number of available seats may have changed.
-  attempt(showResults);
-};
+$("back-to-results").onclick = () => attempt(goBack);
