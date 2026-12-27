@@ -25,6 +25,8 @@ flowchart TD
     class Airline external
 ```
 
+Rendered image: [c4_context.png](rendered/c4_context.png)
+
 ## External System
 
 | External system | Owner | What it provides | How it is handled in this project |

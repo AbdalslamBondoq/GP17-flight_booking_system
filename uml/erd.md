@@ -113,6 +113,8 @@ erDiagram
     }
 ```
 
+Rendered image: [erd.png](rendered/erd.png)
+
 ## 3. Entity Descriptions
 
 | Entity | Description |

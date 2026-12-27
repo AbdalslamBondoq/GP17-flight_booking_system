@@ -46,3 +46,5 @@ flowchart TB
 
     style boundary fill:#ffffff,stroke:#444444,stroke-dasharray:6 4,color:#08427b
 ```
+
+Rendered image: [c4_container.png](rendered/c4_container.png)

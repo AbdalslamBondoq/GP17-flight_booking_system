@@ -100,6 +100,8 @@ sequenceDiagram
     end
 ```
 
+Rendered image: [sequence_booking.png](rendered/sequence_booking.png)
+
 ## 3. Main Process Description
 
 | Step | Description |

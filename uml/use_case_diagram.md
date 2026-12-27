@@ -106,6 +106,8 @@ flowchart LR
     class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC19,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17,UC18 usecase
 ```
 
+Rendered image: [use_case_diagram.png](rendered/use_case_diagram.png)
+
 ## 3. Actor Descriptions
 
 | Actor | Description |

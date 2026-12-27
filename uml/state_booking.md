@@ -34,6 +34,8 @@ stateDiagram-v2
     Completed --> [*]
 ```
 
+Rendered image: [state_booking.png](rendered/state_booking.png)
+
 ## 3. States Description
 
 | State | Description |
