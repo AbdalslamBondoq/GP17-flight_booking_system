@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app(db_path: str | None = None) -> FastAPI:
-    app = FastAPI(title="Flight Booking System", version="0.6.0", lifespan=lifespan)
+    app = FastAPI(title="Flight Booking System", version="1.0.0", lifespan=lifespan)
     app.state.db_path = db_path or database.database_path()
     database.create_tables(app.state.db_path)
     app.include_router(auth_router)
