@@ -198,8 +198,8 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Allows customers to cancel an eligible confirmed booking according to the cancellation policy. |
 | Preconditions | The customer is logged in and owns the booking. The booking is eligible for cancellation. |
 | Trigger | The customer selects the cancellation option. |
-| Main Flow | 1. The customer opens My Bookings. 2. The customer selects a booking. 3. The system displays the booking details and cancellation information. 4. The customer confirms cancellation. 5. The system checks the cancellation policy. 6. The system updates the booking status to cancelled. 7. The system releases the seat. 8. The system processes the applicable refund calculation. |
-| Alternative Flow | If the booking cannot be cancelled, the system displays a message explaining that cancellation is unavailable. |
+| Main Flow | 1. The customer opens My Bookings. 2. The customer selects cancel on a confirmed booking. 3. The system displays the refund and asks for confirmation. 4. The customer confirms cancellation. 5. The system checks the cancellation policy and calculates the refund (UC-14). 6. In one transaction, the system marks the booking as cancelled, releases the seat, and records the refund. |
+| Alternative Flow | If the booking is not confirmed or the flight has departed, the system displays the reason and changes nothing. If the refund changed after it was displayed, the system asks the customer to check it and confirm again. |
 | Postconditions | The booking is cancelled and the seat is released. The applicable refund amount is determined. |
 
 ### UC-14: Calculate Refund
@@ -212,7 +212,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Calculates the refund amount according to the booking cancellation policy. |
 | Preconditions | A valid booking cancellation request has been accepted. |
 | Trigger | The system processes a booking cancellation. |
-| Main Flow | 1. The system retrieves the booking amount and flight departure date. 2. The system calculates the time remaining until departure. 3. If cancellation occurs 14 or more days before departure, the system calculates a 50% refund. 4. If cancellation occurs less than 14 days before departure, the refund is zero. 5. The system records the calculated refund amount. |
+| Main Flow | 1. The system retrieves the booking amount and flight departure date. 2. The system calculates the time remaining until departure. 3. If cancellation occurs 14 or more days before departure, the system calculates a 50% refund. 4. If cancellation occurs less than 14 days before departure, the refund is zero. 5. The system rounds the refund down to a whole fils and records it. A payment with a refund greater than zero is marked as REFUNDED. |
 | Alternative Flow | If booking or departure information is unavailable, the system cannot calculate the refund and records an error. |
 | Postconditions | The refund amount is calculated and stored. |
 
