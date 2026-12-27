@@ -87,6 +87,7 @@ classDiagram
         +confirm()
         +cancel()
         +expire()
+        +complete()
         +calculateRefund()
     }
 
@@ -227,7 +228,7 @@ classDiagram
    
 6. An electronic ticket is issued only after successful payment, in the same transaction that confirms the booking.
    
-7. Customers can cancel confirmed bookings before departure.
+7. Customers can cancel confirmed bookings before departure. A confirmed booking becomes COMPLETED when its flight departs.
    
 8. A 50% refund is provided when cancellation occurs at least 14 days before departure. No refund is provided when cancellation occurs less than 14 days before departure.
    
