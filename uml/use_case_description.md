@@ -42,7 +42,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Preconditions | The user has an existing account. |
 | Trigger | The user selects the login or logout option. |
 | Main Flow | 1. The user opens the login page. 2. The user enters their email and password. 3. The system validates the credentials. 4. The system identifies the user's role. 5. The system grants access to the appropriate pages. 6. When logging out, the user selects the logout option. 7. The system ends the session. |
-| Alternative Flow | If the credentials are incorrect, the system displays an error message and denies access. |
+| Alternative Flow | If the credentials are incorrect, the system displays an error message and denies access. If the session ends while the user is working, the next request returns the user to the login page with a message. |
 | Postconditions | The user is logged in or their session is terminated. |
 
 ### UC-03: Search Flights
