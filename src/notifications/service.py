@@ -21,6 +21,14 @@ JOIN airports AS destination ON destination.id = flights.destination_id
 WHERE bookings.id = ? AND bookings.status = 'CONFIRMED'
 """
 
+LIST_QUERY = """
+SELECT notifications.id, notifications.booking_id, notifications.message, notifications.created_at
+FROM notifications
+JOIN bookings ON bookings.id = notifications.booking_id
+WHERE bookings.user_id = ?
+ORDER BY notifications.id DESC
+"""
+
 
 def confirmation_message(booking: sqlite3.Row) -> str:
     departure = booking["departure_time"].replace("T", " ").replace("Z", " UTC")
@@ -43,3 +51,8 @@ def record_confirmation(db: sqlite3.Connection, booking_id: int, now: datetime |
             )
     except sqlite3.Error:
         logging.getLogger(__name__).exception("The confirmation of booking %s could not be recorded.", booking_id)
+
+
+def list_notifications(db: sqlite3.Connection, user_id: int) -> list[sqlite3.Row]:
+    """Returns the customer's own notifications, the newest first."""
+    return db.execute(LIST_QUERY, (user_id,)).fetchall()
