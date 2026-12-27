@@ -115,6 +115,17 @@
       </article>
     </section>
 
+    <section id="my-bookings" hidden>
+      <h1>My Bookings</h1>
+      <p class="hint">Your bookings, the newest first. Times are in UTC.</p>
+      <p id="no-bookings">You have no bookings yet.</p>
+      <ul id="my-bookings-list"></ul>
+      <div id="notifications">
+        <h2>Booking confirmations</h2>
+        <ul id="notification-list"></ul>
+      </div>
+    </section>
+
     <section id="admin" hidden>
       <nav id="admin-nav" class="tabs" aria-label="Flight administration">
         <button class="secondary" data-section="flights">Flights</button>
@@ -226,6 +237,16 @@
         </select></label>
       <p class="error" role="alert"></p>
       <div class="actions"><button type="button" class="secondary close">Cancel</button><button>Save flight</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+    <form id="cancel-form">
+      <h2 id="cancel-title">Cancel this booking?</h2>
+      <p id="cancel-text"></p>
+      <p class="hint">The refund is 50% at 14 days or more before departure. After that there is no refund.</p>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" class="secondary close">Keep booking</button><button>Confirm cancellation</button></div>
     </form>
   </dialog>
   <script src="app.js"></script>
