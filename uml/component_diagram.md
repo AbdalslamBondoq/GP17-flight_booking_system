@@ -94,6 +94,8 @@ flowchart TB
     Notification --> DB
 ```
 
+Rendered image: [component_diagram.png](rendered/component_diagram.png)
+
 ## 3. Main Component Responsibilities
 
 | Component | Responsibility |
