@@ -103,3 +103,23 @@ def test_customer_can_choose_another_seat_from_my_bookings(book, page):
     page.get_by_role("button", name="Choose another seat").click()
     expect(page.get_by_role("button", name="Seat 1A, held")).to_be_disabled()
     expect(page.get_by_role("button", name="Seat 1B, available")).to_be_enabled()
+
+
+def test_page_shows_the_reason_when_the_booking_was_already_cancelled(db, book, page):
+    expect = playwright_api.expect
+    book(0, paid=True)
+    open_my_bookings(page)
+    page.get_by_role("button", name="Cancel booking").click()
+    with db:
+        db.execute("UPDATE bookings SET status = 'CANCELLED', refund_fils = 60250")
+        db.execute("UPDATE seats SET status = 'AVAILABLE'")
+    page.get_by_role("button", name="Confirm cancellation").click()
+    expect(page.locator("#message")).to_have_text("Only a confirmed booking can be cancelled.")
+    expect(page.locator(".booking")).to_contain_text("Cancelled")
+
+
+def test_page_shows_a_message_when_there_are_no_bookings(lina, page):
+    open_my_bookings(page)
+    playwright_api.expect(page.locator("#no-bookings")).to_be_visible()
+    page.get_by_role("button", name="Find a flight").click()
+    playwright_api.expect(page.locator("#search-form")).to_be_visible()
