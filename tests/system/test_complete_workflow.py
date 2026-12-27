@@ -58,3 +58,31 @@ def book_and_pay(page, seat, price):
     page.get_by_role("button", name="Book seat").click()
     page.get_by_role("button", name=f"Pay JOD {price}").click()
     playwright_api.expect(page.locator("#ticket-number")).to_have_text(re.compile(r"^TK-[A-Z0-9]{10}$"))
+
+
+def test_customer_completes_a_booking_on_a_phone_and_on_a_desktop(db, device):
+    expect = playwright_api.expect
+    flight = NewFlight(
+        flight_number="FB101",
+        origin_id=flights.create_airport(db, AirportInput(code="AMM", city="Amman"))["id"],
+        destination_id=flights.create_airport(db, AirportInput(code="DXB", city="Dubai"))["id"],
+        aircraft_id=flights.create_aircraft(db, AircraftInput(registration="FB-1", model="Small", capacity=12))["id"],
+        departure_time=DEPARTURE,
+        arrival_time=DEPARTURE + timedelta(hours=3),
+        price="120.5",
+    )
+    flights.create_flight(db, flight)
+    sign_up(device, "Lina", "lina@example.com")
+    log_in(device, "lina@example.com")
+    search(device, "Amman (AMM)", "Dubai (DXB)", DEPARTURE.date())
+    book_and_pay(device, "2C", "120.500")
+    number = device.locator("#ticket-number").text_content()
+
+    device.get_by_role("button", name="My Bookings", exact=True).click()
+    expect(device.locator(".booking")).to_contain_text("Confirmed")
+    expect(device.locator("#notification-list")).to_contain_text(number)
+    device.get_by_role("button", name="Cancel booking").click()
+    device.get_by_role("button", name="Confirm cancellation").click()
+    expect(device.locator("#message")).to_have_text("The booking is cancelled. Refund: JOD 60.250.")
+    device.get_by_role("button", name="Log out").click()
+    expect(device.locator("#login")).to_be_visible()
