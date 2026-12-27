@@ -46,3 +46,9 @@ def test_open_dialog_closes_when_the_administrator_is_deactivated(db, page):
     expect(page.locator("#message")).to_have_text(ENDED)
     expect(page.locator("dialog[open]")).to_have_count(0)
     expect(page.locator("#admin")).to_be_hidden()
+
+
+def test_wrong_password_is_not_reported_as_an_ended_session(db, page):
+    accounts.register_customer(db, "Lina", "lina@example.com", PASSWORD)
+    log_in(page, "lina@example.com", "wrong-password")
+    playwright_api.expect(page.locator("#message")).to_have_text("Incorrect email or password.")
