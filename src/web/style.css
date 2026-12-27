@@ -40,8 +40,8 @@ th, td { padding: 12px; text-align: left; border-top: 1px solid var(--line); ove
 th { font-size: .85rem; color: var(--muted); background: #14233f; }
 .on { color: #5fd39a; }
 .off { color: #ff9a9a; }
-#admin-nav { margin-bottom: 24px; }
-#admin-nav [aria-current] { color: #fff; background: var(--blue); border-color: transparent; }
+nav.tabs { margin-bottom: 24px; }
+nav.tabs [aria-current] { color: #fff; background: var(--blue); border-color: transparent; }
 td .actions { flex-wrap: nowrap; }
 #flights-section :is(th, td) { white-space: nowrap; }
 #rejected { margin: 0 0 16px; padding: 0; list-style: none; color: #ff9a9a; }
