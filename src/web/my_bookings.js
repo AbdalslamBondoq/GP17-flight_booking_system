@@ -55,12 +55,20 @@ function bookingCard(booking) {
   return card;
 }
 
+function notificationItem(notification) {
+  const item = element("li", notification.message);
+  item.append(element("small", `${shownTime(notification.created_at)} UTC`));
+  return item;
+}
+
 async function showMyBookings() {
-  const bookings = await api("GET", "/bookings");
+  const [bookings, notifications] = await Promise.all([api("GET", "/bookings"), api("GET", "/notifications")]);
   showMessage("");
   showCustomerPage("bookings");
   $("no-bookings").hidden = bookings.length > 0;
   $("my-bookings-list").replaceChildren(...bookings.map(bookingCard));
+  $("notifications").hidden = !notifications.length;
+  $("notification-list").replaceChildren(...notifications.map(notificationItem));
 }
 
 async function openBooking(id) {
