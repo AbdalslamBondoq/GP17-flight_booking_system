@@ -9,6 +9,7 @@ const BOOKING_STATUS = {
   CANCELLED: { label: "Cancelled", className: "off" },
   EXPIRED: { label: "Expired", className: "off" },
 };
+let cancelledBooking = null;
 
 function showCustomerPage(name) {
   closeSeats();
@@ -26,6 +27,9 @@ function bookingActions(booking) {
   }
   if (["CONFIRMED", "COMPLETED"].includes(booking.status)) {
     actions.push(button("View e-ticket", () => openBooking(booking.id)));
+  }
+  if (booking.refund_now !== null) {
+    actions.push(button("Cancel booking", () => askToCancel(booking)));
   }
   return actions;
 }
@@ -76,6 +80,36 @@ async function openBooking(id) {
   $("booking-title").textContent = "Your e-ticket";
   $("booking-hint").textContent = "";
 }
+
+function askToCancel(booking) {
+  cancelledBooking = booking;
+  openDialog("cancel-dialog");
+  $("cancel-text").textContent = `Flight ${booking.flight_number}, seat ${booking.seat_number}. `
+    + `You paid JOD ${booking.total}. Your refund is JOD ${booking.refund_now}.`;
+}
+
+$("cancel-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const dialog = $("cancel-dialog");
+  attempt(async () => {
+    const { id, refund_now } = cancelledBooking;
+    try {
+      const { refund } = await api("POST", `/bookings/${id}/cancellation`, { refund: refund_now });
+      dialog.close();
+      await showMyBookings();
+      showMessage(`The booking is cancelled. Refund: JOD ${refund}.`);
+    } catch (error) {
+      if (error.status !== 409) throw error;
+      // The booking or its refund changed after the page was loaded, so the list on the page is old.
+      dialog.close();
+      await showMyBookings();
+      throw error;
+    }
+  }, (text) => {
+    if (dialog.open) dialog.querySelector(".error").textContent = text;
+    else showMessage(text, true);
+  });
+});
 
 document.querySelector('[data-page="search"]').onclick = () => {
   showMessage("");
