@@ -112,7 +112,7 @@ sequenceDiagram
 | 6. Payment Verification | The backend verifies the payment result and checks that the seat hold is still valid. |
 | 7. Confirm Booking | If payment succeeds within the hold period, the backend confirms the booking and marks the seat as booked. |
 | 8. Generate E-ticket | The system generates the e-ticket in the same transaction that confirms the booking. |
-| 9. Notification | The system records a simulated booking confirmation notification. |
+| 9. Notification | After the booking is confirmed, the system records a simulated booking confirmation notification. An error here is logged and does not change the booking. |
 | 10. Release Seat | If payment fails or the hold expires, the system releases the seat. |
 
 ## 4. Alternative Scenarios

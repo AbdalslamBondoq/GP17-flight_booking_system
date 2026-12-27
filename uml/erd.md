@@ -107,7 +107,7 @@ erDiagram
 
     NOTIFICATION {
         int id PK
-        int booking_id FK
+        int booking_id FK, UK
         string message
         datetime created_at
     }
@@ -199,6 +199,7 @@ erDiagram
 ### NOTIFICATION
 - Each notification belongs to one booking.
 - A notification is recorded only after the booking is confirmed.
+- A booking has at most one notification, because `booking_id` is unique in NOTIFICATION.
 - Notifications are simulated and are not sent as real emails.
 
 ## 5. Cancellation and Refund Policy
@@ -206,8 +207,9 @@ erDiagram
 - Customers can cancel confirmed bookings before flight departure.
 - If cancellation occurs 14 days or more before departure, the customer receives a 50% refund.
 - If cancellation occurs less than 14 days before departure, no refund is provided.
-- The refund amount is stored in the `refund_fils` attribute of BOOKING.
-- The payment status is updated according to the refund result.
+- The refund amount is stored in the `refund_fils` attribute of BOOKING, rounded down to a whole fils. It is empty while the booking is not cancelled by the customer.
+- The payment becomes REFUNDED if the refund is greater than zero. Otherwise it stays SUCCESSFUL.
+- The booking, the seat, the refund, and the payment are updated in one transaction.
 
 ## 6. Relationship and Cardinality Explanation
 

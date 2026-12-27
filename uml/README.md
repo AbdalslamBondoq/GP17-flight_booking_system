@@ -12,6 +12,7 @@ Editable diagram sources for the Flight Booking System. Each file contains a Mer
 | [use_case_description.md](use_case_description.md) | Use case descriptions |
 | [class_diagram.md](class_diagram.md) | Class diagram |
 | [sequence_booking.md](sequence_booking.md) | Booking sequence diagram |
+| [sequence_cancellation.md](sequence_cancellation.md) | Cancellation sequence diagram |
 | [activity_booking.md](activity_booking.md) | Booking activity diagram |
 | [state_booking.md](state_booking.md) | Booking state diagram |
 | [erd.md](erd.md) | Entity relationship diagram |

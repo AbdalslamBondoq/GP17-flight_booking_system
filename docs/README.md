@@ -11,4 +11,5 @@
 | [search_specification.md](search_specification.md) | Search inputs, results, filters, sorting, and response time |
 | [booking_specification.md](booking_specification.md) | Seat map, pending bookings, and the 10-minute seat hold |
 | [payment_specification.md](payment_specification.md) | Simulated payment, booking confirmation, and e-tickets |
+| [booking_management_specification.md](booking_management_specification.md) | My Bookings, cancellation, refunds, and confirmation notifications |
 | [testing.md](testing.md) | Test strategy and results for each version |

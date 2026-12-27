@@ -49,8 +49,14 @@ This document describes how the system is tested and records the test results fo
 | Reject a payment for a cancelled or departed flight | FR-09 | Component | v0.5.0 |
 | Reject a second payment for the same booking, including two simultaneous requests | FR-09 | Integration | v0.5.0 |
 | A customer cannot pay for or view the e-ticket of another customer's booking | FR-09, FR-10 | Integration | v0.5.0 |
-| Refund is 50% at 14 or more days before departure and zero otherwise | FR-13 | Unit | v0.6.0 |
-| A customer sees only their own bookings and can cancel an eligible one | FR-11, FR-12 | Integration | v0.6.0 |
+| Refund is 50% at 14 or more days before departure and zero otherwise, including exactly 14 days | FR-13 | Unit | v0.6.0 |
+| A customer sees only their own bookings, the newest first, and can cancel an eligible one | FR-11, FR-12 | Integration | v0.6.0 |
+| Cancelling a confirmed booking releases the seat, records the refund, and hides the e-ticket | FR-12, FR-13 | Component | v0.6.0 |
+| Reject cancelling a pending, cancelled, expired, or completed booking, and a booking of another customer | FR-12 | Component | v0.6.0 |
+| A confirmed booking becomes COMPLETED after departure, but not when the airline cancelled the flight | FR-11 | Component | v0.6.0 |
+| Two simultaneous cancellations of the same booking: only one is accepted | FR-12, FR-13 | Integration | v0.6.0 |
+| A confirmed booking has one notification; a failed payment and an expired booking have none | FR-14 | Component | v0.6.0 |
+| An error while recording the notification does not change the confirmed booking | FR-14 | Component | v0.6.0 |
 | Search, book, pay, and view the e-ticket on desktop and mobile widths | NFR-03 | System | v1.0.0 |
 
 ## 4. Results by Version

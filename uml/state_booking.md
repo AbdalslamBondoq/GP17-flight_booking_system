@@ -42,7 +42,7 @@ stateDiagram-v2
 | Confirmed | The payment succeeded while the hold was active. The seat is `BOOKED`. The customer can view the e-ticket and the simulated booking confirmation. |
 | Cancelled | The payment failed while the hold was active, or the customer cancelled the confirmed booking before departure. The seat is `AVAILABLE` again. A refund is recorded when the cancellation is eligible. |
 | Expired | The 10-minute hold ended before payment succeeded. The seat is `AVAILABLE` again. A late payment cannot confirm this booking. |
-| Completed | The flight departed while the booking was confirmed. The seat stays `BOOKED` and the booking is kept as a past trip. |
+| Completed | The flight departed while the booking was confirmed. The seat stays `BOOKED` and the booking is kept as a past trip. It can no longer be cancelled. |
 
 ## 4. Stimulus Description
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | Payment failed | The simulated payment for a pending booking returns failure (FR-09). |
 | Hold timeout | 10 minutes have passed since the seat was held and the booking is still pending (FR-08). |
 | Cancel | The customer cancels their own confirmed booking (FR-12). |
-| Flight departed | The departure time of the flight has passed. |
+| Flight departed | The departure time of the flight has passed and the airline did not cancel the flight. The backend checks this before it shows or cancels bookings. |
 
 ## 5. Guard Conditions
 
@@ -68,5 +68,6 @@ stateDiagram-v2
 - [Requirements](../docs/requirements.md)
 - [Class Diagram](class_diagram.md) (`Booking`, `BookingStatus`, `Seat`, `SeatStatus`)
 - [Booking Sequence Diagram](sequence_booking.md)
+- [Cancellation Sequence Diagram](sequence_cancellation.md)
 - [Booking Activity Diagram](activity_booking.md)
 - [Use Case Descriptions](use_case_description.md)
