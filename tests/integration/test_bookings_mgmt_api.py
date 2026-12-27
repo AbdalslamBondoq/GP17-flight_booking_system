@@ -64,3 +64,34 @@ def test_my_bookings_shows_the_details_and_the_refund(customer, new_flight):
 def test_customer_without_bookings_gets_an_empty_list(customer):
     assert customer.get("/api/bookings").json() == []
     assert customer.get("/api/notifications").json() == []
+
+
+def test_cancellation_returns_the_refund_and_releases_the_seat(customer, new_flight):
+    flight_id = new_flight("FB101", 30)
+    booking_id = book(customer, flight_id)
+    response = cancel(customer, booking_id)
+    assert response.status_code == 200
+    assert response.json() == {"id": booking_id, "status": "CANCELLED", "refund": "60.250"}
+    (booking,) = customer.get("/api/bookings").json()
+    assert (booking["status"], booking["refund"], booking["refund_now"]) == ("CANCELLED", "60.250", None)
+    assert customer.get(f"/api/bookings/{booking_id}/ticket").status_code == 404
+    assert customer.get(f"/api/flights/{flight_id}/seats").json()["seats"][0]["status"] == "AVAILABLE"
+
+
+def test_a_wrong_refund_and_a_second_cancellation_are_refused(customer, new_flight):
+    booking_id = book(customer, new_flight("FB101", 5))
+    changed = cancel(customer, booking_id, "60.250")
+    assert (changed.status_code, changed.json()["detail"]) == (
+        409,
+        "The refund for this booking has changed. Check it and confirm again.",
+    )
+    assert cancel(customer, booking_id, "0").status_code == 200
+    second = cancel(customer, booking_id, "0")
+    assert (second.status_code, second.json()["detail"]) == (409, "Only a confirmed booking can be cancelled.")
+
+
+@pytest.mark.parametrize("body", [{}, {"refund": "-1"}, {"refund": "1.0001"}, {"refund": "0", "status": "COMPLETED"}])
+def test_invalid_cancellation_input_is_refused(customer, new_flight, body):
+    booking_id = book(customer, new_flight("FB101", 30))
+    assert customer.post(f"/api/bookings/{booking_id}/cancellation", json=body).status_code == 422
+    assert customer.get("/api/bookings").json()[0]["status"] == "CONFIRMED"
