@@ -192,6 +192,8 @@ classDiagram
     Payment --> PaymentStatus
 ```
 
+Rendered image: [class_diagram.png](rendered/class_diagram.png)
+
 
 ## 3. Main Class Responsibilities
 
