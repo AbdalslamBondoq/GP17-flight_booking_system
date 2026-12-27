@@ -1,6 +1,6 @@
 # UML and Architecture Diagrams
 
-Editable diagram sources for the Flight Booking System. Each file contains a Mermaid diagram with a short explanation. Exported images are stored in `rendered/`.
+Editable diagram sources for the Flight Booking System. Each file contains a Mermaid diagram with a short explanation. `rendered/` holds one PNG image of each diagram, with the same name as its source, and [one PDF](rendered/flight_booking_diagrams.pdf) with all diagrams.
 
 | File | Diagram |
 |---|---|
@@ -17,4 +17,4 @@ Editable diagram sources for the Flight Booking System. Each file contains a Mer
 | [state_booking.md](state_booking.md) | Booking state diagram |
 | [erd.md](erd.md) | Entity relationship diagram |
 
-When the implementation changes the design, the affected diagram is updated in the same increment.
+When the implementation changes the design, the affected diagram is updated in the same increment, and its image and the PDF are rendered again.
