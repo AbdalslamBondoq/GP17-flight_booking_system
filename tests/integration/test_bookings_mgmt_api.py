@@ -95,3 +95,17 @@ def test_invalid_cancellation_input_is_refused(customer, new_flight, body):
     booking_id = book(customer, new_flight("FB101", 30))
     assert customer.post(f"/api/bookings/{booking_id}/cancellation", json=body).status_code == 422
     assert customer.get("/api/bookings").json()[0]["status"] == "CONFIRMED"
+
+
+def test_only_one_of_two_simultaneous_cancellations_is_accepted(customer, new_flight):
+    flight_id = new_flight("FB101", 30)
+    for number in range(4):
+        booking_id = book(customer, flight_id, number)
+        barrier = Barrier(2)
+
+        def request(_, booking_id=booking_id, barrier=barrier):
+            barrier.wait()
+            return cancel(customer, booking_id).status_code
+
+        with ThreadPoolExecutor(2) as pool:
+            assert sorted(pool.map(request, range(2))) == [200, 409]
