@@ -109,3 +109,29 @@ def test_only_one_of_two_simultaneous_cancellations_is_accepted(customer, new_fl
 
         with ThreadPoolExecutor(2) as pool:
             assert sorted(pool.map(request, range(2))) == [200, 409]
+
+
+def test_customers_cannot_see_or_cancel_the_bookings_of_others(customer, new_customer, new_flight):
+    booking_id = book(customer, new_flight("FB101", 30))
+    omar = new_customer("Omar")
+    assert omar.get("/api/bookings").json() == []
+    assert omar.get("/api/notifications").json() == []
+    assert cancel(omar, booking_id).status_code == 404
+    assert customer.get("/api/bookings").json()[0]["status"] == "CONFIRMED"
+
+
+def test_only_a_customer_can_use_my_bookings(new_client, admin, manager, customer, new_flight):
+    booking_id = book(customer, new_flight("FB101", 30))
+    for client, status in [(new_client(), 401), (admin, 403), (manager, 403)]:
+        assert client.get("/api/bookings").status_code == status
+        assert client.get("/api/notifications").status_code == status
+        assert cancel(client, booking_id).status_code == status
+
+
+def test_notification_is_listed_after_a_successful_payment_only(customer, new_flight):
+    flight_id = new_flight("FB101", 30)
+    book(customer, flight_id, 0, "FAILED")
+    booking_id = book(customer, flight_id, 0)
+    (notification,) = customer.get("/api/notifications").json()
+    assert notification["booking_id"] == booking_id
+    assert "FB101 from AMM to DXB is confirmed" in notification["message"]
