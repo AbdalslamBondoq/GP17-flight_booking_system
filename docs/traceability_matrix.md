@@ -1,8 +1,8 @@
 # Traceability Matrix - Flight Booking System (Group 17)
 
-This matrix maps the 16 functional requirements and 4 non-functional requirements in [Requirements](requirements.md) to their use cases, design artifacts, planned versions, and validation activities. Version assignments and planned implementation modules follow the [Incremental Development Plan](incremental_development_plan.md). The module and test entries are marked (planned) until the code and tests exist.
+This matrix maps the 16 functional requirements and 4 non-functional requirements in [Requirements](requirements.md) to their use cases, design artifacts, planned versions, and validation activities. Version assignments and planned implementation modules follow the [Incremental Development Plan](incremental_development_plan.md).
 
-For versions v0.1.0 through v0.6.0, each version has a corresponding design version with the `-design` suffix. For example, a row assigned to v0.4.0 is designed in v0.4.0-design and implemented in v0.4.0. The final integration release is v1.0.0.
+For versions v0.1.0 through v0.6.0, each version has a corresponding design version with the `-design` suffix. For example, a row assigned to v0.4.0 is designed in v0.4.0-design and implemented in v0.4.0. The final integration release is v1.0.0. `tests/system/test_complete_workflow.py` checks the customer, administrator, and System Manager workflows together, in addition to the tests in each row.
 
 ## 1. Functional Requirements Traceability
 
