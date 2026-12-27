@@ -22,3 +22,4 @@ The summary of every task is in [`docs/ai_development_log.md`](../docs/ai_develo
 | [v0.5.0-payment-design.md](v0.5.0-payment-design.md) | v0.5.0-design | Design of simulated payment, booking confirmation, and e-tickets |
 | [v0.5.0-payment-implementation.md](v0.5.0-payment-implementation.md) | v0.5.0 | Implementing simulated payment, booking confirmation, and e-tickets |
 | [v0.6.0-booking-management-design.md](v0.6.0-booking-management-design.md) | v0.6.0-design | Design of My Bookings, cancellation, refunds, and confirmation notifications |
+| [v0.6.0-booking-management-implementation.md](v0.6.0-booking-management-implementation.md) | v0.6.0 | Implementing My Bookings, cancellation, refunds, and confirmation notifications |

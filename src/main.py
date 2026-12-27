@@ -12,7 +12,9 @@ from . import database
 from .auth.routes import router as auth_router
 from .booking.expiry import expire_regularly
 from .booking.routes import router as booking_router
+from .bookings_mgmt.routes import router as bookings_mgmt_router
 from .flights.routes import router as flights_router
+from .notifications.routes import router as notifications_router
 from .payment.routes import router as payment_router
 from .search.routes import router as search_router
 
@@ -30,7 +32,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app(db_path: str | None = None) -> FastAPI:
-    app = FastAPI(title="Flight Booking System", version="0.5.0", lifespan=lifespan)
+    app = FastAPI(title="Flight Booking System", version="0.6.0", lifespan=lifespan)
     app.state.db_path = db_path or database.database_path()
     database.create_tables(app.state.db_path)
     app.include_router(auth_router)
@@ -38,5 +40,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
     app.include_router(search_router)
     app.include_router(booking_router)
     app.include_router(payment_router)
+    app.include_router(bookings_mgmt_router)
+    app.include_router(notifications_router)
     app.mount("/", StaticFiles(directory=WEB_FOLDER, html=True), name="web")
     return app

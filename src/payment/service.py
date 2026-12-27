@@ -9,6 +9,7 @@ import string
 from datetime import datetime
 
 from ..booking.service import BookingRefused, NotFound, current_time, expire_holds, open_flight, time_text
+from ..notifications.service import record_confirmation
 
 HOLD_ENDED = "The hold on this seat has ended. Choose a seat again."
 ALREADY_PAID = "This booking already has a payment."
@@ -27,7 +28,7 @@ JOIN seats ON seats.id = bookings.seat_id
 JOIN flights ON flights.id = bookings.flight_id
 JOIN airports AS origin ON origin.id = flights.origin_id
 JOIN airports AS destination ON destination.id = flights.destination_id
-WHERE bookings.id = ? AND bookings.user_id = ?
+WHERE bookings.id = ? AND bookings.user_id = ? AND bookings.status IN ('CONFIRMED', 'COMPLETED')
 """
 
 
@@ -87,11 +88,14 @@ def finish_payment(db: sqlite3.Connection, booking_id: int, result: str, now: da
 def pay(db: sqlite3.Connection, user_id: int, booking_id: int, result: str) -> str:
     """FR-09. Pays for a booking. The payment service is simulated: it returns the result the customer selected."""
     start_payment(db, user_id, booking_id)
-    return finish_payment(db, booking_id, result)
+    status = finish_payment(db, booking_id, result)
+    if status == "SUCCESSFUL":
+        record_confirmation(db, booking_id)
+    return status
 
 
 def get_ticket(db: sqlite3.Connection, user_id: int, booking_id: int) -> sqlite3.Row:
-    """FR-10. Returns the e-ticket of the customer's own booking."""
+    """FR-10. Returns the e-ticket of the customer's own booking. A cancelled booking has no valid e-ticket."""
     ticket = db.execute(TICKET_QUERY, (booking_id, user_id)).fetchone()
     if ticket is None:
         raise NotFound
