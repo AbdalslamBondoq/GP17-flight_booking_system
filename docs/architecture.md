@@ -56,7 +56,7 @@ FR-07 covers seat selection and booking creation. FR-08 covers the 10-minute hol
 
 ### 3. Simulated payments and notifications
 
-The backend calls the Payment Service and Notification Service as internal modules. Payment processing, refunds, and confirmation messages are simulated within the application.
+The backend calls the Payment Service and Notification Service as internal modules. Payment processing, refunds, and confirmation messages are simulated within the application. The confirmation is recorded after the booking is confirmed, so an error in it cannot undo a confirmed booking.
 
 ### 4. Role-based access
 
@@ -74,7 +74,7 @@ FR-02 assigns administrator account creation to the System Manager. NFR-04 restr
 
 ### 5. Cancellations and refunds
 
-A customer can cancel a confirmed booking before departure. The backend cancels the booking, releases the seat, and records the refund amount. A cancellation at least 14 days before departure receives a 50% refund. A cancellation less than 14 days before departure receives no refund.
+A customer can cancel a confirmed booking before departure. The backend cancels the booking, releases the seat, and records the refund amount. A cancellation at least 14 days before departure receives a 50% refund. A cancellation less than 14 days before departure receives no refund. All these changes are saved in one transaction. See the [booking management specification](booking_management_specification.md).
 
 ## Diagrams
 
