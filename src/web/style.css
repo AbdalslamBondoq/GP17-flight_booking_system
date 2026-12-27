@@ -45,7 +45,7 @@ th { font-size: .85rem; color: var(--muted); background: #14233f; }
 nav.tabs { margin-bottom: 24px; }
 nav.tabs [aria-current] { color: #fff; background: var(--blue); border-color: transparent; }
 td .actions { flex-wrap: nowrap; }
-#flights-section :is(th, td) { white-space: nowrap; }
+#flights-section :is(th, td) { padding-inline: 8px; white-space: nowrap; }
 #rejected { margin: 0 0 16px; padding: 0; list-style: none; color: #ff9a9a; }
 .panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; align-items: end;
   margin-bottom: 20px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
@@ -126,7 +126,7 @@ dialog .actions { justify-content: flex-end; }
   tr { padding: 10px 0; border-top: 1px solid var(--line); }
   td { padding: 4px 16px; border: 0; }
   td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
-  #flights-section td { white-space: normal; }
+  #flights-section td { padding-inline: 16px; white-space: normal; }
 }
 @media (max-width: 640px) {
   .flight { grid-template-columns: minmax(0, 1fr); }
