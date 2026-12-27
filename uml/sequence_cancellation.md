@@ -48,6 +48,8 @@ sequenceDiagram
     end
 ```
 
+Rendered image: [sequence_cancellation.png](rendered/sequence_cancellation.png)
+
 ## 3. Main Process Description
 
 | Step | Description |
