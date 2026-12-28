@@ -164,10 +164,24 @@
     </section>
 
     <section id="my-bookings" hidden>
-      <h1>My Bookings</h1>
+      <div class="title">
+        <h1>My Bookings</h1>
+        <select id="booking-filter" aria-label="Status">
+          <option value="">All statuses</option>
+          <option value="PENDING">Waiting for payment</option>
+          <option value="CONFIRMED">Confirmed</option>
+          <option value="COMPLETED">Completed</option>
+          <option value="CANCELLED">Cancelled</option>
+          <option value="EXPIRED">Expired</option>
+        </select>
+      </div>
       <p class="hint">Your bookings, the newest first. Times are in UTC.</p>
-      <p id="no-bookings">You have no bookings yet.</p>
-      <ul id="my-bookings-list"></ul>
+      <p id="no-bookings"></p>
+      <table id="bookings-table">
+        <thead><tr><th>Flight</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Seat</th><th>Amount</th>
+          <th>Refund</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="my-bookings-list"></tbody>
+      </table>
       <div id="notifications">
         <h2>Booking confirmations</h2>
         <ul id="notification-list"></ul>

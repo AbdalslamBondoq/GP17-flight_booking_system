@@ -5,11 +5,12 @@
 const BOOKING_STATUS = {
   PENDING: { label: "Waiting for payment", className: "waiting" },
   CONFIRMED: { label: "Confirmed", className: "on" },
-  COMPLETED: { label: "Completed", className: "" },
+  COMPLETED: { label: "Completed", className: "done" },
   CANCELLED: { label: "Cancelled", className: "off" },
   EXPIRED: { label: "Expired", className: "off" },
 };
 let cancelledBooking = null;
+let allBookings = [];
 
 function showCustomerPage(name) {
   closeSeats();
@@ -34,25 +35,32 @@ function bookingActions(booking) {
   return actions;
 }
 
-function bookingCard(booking) {
-  const card = element("li", "", "booking");
+function bookingRow(booking) {
+  const row = element("tr", "", "booking");
   const status = BOOKING_STATUS[booking.status];
-  const facts = element("dl", "", "facts");
-  facts.append(
-    ...detail("Departure (UTC)", shownTime(booking.departure_time)),
-    ...detail("Arrival (UTC)", shownTime(booking.arrival_time)),
-    ...detail("Seat", booking.seat_number),
-    ...detail("Amount", `JOD ${booking.total}`),
+  const flight = labelled("Flight", element("b", booking.flight_number));
+  if (booking.flight_status === "CANCELLED") flight.append(element("small", "The airline cancelled this flight.", "off"));
+  row.append(
+    flight,
+    labelled("Route", `${booking.origin} → ${booking.destination}`),
+    labelled("Departure", shownTime(booking.departure_time)),
+    labelled("Arrival", shownTime(booking.arrival_time)),
+    labelled("Seat", booking.seat_number),
+    labelled("Amount", `JOD ${booking.total}`),
+    labelled("Refund", booking.refund === null ? "-" : `JOD ${booking.refund}`),
+    labelled("Status", pill(status.label, status.className)),
+    cell(block("actions", ...bookingActions(booking))),
   );
-  if (booking.refund !== null) facts.append(...detail("Refund", `JOD ${booking.refund}`));
-  card.append(
-    block("title", element("h2", `${booking.flight_number}: ${booking.origin} to ${booking.destination}`),
-      element("b", status.label, status.className)),
-    facts,
-  );
-  if (booking.flight_status === "CANCELLED") card.append(element("p", "The airline cancelled this flight.", "off"));
-  card.append(block("actions", ...bookingActions(booking)));
-  return card;
+  return row;
+}
+
+function showBookingRows() {
+  const status = $("booking-filter").value;
+  const rows = allBookings.filter((booking) => !status || booking.status === status).map(bookingRow);
+  $("no-bookings").textContent = allBookings.length ? "No bookings have this status." : "You have no bookings yet.";
+  $("no-bookings").hidden = rows.length > 0;
+  $("bookings-table").hidden = !rows.length;
+  $("my-bookings-list").replaceChildren(...rows);
 }
 
 function notificationItem(notification) {
@@ -65,8 +73,8 @@ async function showMyBookings() {
   const [bookings, notifications] = await Promise.all([api("GET", "/bookings"), api("GET", "/notifications")]);
   showMessage("");
   showCustomerPage("bookings");
-  $("no-bookings").hidden = bookings.length > 0;
-  $("my-bookings-list").replaceChildren(...bookings.map(bookingCard));
+  allBookings = bookings;
+  showBookingRows();
   $("notifications").hidden = !notifications.length;
   $("notification-list").replaceChildren(...notifications.map(notificationItem));
 }
@@ -84,9 +92,7 @@ async function openBooking(id) {
     showBooking(booking);
     return;
   }
-  showTicket(ticket);
-  $("booking-title").textContent = "Your e-ticket";
-  $("booking-hint").textContent = "";
+  showTicket(ticket, false);
 }
 
 function askToCancel(booking) {
@@ -125,4 +131,8 @@ document.querySelector('[data-page="search"]').onclick = () => {
   // The number of available seats may have changed.
   if (lastSearch && !$("results").hidden) attempt(showResults);
 };
-document.querySelector('[data-page="bookings"]').onclick = () => attempt(showMyBookings);
+document.querySelector('[data-page="bookings"]').onclick = () => {
+  $("booking-filter").value = "";
+  attempt(showMyBookings);
+};
+$("booking-filter").onchange = showBookingRows;
