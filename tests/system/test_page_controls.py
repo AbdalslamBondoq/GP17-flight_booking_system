@@ -48,6 +48,21 @@ def log_in(page, email):
     login.get_by_role("button").click()
 
 
+def test_customer_browses_all_flights_and_searches_without_a_date(db, flight_ids, page):
+    expect = playwright_api.expect
+    accounts.register_customer(db, "Lina", "lina@example.com", PASSWORD)
+    log_in(page, "lina@example.com")
+    expect(page.locator("#result-text")).to_have_text("12 flights found")
+    expect(page.locator(".flight")).to_have_count(6)
+    form = page.locator("#search-form")
+    form.locator("[name=origin_id]").select_option(label="Dubai (DXB)")
+    form.get_by_role("button", name="Search").click()
+    expect(page.locator("#result-text")).to_have_text("No flights were found.")
+    form.locator("[name=origin_id]").select_option(label="Amman (AMM)")
+    form.get_by_role("button", name="Search").click()
+    expect(page.locator("#result-text")).to_have_text("12 flights found")
+
+
 def test_customer_swaps_the_airports_and_limits_the_price_with_the_slider(db, flight_ids, page):
     expect = playwright_api.expect
     accounts.register_customer(db, "Lina", "lina@example.com", PASSWORD)
