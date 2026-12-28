@@ -61,6 +61,37 @@ flowchart TB
 
 Rendered image: [deployment_diagram.png](rendered/deployment_diagram.png)
 
+### Deployment with Docker
+
+The application server can also run the system in two containers. The web pages and the backend are then separate, and the browser reaches only the frontend container. The backend components are the same as in the diagram above.
+
+```mermaid
+flowchart LR
+    subgraph Client["Client Device"]
+        Browser["Web Browser"]
+    end
+
+    subgraph Server["Application Server with Docker"]
+        subgraph Front["Frontend Container"]
+            Nginx["nginx<br/>Web pages: HTML, CSS, JavaScript"]
+        end
+        subgraph Back["Backend Container"]
+            API["FastAPI Backend Application"]
+            Airline["Simulated airline data<br/>(JSON file)"]
+        end
+        Volume[("Volume: database<br/>flight_booking.db")]
+    end
+
+    Browser <-->|"HTTP or HTTPS, port 8080"| Nginx
+    Nginx <-->|"/api requests, internal network, port 8000"| API
+    API -->|"Reads flight schedules"| Airline
+    API <-->|"SQL queries"| Volume
+```
+
+Rendered image: [deployment_docker.png](rendered/deployment_docker.png)
+
+The files are `compose.yaml` and the folder `docker/`. The commands are in [src/README.md](../src/README.md).
+
 ## 3. Deployment Nodes
 
 | Node | Description |
