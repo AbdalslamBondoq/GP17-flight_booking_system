@@ -38,6 +38,8 @@
 | [Class Diagram](uml/class_diagram.md) | Main domain classes, attributes, operations, and relationships. |
 | [Booking Sequence Diagram](uml/sequence_booking.md) | Seat hold, simulated payment, confirmation, and hold expiry. |
 | [Cancellation Sequence Diagram](uml/sequence_cancellation.md) | Viewing bookings, cancellation, and refund calculation. |
+| [Flight Management Sequence Diagram](uml/sequence_flight_management.md) | How the airline administrator adds and imports flights. |
+| [System Management Sequence Diagram](uml/sequence_system_management.md) | How the System Manager creates administrators and views the users and bookings. |
 | [Booking Activity Diagram](uml/activity_booking.md) | Customer booking workflow and alternative payment outcomes. |
 | [Booking State Diagram](uml/state_booking.md) | Booking lifecycle: Pending, Confirmed, Cancelled, Expired, Completed. |
 | [Entity Relationship Diagram](uml/erd.md) | Database tables, keys, and relationships. |
@@ -77,6 +79,6 @@ Details are in [docs/incremental_development_plan.md](docs/incremental_developme
 |---|---|---|
 | Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0), seat booking (v0.4.0), and the final release (v1.0.0) | 221 |
 | Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0), payment (v0.5.0), deployment with Docker, and the lists of users and bookings (v1.0.0) | 198 |
-| Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0), online deployment, and the check of the page design (v1.0.0) | 204 |
+| Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0), online deployment, and the check of the page design (v1.0.0) | 212 |
 
-Commit counts are the commits on the `main` branch, including merge commits, as of 28 December 2026, including the pull requests of v1.0.0. They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
+Commit counts are the commits on the `main` branch, including merge commits, as of 29 December 2026, including the pull requests of v1.0.0. They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
