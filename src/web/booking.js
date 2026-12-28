@@ -13,6 +13,13 @@ const ENDED = {
   EXPIRED: { label: "Expired", title: "Your hold has ended" },
 };
 
+// The selected button disappears with each step, so the keyboard and the screen reader continue at the new title.
+function showStep(title) {
+  $("booking-title").textContent = title;
+  $("booking").hidden = false;
+  $("booking-title").focus({ preventScroll: true });
+}
+
 function backTo(name, action) {
   goBack = action;
   $("back-to-results").textContent = `Back to ${name}`;
@@ -94,7 +101,6 @@ async function showSeats(flightId) {
   clearInterval(holdTimer);
   selectedSeat = null;
   showMessage("");
-  $("booking-title").textContent = `Choose a seat on ${seatFlight.flight_number}`;
   showFlightFacts();
   showPrice();
   $("seats").replaceChildren(...seatRows(seatFlight.seats));
@@ -107,7 +113,7 @@ async function showSeats(flightId) {
   $("ticket").hidden = true;
   $("seat-choice").hidden = false;
   $("customer").hidden = true;
-  $("booking").hidden = false;
+  showStep(`Choose a seat on ${seatFlight.flight_number}`);
   window.scrollTo(0, 0);
 }
 
@@ -133,8 +139,6 @@ function showBooking(booking, paymentStatus) {
   const pending = booking.status === "PENDING";
   clearInterval(holdTimer);
   heldBooking = booking;
-  // The cards have their own visible titles.
-  $("booking-title").textContent = "Your booking";
   $("held").classList.toggle("ended", !pending);
   $("held-title").textContent = pending ? `Seat ${booking.seat_number} is held for you` : ENDED[booking.status].title;
   $("held-text").textContent = pending
@@ -153,12 +157,13 @@ function showBooking(booking, paymentStatus) {
   $("pay").replaceChildren(icon("lock"), `Pay JOD ${booking.total}`);
   $("seat-choice").hidden = true;
   $("held").hidden = false;
+  // The cards have their own visible titles.
+  showStep("Your booking");
   if (pending) countDown(booking);
 }
 
 function showTicket(ticket, isNew = true) {
   clearInterval(holdTimer);
-  $("booking-title").textContent = isNew ? "Your booking is confirmed" : "Your e-ticket";
   $("ticket-title").textContent = isNew ? "Booking confirmed!" : "E-ticket";
   $("ticket-text").textContent = isNew
     ? `Your payment of JOD ${ticket.amount_paid} was successful. The confirmation is in My Bookings.` : "";
@@ -179,6 +184,7 @@ function showTicket(ticket, isNew = true) {
   $("seat-choice").hidden = true;
   $("held").hidden = true;
   $("ticket").hidden = false;
+  showStep(isNew ? "Your booking is confirmed" : "Your e-ticket");
 }
 
 // Shows the state that the server has now, for example after the hold ended or an answer was lost.
