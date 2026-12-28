@@ -49,10 +49,11 @@ async function showUser(user) {
   for (const [role, { panel }] of Object.entries(ROLES)) $(panel).hidden = user?.role !== role;
   $("customer-nav").hidden = user?.role !== "CUSTOMER";
   $("admin-nav").hidden = user?.role !== "ADMIN";
+  $("manager-nav").hidden = user?.role !== "SYSTEM_MANAGER";
   $("my-bookings").hidden = true;
   closeSeats();
   showForm(user ? null : "login");
-  if (user?.role === "SYSTEM_MANAGER") await showAdmins();
+  if (user?.role === "SYSTEM_MANAGER") await showManagerPage("admins");
   if (user?.role === "CUSTOMER") {
     showCustomerPage("search");
     await openSearch();
