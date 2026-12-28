@@ -118,29 +118,15 @@ async function showFlights() {
   showFlightRows();
 }
 
-function pageButton(text, page, disabled = false) {
-  const element = button(text, () => {
-    flightPage = page;
-    showFlightRows();
-  });
-  element.disabled = disabled;
-  element.toggleAttribute("aria-current", text === String(flightPage));
-  return element;
-}
-
 function showFlightRows() {
   const { origin, status: chosen } = filterValues("flights");
   const found = allFlights.filter((flight) => (!origin || flight.origin === origin) && (!chosen || flight.status === chosen));
   const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
   flightPage = Math.min(flightPage, pages);
-  // Only the pages next to the current one are listed, so many flights do not make a long row of buttons.
-  const near = Array.from({ length: pages }, (_, index) => index + 1).filter((page) => Math.abs(page - flightPage) <= 2);
-  $("flight-pages").hidden = pages === 1;
-  $("flight-pages").replaceChildren(
-    pageButton("Previous", flightPage - 1, flightPage === 1),
-    ...near.map((page) => pageButton(String(page), page)),
-    pageButton("Next", flightPage + 1, flightPage === pages),
-  );
+  showPages("flight-pages", pages, flightPage, (page) => {
+    flightPage = page;
+    showFlightRows();
+  });
   const flights = found.slice((flightPage - 1) * PAGE_SIZE, flightPage * PAGE_SIZE);
   showRows("flights", flights.map((flight) => {
     const status = pill(STATUS[flight.status], flight.status === "SCHEDULED" ? "on" : "off");

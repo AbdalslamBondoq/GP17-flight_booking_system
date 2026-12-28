@@ -2,7 +2,9 @@
 
 // Flight search page (FR-04, FR-05). The shared functions are in app.js, and STATUS is in admin.js.
 
-let lastSearch = null;
+const RESULTS_ON_PAGE = 6;
+let lastSearch = {};
+let results = [];
 let requestNumber = 0;
 const foundFlights = new Map();
 
@@ -12,11 +14,14 @@ async function openSearch() {
   const form = $("search-form");
   form.reset();
   for (const name of ["origin_id", "destination_id"]) {
-    form.elements[name].replaceChildren(new Option("Select an airport", ""),
+    form.elements[name].replaceChildren(new Option("Any airport", ""),
       ...airports.map((airport) => new Option(`${airport.city} (${airport.code})`, airport.id)));
   }
   form.elements.travel_date.min = new Date().toISOString().slice(0, 10);
-  $("results").hidden = true;
+  // All flights are shown until the customer searches for a route or a date.
+  lastSearch = {};
+  $("filter-form").reset();
+  await showResults();
 }
 
 function element(tag, text, className = "") {
@@ -76,13 +81,22 @@ async function showResults() {
   if (!filters.max_price) setSlider(Math.max(0, ...flights.map((flight) => Math.ceil(flight.price))));
   showMessage("");
   $("result-text").textContent = message ?? `${flights.length} ${flights.length === 1 ? "flight" : "flights"} found`;
-  $("found").replaceChildren(...flights.map(flightCard));
+  results = flights;
+  showResultPage(1);
   $("results").hidden = false;
+}
+
+function showResultPage(page) {
+  $("found").replaceChildren(...results.slice((page - 1) * RESULTS_ON_PAGE, page * RESULTS_ON_PAGE).map(flightCard));
+  showPages("result-pages", Math.ceil(results.length / RESULTS_ON_PAGE), page, (next) => {
+    showResultPage(next);
+    $("results").scrollIntoView();
+  });
 }
 
 $("search-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  lastSearch = Object.fromEntries(new FormData(event.target));
+  lastSearch = Object.fromEntries([...new FormData(event.target)].filter(([, value]) => value));
   $("results").hidden = true;
   $("filter-form").reset();
   attempt(async () => {
@@ -105,7 +119,8 @@ function applyFilters() {
   if (!$("filter-form").reportValidity()) return;
   attempt(showResults, (text) => {
     $("result-text").textContent = text;
-    $("found").replaceChildren();
+    results = [];
+    showResultPage(1);
   });
 }
 

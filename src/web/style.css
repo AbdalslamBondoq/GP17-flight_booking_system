@@ -169,8 +169,8 @@ td .actions { flex-wrap: nowrap; }
 .icon-button.delete { color: var(--red); border-color: #a34450; }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; padding: 16px; }
 .filters :is(input, select) { margin: 0; }
-#flight-pages { justify-content: flex-end; margin-top: 16px; }
-#flight-pages [aria-current] { background: var(--blue); border-color: transparent; }
+.pages { justify-content: flex-end; margin-top: 16px; }
+.pages [aria-current] { background: var(--blue); border-color: transparent; }
 #rejected { margin: 0 0 16px; padding: 0; list-style: none; color: var(--red); }
 
 /* Seats */
