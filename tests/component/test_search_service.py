@@ -69,6 +69,20 @@ def test_travel_date_is_the_departure_date_in_utc(add_flight, find):
     assert find(travel_date=date(2027, 1, 16)) == ([], service.NO_FLIGHTS)
 
 
+def test_route_and_date_are_optional(add_flight, find, route):
+    add_flight("FB1", at(12))
+    add_flight("FB2", at(8, day=17))
+    add_flight("FB3", at(9, day=16), origin_id=route["destination_id"], destination_id=route["origin_id"])
+    add_flight("FB4", at(9))
+    everything = {"origin_id": None, "destination_id": None, "travel_date": None}
+    assert find(**everything) == (["FB1", "FB3", "FB2"], None)
+    assert find(travel_date=None)[0] == ["FB1", "FB2"]
+    assert find(**everything | {"destination_id": route["origin_id"]})[0] == ["FB3"]
+    assert find(**everything | {"travel_date": date(2027, 1, 16)})[0] == ["FB3"]
+    with pytest.raises(service.InvalidSearch, match="does not exist"):
+        find(**everything | {"origin_id": 999})
+
+
 def test_cancelled_and_departed_flights_are_left_out_and_delayed_flights_stay(add_flight, find):
     add_flight("FB1", at(9, 59))
     add_flight("FB2", at(10, 0))
