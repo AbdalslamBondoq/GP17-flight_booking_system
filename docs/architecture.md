@@ -34,6 +34,7 @@ The team reviewed the alternatives and selected the following technologies.
 | Frontend | HTML, CSS, JavaScript |
 | Database | SQLite |
 | Testing | pytest |
+| Deployment (optional) | Docker Compose with nginx |
 | Development tools | Claude Code and GitHub |
 
 ## Key Design Decisions
@@ -89,6 +90,10 @@ All pages use one HTML document and one style sheet (NFR-03). The layout depends
 The pages use the Inter font from Google Fonts when the internet is available, and a system font otherwise. The search page uses `src/web/hero.svg`, an original drawing.
 
 Long names, cities, and email addresses can break into several lines, so they do not make a page wider than the window.
+
+### 7. Deployment in two containers
+
+The application can run without Docker, and the backend then also serves the pages. With Docker Compose, nginx serves the pages in one container and the backend runs in another. The browser reaches only nginx, which passes the requests under `/api` to the backend. Both use the same address, so the session cookie works without changes in the code. The database file is in a volume, so it is kept when a container is replaced. See the [deployment diagram](../uml/deployment_diagram.md).
 
 ## Diagrams
 
