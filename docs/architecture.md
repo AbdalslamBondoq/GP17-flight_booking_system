@@ -35,6 +35,7 @@ The team reviewed the alternatives and selected the following technologies.
 | Database | SQLite |
 | Testing | pytest |
 | Deployment (optional) | Docker Compose with nginx |
+| Online version | Render, free plan |
 | Development tools | Claude Code and GitHub |
 
 ## Key Design Decisions
@@ -94,6 +95,10 @@ Long names, cities, and email addresses can break into several lines, so they do
 ### 7. Deployment in two containers
 
 The application can run without Docker, and the backend then also serves the pages. With Docker Compose, nginx serves the pages in one container and the backend runs in another. The browser reaches only nginx, which passes the requests under `/api` to the backend. Both use the same address, so the session cookie works without changes in the code. The database file is in a volume, so it is kept when a container is replaced. See the [deployment diagram](../uml/deployment_diagram.md).
+
+### 8. Online deployment
+
+The online version runs on the free plan of Render as one web service without Docker. The backend serves the pages and the API, and Render adds HTTPS, so the session cookie is sent only over HTTPS (`SECURE_COOKIES=1`). The free plan does not keep files, so `src/prepare_server.py` creates the first accounts and the sample flights at every start. This is suitable for a demonstration, but a real system needs persistent storage. See the [deployment guide](deployment_guide.md).
 
 ## Diagrams
 
