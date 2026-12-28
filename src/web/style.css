@@ -35,6 +35,14 @@ nav.tabs button { padding: 8px 0; font-weight: 500; color: #c3cfe6; background: 
 nav.tabs button:hover { color: #fff; }
 nav.tabs button[aria-current] { color: var(--blue-light); border-color: var(--blue); }
 
+/* On wide windows the links are in the middle of the bar. */
+@media (min-width: 1101px) {
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .bar > * { grid-row: 1; }
+  .tabs { grid-column: 2; }
+  #guest-nav, #account { grid-column: 3; justify-self: end; }
+}
+
 /* Text and forms */
 main { flex: 1; width: 100%; max-width: 1312px; margin: 0 auto; padding: 24px 16px 56px; }
 h1 { margin: 0; font-size: 1.8rem; line-height: 1.25; letter-spacing: -.02em; }
