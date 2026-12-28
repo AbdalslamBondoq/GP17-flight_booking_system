@@ -22,6 +22,7 @@ flowchart TB
         Auth["Authentication"]
         Access["Role-Based Access Control"]
         Accounts["Admin Account Management"]
+        Records["User and Booking Records"]
         Search["Flight Search"]
         FlightAdmin["Flight Management"]
         Import["Airline Data Import"]
@@ -37,6 +38,7 @@ flowchart TB
         FastAPI --> Access
         FastAPI --> Search
         Access --> Accounts
+        Access --> Records
         Access --> FlightAdmin
         Access --> Booking
         FlightAdmin --> Import
@@ -111,6 +113,7 @@ The modules below are the components of the [Component Diagram](component_diagra
 - **Authentication:** Registers customers, hashes passwords, validates login credentials, and ends user sessions on logout.
 - **Role-Based Access Control:** Checks the authenticated user's role before allowing a protected operation.
 - **Admin Account Management:** Allows the System Manager to create and configure administrator accounts.
+- **User and Booking Records:** Shows the System Manager read-only lists of all users and bookings.
 - **Flight Search:** Finds flights by origin, destination, and date, and supports filtering and sorting by price and time.
 - **Flight Management:** Allows airline administrators to manage flights, schedules, airports, and aircraft.
 - **Airline Data Import:** Reads flight schedules and prices from the simulated Airline Flight Data System and passes them to Flight Management.
