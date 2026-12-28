@@ -54,14 +54,12 @@ def test_customer_pays_and_receives_the_ticket(seats_page):
     page, expect = seats_page, playwright_api.expect
     # A failed payment releases the seat, and the customer can book it again.
     book(page, "1A")
-    page.get_by_label("Failed payment").check()
-    page.get_by_role("button", name="Pay JOD 120.500").click()
+    page.get_by_role("button", name="Simulate a failed payment").click()
     expect(page.locator("#held-title")).to_have_text("The payment failed")
     expect(page.locator("#payment-form")).to_be_hidden()
     page.get_by_role("button", name="Choose another seat").click()
 
     book(page, "1A")
-    expect(page.get_by_label("Successful payment")).to_be_checked()
     page.get_by_role("button", name="Pay JOD 120.500").click()
     expect(page.locator("#booking-title")).to_have_text("Your booking is confirmed")
     expect(page.locator("#ticket-number")).to_have_text(re.compile(r"^TK-[A-Z0-9]{10}$"))
