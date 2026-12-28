@@ -10,7 +10,7 @@ The system scope and users are described in [`project_description.md`](project_d
 | FR&#8209;01 | Register | The customer can register a new account. | Customer |
 | FR&#8209;02 | Admin Account Creation | The System Manager creates and configures administrator accounts in advance. Public administrator registration is not allowed. | System Manager |
 | FR&#8209;03 | Login and Logout | Customers, administrators, and the System Manager can log in and log out using their accounts. | Customer, Admin, System Manager |
-| FR&#8209;04 | Search Flights | The customer can search for flights by origin, destination, and date. | Customer |
+| FR&#8209;04 | Search Flights | The customer can search for flights by origin, destination, and date. Each of them is optional, and all available flights are listed when none is given. | Customer |
 | FR&#8209;05 | Filter Results | The customer can filter and sort search results by price and time. | Customer |
 | FR&#8209;06 | View Seats | The customer can view available seats for a flight. | Customer |
 | FR&#8209;07 | Book Seat | A logged-in customer can select an available seat on a flight and create a PENDING booking. | Customer |

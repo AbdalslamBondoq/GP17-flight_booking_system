@@ -73,7 +73,7 @@ Each capability has two planned versions. The `-design` version defines the expe
 
 **Working acceptance criteria**
 
-- A search returns flights matching the origin, destination, and travel date. A search with no matches displays an appropriate message.
+- A search returns flights matching the origin, destination, and travel date. A search with no matches displays an appropriate message. Since v1.0.0, each of these inputs is optional.
 - Customers can filter and sort results by price and time.
 - Search results appear within three seconds in the documented test scenario.
 

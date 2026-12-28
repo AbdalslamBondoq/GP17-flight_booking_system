@@ -36,7 +36,7 @@ The system must ensure that only one customer can hold or book a given seat on a
 Customers use the system to:
 
 - Register and log in to their accounts.
-- Search for flights by origin, destination, and travel date.
+- Browse all available flights, or search by origin, destination, and travel date.
 - Filter and sort search results by price and time.
 - View available seats and select a seat for a flight.
 - Create a booking and complete a simulated payment.
