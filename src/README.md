@@ -42,3 +42,22 @@ To view, pay for, or cancel your bookings, select **My Bookings**. The page also
 | `FLIGHT_DB` | Path of the database file. The default is `flight_booking.db` in the repository root. |
 | `AIRLINE_DATA` | Path of the simulated airline data. The default is `data/airline_schedules.json`. |
 | `SECURE_COOKIES` | Set to `1` when the application is served over HTTPS. |
+
+## Run the application with Docker
+
+Docker is optional. It runs the application in two containers on one machine, so Python is not needed. Run these commands from the repository root:
+
+```
+docker compose up --build -d
+docker compose exec backend python -m src.setup_manager
+docker compose exec backend python -m src.load_sample_data
+```
+
+Then open http://localhost:8080. The second command is needed once, and the third command is optional.
+
+| Container | Contents |
+|---|---|
+| `frontend` | nginx with the web pages. It passes the requests under `/api` to the backend. Only this container can be opened from outside. |
+| `backend` | The FastAPI application and the SQLite database file, which is in the volume `database`. |
+
+`docker compose down` stops the application and keeps the data. `docker compose down -v` also deletes the data. Set `WEB_PORT` to use another port than 8080, and `SECURE_COOKIES=1` when the application is served over HTTPS.
