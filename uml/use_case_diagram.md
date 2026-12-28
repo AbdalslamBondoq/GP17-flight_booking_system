@@ -20,21 +20,16 @@ Payment processing and booking notifications are simulated internal system funct
 flowchart LR
 
     %% ACTORS
-    subgraph Actors["Actors"]
-        direction TB
-        Customer(["Customer"])
-        Admin(["Airline Administrator"])
-        Manager(["System Manager"])
-    end
+    Customer(["Customer"])
+    Admin(["Airline Administrator"])
+    Manager(["System Manager"])
 
     Airline(["«External System»<br/>Airline Flight Data System<br/>(simulated)"])
 
     %% SYSTEM BOUNDARY
     subgraph System["Flight Booking System"]
-        direction TB
 
         subgraph CustomerCases["Customer Use Cases"]
-            direction TB
             UC01(["UC-01 Register Account"])
             UC02(["UC-02 Log In / Log Out"])
             UC03(["UC-03 Search Flights"])
@@ -53,7 +48,6 @@ flowchart LR
         end
 
         subgraph AdminCases["Administration Use Cases"]
-            direction TB
             UC15(["UC-15 Manage Flights"])
             UC16(["UC-16 Manage Airports"])
             UC17(["UC-17 Manage Aircraft"])
@@ -81,7 +75,7 @@ flowchart LR
     Admin --- UC17
 
     %% EXTERNAL SYSTEM ASSOCIATION
-    UC15 --- Airline
+    UC15 ---- Airline
 
     %% SYSTEM MANAGER ASSOCIATIONS
     Manager --- UC02
