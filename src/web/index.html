@@ -61,29 +61,62 @@
     </form>
 
     <section id="customer" hidden>
-      <h1>Find a flight</h1>
-      <p class="hint">Choose your route and travel date. Dates and times are in UTC.</p>
-      <form id="search-form" class="panel">
-        <label>From <select name="origin_id" required></select></label>
-        <label>To <select name="destination_id" required></select></label>
-        <label>Travel date <input name="travel_date" type="date" required></label>
-        <button>Search</button>
-      </form>
+      <div id="hero">
+        <p class="eyebrow">Search, book, and fly</p>
+        <h1>Book Your Next <em>Flight</em> with&nbsp;Ease</h1>
+        <p class="lead">Choose your route and travel date. Dates and times are in UTC.</p>
+        <form id="search-form">
+          <label><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg><span>From</span><select name="origin_id" required></select></label>
+          <button id="swap" type="button" class="secondary" aria-label="Swap the two airports"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button>
+          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>To</span><select name="destination_id" required></select></label>
+          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Travel date</span><input name="travel_date" type="date" required></label>
+          <button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Search flights</button>
+        </form>
+        <ul class="points">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Secure account</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10-minute seat hold</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2"/></svg>Instant e-ticket</li>
+        </ul>
+      </div>
       <div id="results" hidden>
         <form id="filter-form" class="panel">
-          <label>Maximum price (JOD) <input name="max_price" type="number" min="0.001" max="99999.999" step="0.001" placeholder="No limit"></label>
-          <label>Departs from <input name="from_time" type="time"></label>
-          <label>Departs until <input name="to_time" type="time"></label>
-          <label>Sort by
-            <select name="sort">
-              <option value="departure">Departure time</option>
-              <option value="price_low">Price: low to high</option>
-              <option value="price_high">Price: high to low</option>
-            </select></label>
+          <h2>Filter results</h2>
+          <label for="max-price">Maximum price (JOD)</label>
+          <input id="price-slider" type="range" min="0" step="1" aria-label="Price limit slider">
+          <div class="limits"><span>JOD 0</span>
+            <input id="max-price" name="max_price" type="number" min="0.001" max="99999.999" step="0.001" placeholder="Any"></div>
+          <div class="times">
+            <label>Departs from <input name="from_time" type="time"></label>
+            <label>Departs until <input name="to_time" type="time"></label>
+          </div>
+          <fieldset>
+            <legend>Sort by</legend>
+            <label><input type="radio" name="sort" value="departure" checked>Departure time</label>
+            <label><input type="radio" name="sort" value="price_low">Price: low to high</label>
+            <label><input type="radio" name="sort" value="price_high">Price: high to low</label>
+          </fieldset>
           <button id="clear-filters" type="button" class="secondary">Clear filters</button>
         </form>
-        <p id="result-text" role="status"></p>
-        <ul id="found"></ul>
+        <div>
+          <h2>Available flights</h2>
+          <p id="result-text" role="status"></p>
+          <ul id="found"></ul>
+        </div>
+      </div>
+      <h2 class="why">Why book <em>with us</em>?</h2>
+      <ul id="features">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg><b>Clear prices</b><small>Compare flights and sort them by price</small></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Secure account</b><small>Passwords are stored only as hashes</small></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg><b>Pick your seat</b><small>A current seat map for every flight</small></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2"/></svg><b>Instant e-ticket</b><small>Issued right after the payment</small></li>
+      </ul>
+      <div id="discover">
+        <div>
+          <h2>Discover the World</h2>
+          <p>Choose a destination and find your next flight.</p>
+          <button id="explore" class="secondary">Explore flights</button>
+        </div>
+        <svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>
       </div>
     </section>
 
