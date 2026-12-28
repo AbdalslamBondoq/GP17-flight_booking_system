@@ -12,6 +12,8 @@ Use a new database, so that the flights and the seats are the same every time:
 4. Run `python -m src.load_sample_data`.
 5. Run `uvicorn --factory src.main:create_app` and open http://127.0.0.1:8000.
 
+The steps also work on the [online version](https://flight-booking-gp17.onrender.com), where the accounts and the sample flights are already created. Start then at 0:30, and show at the end how the System Manager creates an administrator. Open the online version a few minutes earlier, because its first visit can take one minute. See the [deployment guide](deployment_guide.md).
+
 Use test names and passwords only. The sample flights leave a number of days after the import, so import them on the day of the demonstration.
 
 ## 2. Steps
@@ -29,8 +31,9 @@ Use test names and passwords only. The sample flights leave a number of days aft
 | 3:10 | Second customer | In another browser, sign up and open the same flight. The seat is shown as booked. | FR-08 |
 | 3:30 | Customer | Open My Bookings and show the status and the booking confirmation. | FR-11, FR-14 |
 | 3:50 | Customer | Cancel the booking. The flight leaves in 20 days, so the refund is 50%. | FR-12, FR-13 |
-| 4:10 | Customer | Show the search and the seat map at a width of 360 px with the device toolbar of the browser. | NFR-03 |
-| 4:30 | Team | Show the result of `python -m pytest`. | All |
+| 4:05 | System Manager | Log in, open Users and Bookings, and show the new customer and the cancelled booking. Point out that no password is displayed. | FR-17 |
+| 4:20 | Customer | Show the search and the seat map at a width of 360 px with the device toolbar of the browser. | NFR-03 |
+| 4:35 | Team | Show the result of `python -m pytest`. | All |
 
 To show a refund of zero, book the flight from Amman to Dubai, 7 days from today, and cancel it.
 
