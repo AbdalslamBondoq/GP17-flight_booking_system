@@ -12,9 +12,10 @@ TimeOfDay = Annotated[str, StringConstraints(pattern=r"^([01][0-9]|2[0-3]):[0-5]
 class FlightSearch(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    origin_id: int
-    destination_id: int
-    travel_date: date
+    # A search without a route or a date returns the flights of all routes or dates.
+    origin_id: int | None = None
+    destination_id: int | None = None
+    travel_date: date | None = None
     max_price: Annotated[Decimal, Field(gt=0, max_digits=8, decimal_places=3)] | None = None
     from_time: TimeOfDay = "00:00"
     to_time: TimeOfDay = "23:59"

@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from ..flights.service import utc_text
 from .models import FlightSearch
 
-NO_FLIGHTS = "No flights were found for this route and date."
+NO_FLIGHTS = "No flights were found."
 NO_FILTER_MATCH = "No flights match these filters. Change or clear them."
 
 # Times are UTC text, so the first ten characters are the departure date in UTC.
@@ -24,9 +24,10 @@ FROM flights
 JOIN airports AS origin ON origin.id = flights.origin_id
 JOIN airports AS destination ON destination.id = flights.destination_id
 JOIN aircraft ON aircraft.id = flights.aircraft_id
-WHERE flights.origin_id = ? AND flights.destination_id = ?
-  AND substr(flights.departure_time, 1, 10) = ?
-  AND flights.departure_time > ?
+WHERE flights.departure_time > :now
+  AND (:origin_id IS NULL OR flights.origin_id = :origin_id)
+  AND (:destination_id IS NULL OR flights.destination_id = :destination_id)
+  AND (:travel_date IS NULL OR substr(flights.departure_time, 1, 10) = :travel_date)
   AND flights.status <> 'CANCELLED'
 ORDER BY flights.departure_time, flights.flight_number
 """
@@ -37,15 +38,16 @@ class InvalidSearch(Exception):
 
 
 def _check(db: sqlite3.Connection, search: FlightSearch, now: datetime) -> None:
-    if search.origin_id == search.destination_id:
+    airports = [airport for airport in (search.origin_id, search.destination_id) if airport is not None]
+    if len(airports) == 2 and airports[0] == airports[1]:
         raise InvalidSearch("The origin and destination must be different.")
-    if search.travel_date < now.date():
+    if search.travel_date and search.travel_date < now.date():
         raise InvalidSearch("The travel date must be today or later.")
     if search.from_time > search.to_time:
         raise InvalidSearch("The start of the departure time range must not be after its end.")
-    query = "SELECT COUNT(*) FROM airports WHERE id IN (?, ?)"
-    if db.execute(query, (search.origin_id, search.destination_id)).fetchone()[0] != 2:
-        raise InvalidSearch("The selected airport does not exist.")
+    for airport in airports:
+        if db.execute("SELECT 1 FROM airports WHERE id = ?", (airport,)).fetchone() is None:
+            raise InvalidSearch("The selected airport does not exist.")
 
 
 def _matches(flight: sqlite3.Row, search: FlightSearch) -> bool:
@@ -61,7 +63,12 @@ def find_flights(
     """Returns the matching flights, and a message when there are none."""
     now = now or datetime.now(timezone.utc)
     _check(db, search, now)
-    values = (search.origin_id, search.destination_id, search.travel_date.isoformat(), utc_text(now))
+    values = {
+        "now": utc_text(now),
+        "origin_id": search.origin_id,
+        "destination_id": search.destination_id,
+        "travel_date": search.travel_date and search.travel_date.isoformat(),
+    }
     found = db.execute(SEARCH_QUERY, values).fetchall()
     if not found:
         return [], NO_FLIGHTS
