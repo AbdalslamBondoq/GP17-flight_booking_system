@@ -139,3 +139,15 @@ def test_administrator_accounts_page_fits_the_screen(db, page):
         assert button.bounding_box()["height"] <= 46, "The text of the button is broken into two lines."
     page.get_by_role("button", name="Add administrator").click()
     check_layout(page)
+
+
+def test_user_and_booking_lists_fit_the_screen(db, flight_id, page):
+    accounts.create_user(db, NAME, "manager@example.com", PASSWORD, accounts.SYSTEM_MANAGER)
+    email = "a.very.long.customer.address@subdomain.example.com"
+    customer_id = accounts.register_customer(db, NAME, email, PASSWORD)["id"]
+    bookings.create_booking(db, customer_id, flight_id, bookings.seat_map(db, flight_id)[1][0]["id"])
+    log_in(page, "manager@example.com")
+    for name in ("Users", "Bookings"):
+        page.locator("#manager-nav").get_by_role("button", name=name).click()
+        playwright_api.expect(page.locator("tbody:visible tr").first).to_contain_text(email)
+        check_layout(page)
