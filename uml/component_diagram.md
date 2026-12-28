@@ -19,7 +19,7 @@ flowchart TB
     subgraph Web["Web Application - HTML, CSS, JavaScript"]
         CustomerUI["Customer Interface"]
         AdminUI["Flight Administration Interface"]
-        ManagerUI["Administrator Account Setup Interface"]
+        ManagerUI["System Management Interface"]
     end
 
     subgraph Backend["Backend API - Python / FastAPI"]
@@ -29,6 +29,7 @@ flowchart TB
             Auth["Authentication"]
             Access["Role-Based Access Control"]
             Accounts["Admin Account Management"]
+            Records["User and Booking Records"]
         end
 
         subgraph Flights["Flight Services"]
@@ -65,6 +66,7 @@ flowchart TB
     API -->|Register, log in or log out| Auth
     API -->|Check permissions for protected operations| Access
     Access -->|System Manager only| Accounts
+    Access -->|System Manager only| Records
     Access -->|Airline Administrator only| FlightAdmin
     Access -->|Customer booking operations| Booking
     API -->|Search and filter flights| Search
@@ -84,6 +86,7 @@ flowchart TB
 
     Auth --> DB
     Accounts --> DB
+    Records --> DB
     FlightAdmin --> DB
     Search --> DB
     Booking --> DB
@@ -104,6 +107,7 @@ Rendered image: [component_diagram.png](rendered/component_diagram.png)
 | Authentication | Registers customers, hashes passwords, validates login credentials, and ends user sessions on logout. |
 | Role-Based Access Control | Checks the authenticated user's role before allowing a protected operation. |
 | Admin Account Management | Allows the System Manager to create and configure administrator accounts. |
+| User and Booking Records | Shows the System Manager read-only lists of all users and bookings, without password hashes. |
 | Flight Management | Allows airline administrators to manage flights, schedules, airports, and aircraft. |
 | Airline Data Import | Reads flight schedules and prices from the simulated Airline Flight Data System and passes them to Flight Management, which validates and saves them. |
 | Flight Search | Finds flights by origin, destination, and date. Supports filtering and sorting results by price and time. |

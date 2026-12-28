@@ -23,6 +23,11 @@
         <button data-section="airports">Airports</button>
         <button data-section="aircraft">Aircraft</button>
       </nav>
+      <nav id="manager-nav" class="tabs" aria-label="System management" hidden>
+        <button data-record="admins">Administrators</button>
+        <button data-record="users">Users</button>
+        <button data-record="bookings">Bookings</button>
+      </nav>
       <nav id="guest-nav" aria-label="Account" hidden>
         <button id="show-login" class="secondary">Log in</button>
         <button id="show-register">Sign up</button>
@@ -263,14 +268,53 @@
     </section>
 
     <section id="manager" hidden>
-      <div class="title">
-        <h1>Administrators</h1>
-        <button id="add-admin">Add administrator</button>
+      <div id="admins-section">
+        <div class="title">
+          <h1>Administrators</h1>
+          <button id="add-admin">Add administrator</button>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="admins"></tbody>
+        </table>
       </div>
-      <table>
-        <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody id="admins"></tbody>
-      </table>
+      <div id="users-section">
+        <div class="title"><h1>Users</h1><button class="secondary" data-refresh="users">Refresh</button></div>
+        <form class="panel filters" data-filter="users">
+          <input name="text" placeholder="Name or email" aria-label="Find a user by name or email" autocomplete="off">
+          <select name="choice" aria-label="Role">
+            <option value="">All roles</option>
+            <option value="CUSTOMER">Customer</option>
+            <option value="ADMIN">Airline Administrator</option>
+            <option value="SYSTEM_MANAGER">System Manager</option>
+          </select>
+        </form>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created (UTC)</th></tr></thead>
+          <tbody id="users-rows"></tbody>
+        </table>
+        <nav id="users-pages" class="pages" aria-label="Pages of users"></nav>
+      </div>
+      <div id="bookings-section">
+        <div class="title"><h1>Bookings</h1><button class="secondary" data-refresh="bookings">Refresh</button></div>
+        <form class="panel filters" data-filter="bookings">
+          <input name="text" placeholder="Customer name or email" aria-label="Find a booking by customer" autocomplete="off">
+          <select name="choice" aria-label="Booking status">
+            <option value="">All statuses</option>
+            <option value="PENDING">Waiting for payment</option>
+            <option value="CONFIRMED">Confirmed</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="CANCELLED">Cancelled</option>
+            <option value="EXPIRED">Expired</option>
+          </select>
+        </form>
+        <table>
+          <thead><tr><th>Booking</th><th>Customer</th><th>Flight</th><th>Departure (UTC)</th><th>Seat</th><th>Amount</th>
+            <th>Status</th></tr></thead>
+          <tbody id="bookings-rows"></tbody>
+        </table>
+        <nav id="bookings-pages" class="pages" aria-label="Pages of bookings"></nav>
+      </div>
     </section>
   </main>
 
@@ -355,5 +399,6 @@
   <script src="search.js"></script>
   <script src="booking.js"></script>
   <script src="my_bookings.js"></script>
+  <script src="records.js"></script>
 </body>
 </html>

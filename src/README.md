@@ -13,6 +13,7 @@ Modules (see `docs/incremental_development_plan.md`):
 | `payment` | v0.5.0 (implemented) | Simulated payment, booking confirmation, and e-tickets |
 | `bookings_mgmt` | v0.6.0 (implemented) | My Bookings, completed bookings, cancellation, and refunds |
 | `notifications` | v0.6.0 (implemented) | Simulated booking confirmations |
+| `records` | v1.0.0 (implemented) | Read-only lists of users and bookings for the System Manager |
 
 Shared files: `main.py` starts the application, `database.py` holds the SQLite schema, `setup_manager.py` creates the System Manager account, `load_sample_data.py` adds the demo airports and aircraft, and `web/` holds the pages, which work from 360 px (mobile) to 1920 px (desktop).
 

@@ -67,7 +67,7 @@ The Backend API checks the user's role before allowing a protected operation.
 |------|-------------|
 | Customer | Registers through the public interface, searches flights, selects seats, pays for bookings, and views or cancels their own eligible bookings. |
 | Airline Administrator | Manages flights, airports, and aircraft. |
-| System Manager | Creates and configures airline administrator accounts. |
+| System Manager | Creates and configures airline administrator accounts. Views all users and bookings, without changing them. |
 
 Public registration creates customer accounts only.
 

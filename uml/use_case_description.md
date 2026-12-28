@@ -12,7 +12,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 |---|---|
 | Customer | Registers, logs in, searches for flights, selects seats, creates bookings, completes simulated payments, and manages reservations. |
 | Airline Administrator | Manages flights, airports, and aircraft information. |
-| System Manager | Creates and configures administrator accounts in advance. |
+| System Manager | Creates and configures administrator accounts in advance. Views all users and bookings. |
 | Airline Flight Data System | External system (simulated) that provides flight schedules and prices for UC-15. |
 
 ## 3. Use Case Descriptions
@@ -288,6 +288,20 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Alternative Flow | If the seat hold has expired, the booking becomes EXPIRED, the seat is released, and no e-ticket or confirmation is created. |
 | Postconditions | The booking is CONFIRMED, the seat is BOOKED, and the e-ticket and confirmation notification are stored. |
 | Related Use Cases | Extends UC-09 Complete Simulated Payment when payment succeeds and the hold is active. Includes UC-10 Generate E-ticket and UC-11 Record Booking Confirmation. |
+
+### UC-20: View Users and Bookings
+
+| Field | Description |
+|---|---|
+| Use Case ID | UC-20 |
+| Use Case Name | View Users and Bookings |
+| Primary Actor | System Manager |
+| Description | Displays all user accounts and all bookings without the possibility to change them (FR-17). |
+| Preconditions | The System Manager is logged in. |
+| Trigger | The System Manager opens Users or Bookings. |
+| Main Flow | 1. The System Manager opens Users or Bookings. 2. The system displays the records, the newest first. A user has a name, email, role, status, and creation time. A booking has a customer, flight, departure, seat, amount, and status. 3. The System Manager can filter the records by name or email, and by role or booking status. 4. The System Manager selects Refresh to display new records. |
+| Alternative Flow | If no records match the filters, the system displays a message. Other roles are denied access. |
+| Postconditions | The records are displayed. No account or booking is changed by the System Manager. |
 
 ## 4. General Business Rules
 
