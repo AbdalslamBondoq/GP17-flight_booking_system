@@ -43,6 +43,8 @@ classDiagram
     class SystemManager {
         +createAdminAccount()
         +configureAdminAccount()
+        +viewUsers()
+        +viewBookings()
     }
 
     class Airport {
@@ -202,7 +204,7 @@ Rendered image: [class_diagram.png](rendered/class_diagram.png)
 | User | Stores common user information and provides login/logout functionality. |
 | Customer | Searches for flights, selects seats, creates bookings, and manages reservations. |
 | Admin | Manages flights, airports, and aircraft. |
-| SystemManager | Creates and configures administrator accounts. |
+| SystemManager | Creates and configures administrator accounts, and views all users and bookings. |
 | Airport | Stores airport information, including its code and city. |
 | Aircraft | Stores the registration, model, and passenger capacity of an aircraft. |
 | Flight | Stores flight details, schedule, price, and status, and creates its seats from the aircraft capacity. |

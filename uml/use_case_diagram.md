@@ -8,7 +8,7 @@ The system has three main actors:
 
 - **Customer:** Registers, logs in, searches for flights, selects seats, creates bookings, completes simulated payments, and manages reservations.
 - **Airline Administrator:** Manages flight, airport, and aircraft information.
-- **System Manager:** Creates and configures administrator accounts in advance.
+- **System Manager:** Creates and configures administrator accounts in advance. Views all users and bookings.
 
 It also has one external supporting actor, the **Airline Flight Data System** (simulated), which provides flight schedules for UC-15.
 
@@ -58,6 +58,7 @@ flowchart LR
             UC16(["UC-16 Manage Airports"])
             UC17(["UC-17 Manage Aircraft"])
             UC18(["UC-18 Create Administrator Accounts"])
+            UC20(["UC-20 View Users and Bookings"])
         end
     end
 
@@ -85,6 +86,7 @@ flowchart LR
     %% SYSTEM MANAGER ASSOCIATIONS
     Manager --- UC02
     Manager --- UC18
+    Manager --- UC20
 
     %% INCLUDE RELATIONSHIPS
     UC07 -.->|«include»| UC08
@@ -103,7 +105,7 @@ flowchart LR
     classDef external fill:#999999,stroke:#6b6b6b,color:#fff
     class Customer,Admin,Manager actor
     class Airline external
-    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC19,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17,UC18 usecase
+    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC19,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17,UC18,UC20 usecase
 ```
 
 Rendered image: [use_case_diagram.png](rendered/use_case_diagram.png)
@@ -114,7 +116,7 @@ Rendered image: [use_case_diagram.png](rendered/use_case_diagram.png)
 |---|---|
 | Customer | Registers, logs in, searches for flights, selects seats, creates bookings, completes simulated payments, and manages bookings. |
 | Airline Administrator | Logs in and manages flights, airports, and aircraft information. |
-| System Manager | Creates and configures administrator accounts in advance. |
+| System Manager | Creates and configures administrator accounts in advance. Views all users and bookings. |
 
 ## 4. Main Use Cases
 
@@ -123,6 +125,7 @@ Rendered image: [use_case_diagram.png](rendered/use_case_diagram.png)
 | UC-01 Register Account | Allows customers to create new accounts. |
 | UC-02 Log In / Log Out | Allows customers, administrators, and the System Manager to access and leave their accounts. |
 | UC-18 Create Administrator Accounts | Allows the System Manager to create and configure administrator accounts in advance. |
+| UC-20 View Users and Bookings | Allows the System Manager to view all user accounts and bookings without changing them. |
 | UC-03 Search Flights | Searches for flights by origin, destination, and date. |
 | UC-04 Filter and Sort Results | Allows customers to filter and sort search results by price and time. |
 | UC-05 View Available Seats | Displays the available seats for a selected flight. |
