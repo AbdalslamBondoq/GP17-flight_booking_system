@@ -4,6 +4,7 @@
 
 let lastSearch = null;
 let requestNumber = 0;
+const foundFlights = new Map();
 
 async function openSearch() {
   requestNumber++;
@@ -32,24 +33,37 @@ function block(className, ...content) {
 }
 
 function stop(time, code, city) {
-  return block("", element("b", time.slice(11, 16)), element("small", `${city} (${code})`),
-    element("small", time.slice(0, 10)));
+  return block("", element("small", code, "code"), element("b", time.slice(11, 16)), element("small", city),
+    element("small", shownTime(time).split(",")[0]));
+}
+
+function durationText(flight) {
+  return `${Math.floor(flight.duration_minutes / 60)} h ${flight.duration_minutes % 60} min`;
 }
 
 function flightCard(flight) {
+  foundFlights.set(flight.id, flight);
   const card = element("li", "", "flight");
-  const duration = `${Math.floor(flight.duration_minutes / 60)} h ${flight.duration_minutes % 60} min`;
   const seats = flight.available_seats;
   card.append(
-    block("", element("b", flight.flight_number), element("small", flight.aircraft_model),
-      element("small", STATUS[flight.status], flight.status === "SCHEDULED" ? "" : "off")),
-    block("route", stop(flight.departure_time, flight.origin, flight.origin_city), element("small", duration),
+    block("tile", icon("plane")),
+    block("route", stop(flight.departure_time, flight.origin, flight.origin_city),
+      block("path", element("small", durationText(flight)), icon("plane"), element("small", "Non-stop")),
       stop(flight.arrival_time, flight.destination, flight.destination_city)),
+    block("", element("b", flight.flight_number), element("small", flight.aircraft_model),
+      pill(STATUS[flight.status], flight.status === "SCHEDULED" ? "on" : "off")),
     block("price", element("b", `JOD ${flight.price}`),
-      element("small", seats ? `Available seats: ${seats}` : "Full", seats ? "" : "off"),
+      element("small", seats ? `${seats} ${seats === 1 ? "seat" : "seats"} left` : "Full", seats ? "" : "off"),
       button("View seats", () => showSeats(flight.id))),
   );
   return card;
+}
+
+function setSlider(highest) {
+  const slider = $("price-slider");
+  slider.disabled = highest === 0;
+  slider.max = highest || 1;
+  slider.value = slider.max;
 }
 
 async function showResults() {
@@ -58,8 +72,10 @@ async function showResults() {
   const { flights, message } = await api("GET", "/search/flights?" + new URLSearchParams({ ...lastSearch, ...filters }));
   // A slower answer to an earlier search must not replace the newest one.
   if (number !== requestNumber) return;
+  // The slider ends at the highest price of the route, which is known when no price limit is set.
+  if (!filters.max_price) setSlider(Math.max(0, ...flights.map((flight) => Math.ceil(flight.price))));
   showMessage("");
-  $("result-text").textContent = message ?? `Flights found: ${flights.length}`;
+  $("result-text").textContent = message ?? `${flights.length} ${flights.length === 1 ? "flight" : "flights"} found`;
   $("found").replaceChildren(...flights.map(flightCard));
   $("results").hidden = false;
 }
@@ -69,8 +85,21 @@ $("search-form").addEventListener("submit", (event) => {
   lastSearch = Object.fromEntries(new FormData(event.target));
   $("results").hidden = true;
   $("filter-form").reset();
-  attempt(showResults);
+  attempt(async () => {
+    await showResults();
+    $("results").scrollIntoView();
+  });
 });
+
+$("swap").onclick = () => {
+  const { origin_id: origin, destination_id: destination } = $("search-form").elements;
+  [origin.value, destination.value] = [destination.value, origin.value];
+};
+
+$("explore").onclick = () => {
+  $("hero").scrollIntoView();
+  $("search-form").elements.origin_id.focus({ preventScroll: true });
+};
 
 function applyFilters() {
   if (!$("filter-form").reportValidity()) return;
@@ -80,6 +109,13 @@ function applyFilters() {
   });
 }
 
+// The slider and the field show the same limit. The end of the slider means any price.
+$("price-slider").oninput = ({ target }) => {
+  $("max-price").value = target.value === target.max ? "" : Math.max(Number(target.value), 0.001);
+};
+$("max-price").addEventListener("input", ({ target }) => {
+  $("price-slider").value = target.value || $("price-slider").max;
+});
 $("filter-form").addEventListener("change", applyFilters);
 $("filter-form").addEventListener("submit", (event) => {
   event.preventDefault();

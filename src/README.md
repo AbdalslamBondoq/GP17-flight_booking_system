@@ -33,7 +33,7 @@ To manage flights, log in as the System Manager, create an administrator account
 
 To search for flights, sign up as a customer and log in.
 
-To book a seat, select **View seats** on a flight in the search results, choose an available seat, and select **Book seat**. The seat is held for 10 minutes. To confirm the booking, choose the result of the simulated payment and select **Pay**. A successful payment displays the e-ticket.
+To book a seat, select **View seats** on a flight in the search results, choose an available seat, and select **Book seat**. The seat is held for 10 minutes. To confirm the booking, select **Pay**. To test a failed payment, select **Simulate a failed payment**. A successful payment displays the e-ticket.
 
 To view, pay for, or cancel your bookings, select **My Bookings**. The page also shows the booking confirmations.
 

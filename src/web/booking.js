@@ -33,9 +33,11 @@ function closeSeats() {
 
 function selectSeat(seat, choice) {
   selectedSeat = seat;
-  for (const other of $("seats").children) other.setAttribute("aria-pressed", other === choice);
+  for (const other of $("seats").querySelectorAll(".seat")) other.setAttribute("aria-pressed", other === choice);
+  showPrice(seat.seat_number);
   $("seat-text").textContent = `Seat ${seat.seat_number}, JOD ${seatFlight.price}`;
   $("seat-error").textContent = "";
+  $("book-seat").textContent = "Book seat";
   $("book-seat").disabled = false;
 }
 
@@ -50,17 +52,55 @@ function seatButton(seat) {
   return choice;
 }
 
+// The number of the row is in the aisle, after the third seat, or after the last seat of a short row.
+function seatRows(seats) {
+  return seats.flatMap((seat, index) => {
+    const place = index % 6;
+    const ends = place === 2 || (place < 2 && index === seats.length - 1);
+    return ends ? [seatButton(seat), element("span", Math.floor(index / 6) + 1, "row-number")] : [seatButton(seat)];
+  });
+}
+
+function showPrice(seatNumber) {
+  $("price-facts").replaceChildren(
+    ...detail("Flight price", `JOD ${seatFlight.price}`),
+    ...detail("Seat", seatNumber ?? "Not selected"),
+    ...detail("Total price", `JOD ${seatFlight.price}`),
+  );
+}
+
+function timeRange(departure, arrival) {
+  if (!arrival) return shownTime(departure);
+  const sameDay = departure.slice(0, 10) === arrival.slice(0, 10);
+  return `${shownTime(departure)} – ${sameDay ? arrival.slice(11, 16) : shownTime(arrival)}`;
+}
+
+function showFlightFacts() {
+  // The search result has more details than the seat map. It is missing when the page was opened from My Bookings.
+  const flight = foundFlights.get(seatFlight.flight_id);
+  const free = seatFlight.seats.filter((seat) => seat.status === "AVAILABLE").length;
+  const route = flight ? `${flight.origin_city} (${flight.origin}) → ${flight.destination_city} (${flight.destination})`
+    : `${seatFlight.origin} → ${seatFlight.destination}`;
+  const name = block("name", element("b", seatFlight.flight_number));
+  if (flight) name.append(pill(STATUS[flight.status], flight.status === "SCHEDULED" ? "on" : "off"));
+  const facts = [flight && durationText(flight), flight && "Non-stop", flight?.aircraft_model, `${free} seats available`];
+  $("flight-facts").replaceChildren(element("h3", route), name,
+    element("p", `${timeRange(seatFlight.departure_time, flight?.arrival_time)} UTC`),
+    element("p", facts.filter(Boolean).join(" • ")));
+}
+
 async function showSeats(flightId) {
   seatFlight = await api("GET", `/flights/${flightId}/seats`);
   clearInterval(holdTimer);
   selectedSeat = null;
   showMessage("");
   $("booking-title").textContent = `Choose a seat on ${seatFlight.flight_number}`;
-  $("booking-hint").textContent = `${seatFlight.origin} to ${seatFlight.destination}, `
-    + `departs ${shownTime(seatFlight.departure_time)} UTC. JOD ${seatFlight.price} for each seat.`;
-  $("seats").replaceChildren(...seatFlight.seats.map(seatButton));
-  $("seat-text").textContent = seatFlight.seats.some((seat) => seat.status === "AVAILABLE")
-    ? "Select an available seat." : "This flight has no available seats.";
+  showFlightFacts();
+  showPrice();
+  $("seats").replaceChildren(...seatRows(seatFlight.seats));
+  const full = !seatFlight.seats.some((seat) => seat.status === "AVAILABLE");
+  $("seat-text").textContent = full ? "This flight has no available seats." : "Select an available seat.";
+  $("book-seat").textContent = full ? "No seats available" : "Select a seat first";
   $("seat-error").textContent = "";
   $("book-seat").disabled = true;
   $("held").hidden = true;
@@ -68,10 +108,19 @@ async function showSeats(flightId) {
   $("seat-choice").hidden = false;
   $("customer").hidden = true;
   $("booking").hidden = false;
+  window.scrollTo(0, 0);
 }
 
 function detail(name, value) {
   return [element("dt", name), element("dd", value)];
+}
+
+function place(code, text) {
+  return block("", element("b", code), element("small", text));
+}
+
+function journey(record) {
+  return [place(record.origin, shownTime(record.departure_time)), icon("plane"), place(record.destination, record.flight_number)];
 }
 
 function endText(booking, paymentStatus) {
@@ -84,33 +133,38 @@ function showBooking(booking, paymentStatus) {
   const pending = booking.status === "PENDING";
   clearInterval(holdTimer);
   heldBooking = booking;
+  // The cards have their own visible titles.
   $("booking-title").textContent = "Your booking";
-  $("booking-hint").textContent = "";
+  $("held").classList.toggle("ended", !pending);
   $("held-title").textContent = pending ? `Seat ${booking.seat_number} is held for you` : ENDED[booking.status].title;
   $("held-text").textContent = pending
     ? "Pay before the time ends to confirm your booking." : endText(booking, paymentStatus);
   $("held-details").replaceChildren(
-    ...detail("Flight", booking.flight_number),
-    ...detail("Route", `${booking.origin} to ${booking.destination}`),
-    ...detail("Departure (UTC)", shownTime(booking.departure_time)),
+    ...detail("Passenger", $("who").textContent),
     ...detail("Seat", booking.seat_number),
     ...detail("Amount", `JOD ${booking.total}`),
     ...detail("Status", pending ? "Pending" : ENDED[booking.status].label),
   );
-  $("time-left").hidden = !pending;
+  $("held-journey").replaceChildren(...journey(booking));
+  $("pay-title").hidden = !pending;
   $("payment-form").hidden = !pending;
-  $("payment-form").reset();
   $("payment-error").textContent = "";
-  $("pay").textContent = `Pay JOD ${booking.total}`;
+  $("pay-total").textContent = `JOD ${booking.total}`;
+  $("pay").replaceChildren(icon("lock"), `Pay JOD ${booking.total}`);
   $("seat-choice").hidden = true;
   $("held").hidden = false;
   if (pending) countDown(booking);
 }
 
-function showTicket(ticket) {
+function showTicket(ticket, isNew = true) {
   clearInterval(holdTimer);
-  $("booking-title").textContent = "Your booking is confirmed";
-  $("booking-hint").textContent = `Your payment of JOD ${ticket.amount_paid} was successful.`;
+  $("booking-title").textContent = isNew ? "Your booking is confirmed" : "Your e-ticket";
+  $("ticket-title").textContent = isNew ? "Booking confirmed!" : "E-ticket";
+  $("ticket-text").textContent = isNew
+    ? `Your payment of JOD ${ticket.amount_paid} was successful. The confirmation is in My Bookings.` : "";
+  $("ticket-check").toggleAttribute("hidden", !isNew);
+  $("ticket-journey").replaceChildren(block("tile", icon("plane")), ...journey(ticket));
+  $("ticket-paid").textContent = `Paid JOD ${ticket.amount_paid}`;
   $("ticket-number").textContent = ticket.ticket_number;
   $("ticket-details").replaceChildren(
     ...detail("Passenger", ticket.passenger_name),
@@ -134,10 +188,9 @@ async function refreshBooking() {
   else showBooking(booking);
 }
 
-async function pay() {
-  $("pay").disabled = true;
+async function pay(result) {
+  $("pay").disabled = $("fail").disabled = true;
   try {
-    const result = new FormData($("payment-form")).get("result");
     const payment = await api("POST", "/payments", { booking_id: heldBooking.id, result });
     if (payment.ticket) showTicket(payment.ticket);
     else showBooking(payment.booking, payment.status);
@@ -145,7 +198,7 @@ async function pay() {
     await refreshBooking();
     throw error;
   } finally {
-    $("pay").disabled = false;
+    $("pay").disabled = $("fail").disabled = false;
   }
 }
 
@@ -182,9 +235,12 @@ $("book-seat").onclick = () => attempt(bookSeat, (text) => { $("seat-error").tex
 
 $("payment-form").onsubmit = (event) => {
   event.preventDefault();
-  attempt(pay, (text) => { $("payment-error").textContent = text; });
+  // The button that was used says which result is simulated.
+  attempt(() => pay(event.submitter.value), (text) => { $("payment-error").textContent = text; });
 };
 
 $("another-seat").onclick = () => attempt(() => showSeats(heldBooking.flight_id));
 
+$("print-ticket").onclick = () => window.print();
+$("ticket-bookings").onclick = () => attempt(showMyBookings);
 $("back-to-results").onclick = () => attempt(goBack);

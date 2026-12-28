@@ -65,8 +65,8 @@ def test_customer_searches_filters_and_sorts_within_three_seconds(many_flights, 
 
     filters = page.locator("#filter-form")
     filters.get_by_label("Maximum price").fill("50.004")
-    filters.get_by_label("Sort by").select_option("price_high")
-    playwright_api.expect(page.locator("#result-text")).to_have_text("Flights found: 5")
+    filters.get_by_label("Price: high to low").check()
+    playwright_api.expect(page.locator("#result-text")).to_have_text("5 flights found")
     playwright_api.expect(cards.first).to_contain_text("JOD 50.004")
     filters.get_by_label("Maximum price").fill("1")
     filters.get_by_label("Maximum price").press("Enter")

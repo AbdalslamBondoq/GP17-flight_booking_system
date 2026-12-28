@@ -143,7 +143,7 @@ def test_three_roles_use_the_application_together(db, page):
     log_in(page, "omar@example.com")
     page.get_by_role("button", name="My Bookings", exact=True).click()
     expect(page.locator("#no-bookings")).to_be_visible()
-    page.get_by_role("button", name="Find a flight").click()
+    page.get_by_role("button", name="Flights", exact=True).click()
     search(page, "Amman (AMM)", "Cairo (CAI)", DEPARTURE.date())
     page.get_by_role("button", name="View seats").click()
     expect(page.get_by_role("button", name="Seat 1A, booked")).to_be_disabled()

@@ -14,11 +14,21 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>
         Flight Booking
       </strong>
-      <nav id="guest-nav" hidden>
+      <nav id="customer-nav" class="tabs" aria-label="Customer pages" hidden>
+        <button data-page="search">Flights</button>
+        <button data-page="bookings">My Bookings</button>
+      </nav>
+      <nav id="admin-nav" class="tabs" aria-label="Flight administration" hidden>
+        <button data-section="flights">Manage Flights</button>
+        <button data-section="airports">Airports</button>
+        <button data-section="aircraft">Aircraft</button>
+      </nav>
+      <nav id="guest-nav" aria-label="Account" hidden>
         <button id="show-login" class="secondary">Log in</button>
         <button id="show-register">Sign up</button>
       </nav>
       <div id="account" hidden>
+        <svg class="avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0z"/></svg>
         <span><b id="who"></b><small id="role"></small></span>
         <button id="logout" class="secondary">Log out</button>
       </div>
@@ -29,14 +39,17 @@
     <p id="message" role="status"></p>
 
     <form id="login" class="card" hidden>
+      <svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h9v14h-9M4 12h10M11 8l4 4-4 4"/></svg>
       <h1>Welcome back</h1>
       <p class="hint">Log in to book and manage your flights.</p>
       <label>Email <input name="email" type="email" autocomplete="username" required></label>
       <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
       <button>Log in</button>
+      <p class="switch">No account yet? <a href="#register" data-form="register">Sign up</a></p>
     </form>
 
     <form id="register" class="card" hidden>
+      <svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0z"/></svg>
       <h1>Create your account</h1>
       <p class="hint">Sign up as a customer to book flights.</p>
       <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
@@ -44,88 +57,158 @@
       <label>Password (at least 8 characters)
         <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
       <button>Sign up</button>
+      <p class="switch">Already have an account? <a href="#login" data-form="login">Log in</a></p>
     </form>
 
-    <nav id="customer-nav" class="tabs" aria-label="Customer pages" hidden>
-      <button class="secondary" data-page="search">Find a flight</button>
-      <button class="secondary" data-page="bookings">My Bookings</button>
-    </nav>
-
     <section id="customer" hidden>
-      <h1>Find a flight</h1>
-      <p class="hint">Choose your route and travel date. Dates and times are in UTC.</p>
-      <form id="search-form" class="panel">
-        <label>From <select name="origin_id" required></select></label>
-        <label>To <select name="destination_id" required></select></label>
-        <label>Travel date <input name="travel_date" type="date" required></label>
-        <button>Search</button>
-      </form>
+      <div id="hero">
+        <p class="eyebrow">Search, book, and fly</p>
+        <h1>Book Your Next <em>Flight</em> with&nbsp;Ease</h1>
+        <p class="lead">Choose your route and travel date. Dates and times are in UTC.</p>
+        <form id="search-form">
+          <label><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg><span>From</span><select name="origin_id" required></select></label>
+          <button id="swap" type="button" class="secondary" aria-label="Swap the two airports"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button>
+          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>To</span><select name="destination_id" required></select></label>
+          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Travel date</span><input name="travel_date" type="date" required></label>
+          <button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Search flights</button>
+        </form>
+        <ul class="points">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Secure account</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10-minute seat hold</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2"/></svg>Instant e-ticket</li>
+        </ul>
+      </div>
       <div id="results" hidden>
         <form id="filter-form" class="panel">
-          <label>Maximum price (JOD) <input name="max_price" type="number" min="0.001" max="99999.999" step="0.001" placeholder="No limit"></label>
-          <label>Departs from <input name="from_time" type="time"></label>
-          <label>Departs until <input name="to_time" type="time"></label>
-          <label>Sort by
-            <select name="sort">
-              <option value="departure">Departure time</option>
-              <option value="price_low">Price: low to high</option>
-              <option value="price_high">Price: high to low</option>
-            </select></label>
+          <h2>Filter results</h2>
+          <label for="max-price">Maximum price (JOD)</label>
+          <input id="price-slider" type="range" min="0" step="1" aria-label="Price limit slider">
+          <div class="limits"><span>JOD 0</span>
+            <input id="max-price" name="max_price" type="number" min="0.001" max="99999.999" step="0.001" placeholder="Any"></div>
+          <div class="times">
+            <label>Departs from <input name="from_time" type="time"></label>
+            <label>Departs until <input name="to_time" type="time"></label>
+          </div>
+          <fieldset>
+            <legend>Sort by</legend>
+            <label><input type="radio" name="sort" value="departure" checked>Departure time</label>
+            <label><input type="radio" name="sort" value="price_low">Price: low to high</label>
+            <label><input type="radio" name="sort" value="price_high">Price: high to low</label>
+          </fieldset>
           <button id="clear-filters" type="button" class="secondary">Clear filters</button>
         </form>
-        <p id="result-text" role="status"></p>
-        <ul id="found"></ul>
+        <div>
+          <h2>Available flights</h2>
+          <p id="result-text" role="status"></p>
+          <ul id="found"></ul>
+        </div>
+      </div>
+      <h2 class="why">Why book <em>with us</em>?</h2>
+      <ul id="features">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg><b>Clear prices</b><small>Compare flights and sort them by price</small></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Secure account</b><small>Passwords are stored only as hashes</small></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg><b>Pick your seat</b><small>A current seat map for every flight</small></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2"/></svg><b>Instant e-ticket</b><small>Issued right after the payment</small></li>
+      </ul>
+      <div id="discover">
+        <div>
+          <h2>Discover the World</h2>
+          <p>Choose a destination and find your next flight.</p>
+          <button id="explore" class="secondary">Explore flights</button>
+        </div>
+        <svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>
       </div>
     </section>
 
     <section id="booking" hidden>
-      <div class="title">
-        <h1 id="booking-title"></h1>
-        <button id="back-to-results" class="secondary">Back to results</button>
-      </div>
-      <p id="booking-hint" class="hint"></p>
+      <button id="back-to-results" class="back"></button>
+      <h1 id="booking-title" class="unseen"></h1>
       <div id="seat-choice">
-        <ul id="legend">
-          <li><span class="seat available"></span>Available</li>
-          <li><span class="seat held"></span>Held</li>
-          <li><span class="seat booked"></span>Booked</li>
-        </ul>
-        <div id="seats" role="group" aria-label="Seats"></div>
-        <div id="seat-summary">
+        <div class="card" id="flight-details">
+          <h2>Flight details</h2>
+          <div class="picture"><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg></div>
+          <div id="flight-facts"></div>
+        </div>
+        <div class="card" id="seat-map">
+          <div class="title">
+            <h2>Choose your seat</h2>
+            <ul id="legend">
+              <li><span class="seat available"></span>Available</li>
+              <li><span class="seat held"></span>Held</li>
+              <li><span class="seat booked"></span>Booked</li>
+              <li><span class="seat selected"></span>Selected</li>
+            </ul>
+          </div>
+          <p class="front">Front of aircraft</p>
+          <div id="seats" role="group" aria-label="Seats"></div>
+        </div>
+        <div class="card" id="seat-summary">
+          <h2>Price summary</h2>
+          <dl id="price-facts"></dl>
           <p id="seat-text" role="status"></p>
           <p id="seat-error" class="error" role="alert"></p>
           <button id="book-seat">Book seat</button>
+          <p class="hint">Your seat is held for 10 minutes while you pay.</p>
         </div>
       </div>
-      <div id="held" class="card" hidden>
-        <h2 id="held-title"></h2>
-        <p id="time-left" role="timer"></p>
-        <p id="held-text" class="hint"></p>
-        <dl id="held-details"></dl>
-        <form id="payment-form">
-          <fieldset>
-            <legend>Simulated payment</legend>
-            <p>No real money is paid and no card details are needed. Choose the result to simulate.</p>
-            <label><input type="radio" name="result" value="SUCCESSFUL" checked> Successful payment</label>
-            <label><input type="radio" name="result" value="FAILED"> Failed payment</label>
-          </fieldset>
+      <div id="held" hidden>
+        <div class="card">
+          <svg class="result bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+          <h2 id="pay-title">Complete your payment</h2>
+          <h3 id="held-title"></h3>
+          <p id="held-text" class="hint"></p>
+          <div id="held-journey" class="journey"></div>
+          <dl id="held-details"></dl>
+          <button id="another-seat" class="secondary">Choose another seat</button>
+        </div>
+        <form id="payment-form" class="card">
+          <div class="title"><h2>Price summary</h2><p id="time-left" role="timer"></p></div>
+          <p class="total">Total price <b id="pay-total"></b></p>
           <p id="payment-error" class="error" role="alert"></p>
-          <button id="pay"></button>
+          <button id="pay" value="SUCCESSFUL"></button>
+          <button id="fail" class="danger" value="FAILED">Simulate a failed payment</button>
+          <p class="hint">The payment is simulated. No card details are needed.</p>
         </form>
-        <button id="another-seat" class="secondary">Choose another seat</button>
       </div>
       <article id="ticket" class="card" aria-labelledby="ticket-title" hidden>
-        <h2 id="ticket-title">E-ticket</h2>
-        <p id="ticket-number"></p>
+        <svg id="ticket-check" class="result good" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>
+        <h2 id="ticket-title"></h2>
+        <p id="ticket-text" class="hint"></p>
+        <div class="strip">
+          <div id="ticket-journey" class="journey"></div>
+          <div>
+            <small>E-ticket number</small>
+            <p id="ticket-number"></p>
+            <small id="ticket-paid"></small>
+          </div>
+        </div>
         <dl id="ticket-details"></dl>
+        <div class="actions">
+          <button id="print-ticket">Print or save ticket</button>
+          <button id="ticket-bookings" class="secondary">View my bookings</button>
+        </div>
       </article>
     </section>
 
     <section id="my-bookings" hidden>
-      <h1>My Bookings</h1>
+      <div class="title">
+        <h1>My Bookings</h1>
+        <select id="booking-filter" aria-label="Status">
+          <option value="">All statuses</option>
+          <option value="PENDING">Waiting for payment</option>
+          <option value="CONFIRMED">Confirmed</option>
+          <option value="COMPLETED">Completed</option>
+          <option value="CANCELLED">Cancelled</option>
+          <option value="EXPIRED">Expired</option>
+        </select>
+      </div>
       <p class="hint">Your bookings, the newest first. Times are in UTC.</p>
-      <p id="no-bookings">You have no bookings yet.</p>
-      <ul id="my-bookings-list"></ul>
+      <p id="no-bookings"></p>
+      <table id="bookings-table">
+        <thead><tr><th>Flight</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Seat</th><th>Amount</th>
+          <th>Refund</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="my-bookings-list"></tbody>
+      </table>
       <div id="notifications">
         <h2>Booking confirmations</h2>
         <ul id="notification-list"></ul>
@@ -133,28 +216,37 @@
     </section>
 
     <section id="admin" hidden>
-      <nav id="admin-nav" class="tabs" aria-label="Flight administration">
-        <button class="secondary" data-section="flights">Flights</button>
-        <button class="secondary" data-section="airports">Airports</button>
-        <button class="secondary" data-section="aircraft">Aircraft</button>
-      </nav>
       <div id="flights-section">
         <div class="title">
-          <h1>Flights</h1>
+          <h1>Manage flights</h1>
           <div class="actions">
             <button id="import-flights" class="secondary">Import from airline</button>
             <button id="add-flight">Add flight</button>
           </div>
         </div>
         <ul id="rejected"></ul>
+        <form class="panel filters" data-filter="flights">
+          <select name="origin" aria-label="Origin"><option value="">All origins</option></select>
+          <select name="status" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="SCHEDULED">Scheduled</option>
+            <option value="DELAYED">Delayed</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </form>
         <table>
           <thead><tr><th>Flight</th><th>Route</th><th>Departure (UTC)</th><th>Arrival (UTC)</th><th>Aircraft</th>
             <th>Seats</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="flights-rows"></tbody>
         </table>
+        <nav id="flight-pages" aria-label="Pages of flights"></nav>
       </div>
       <div id="airports-section">
         <div class="title"><h1>Airports</h1><button id="add-airport">Add airport</button></div>
+        <form class="panel filters" data-filter="airports">
+          <input name="code" placeholder="Code" aria-label="Find by code" maxlength="3" autocomplete="off">
+          <input name="city" placeholder="City" aria-label="Find by city" autocomplete="off">
+        </form>
         <table>
           <thead><tr><th>Code</th><th>City</th><th>Actions</th></tr></thead>
           <tbody id="airports-rows"></tbody>
@@ -180,6 +272,8 @@
       </table>
     </section>
   </main>
+
+  <footer><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>Flight Booking System, Software Engineering project of group 17</footer>
 
   <dialog id="add-dialog" aria-labelledby="add-title">
     <form id="add-form">

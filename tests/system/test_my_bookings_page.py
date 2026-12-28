@@ -64,7 +64,7 @@ def test_customer_views_the_ticket_and_cancels_the_booking(book, page):
     book(0, paid=True)
     open_my_bookings(page)
     card = page.locator(".booking")
-    expect(card).to_contain_text("FB101: AMM to DXB")
+    expect(card).to_contain_text("AMM → DXB")
     expect(card).to_contain_text("Confirmed")
     expect(page.locator("#notification-list")).to_contain_text("is confirmed")
 
@@ -121,5 +121,5 @@ def test_page_shows_the_reason_when_the_booking_was_already_cancelled(db, book, 
 def test_page_shows_a_message_when_there_are_no_bookings(lina, page):
     open_my_bookings(page)
     playwright_api.expect(page.locator("#no-bookings")).to_be_visible()
-    page.get_by_role("button", name="Find a flight").click()
+    page.get_by_role("button", name="Flights", exact=True).click()
     playwright_api.expect(page.locator("#search-form")).to_be_visible()

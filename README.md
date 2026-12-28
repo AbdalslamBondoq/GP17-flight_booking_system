@@ -48,7 +48,7 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 |---|---|
 | `docs/` | Project description, requirements, incremental plan, architecture, AI development log, traceability matrix, and testing |
 | `uml/` | Editable Mermaid diagram sources; `uml/rendered/` holds exported images |
-| `src/` | Application source code produced through the Agentic AI workflow |
+| `src/` | Application source code produced through the Agentic AI workflow. [src/README.md](src/README.md) explains how to run it. |
 | `tests/` | Unit, integration, and system tests |
 | `prompts/` | Markdown records of the tasks and prompts given to the coding agent |
 | `data/` | Small sample or seed data |
@@ -68,16 +68,12 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 
 Details are in [docs/incremental_development_plan.md](docs/incremental_development_plan.md).
 
-## 6. Run the Application
-
-Python 3.10 or newer is required. The commands are in [src/README.md](src/README.md), and the tests are described in [tests/README.md](tests/README.md). The [demonstration guide](docs/demonstration_guide.md) shows all functions in less than 5 minutes.
-
-## 7. Contributions
+## 6. Contributions
 
 | Team member | Main responsibility | Commits |
 |---|---|---|
-| Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0), seat booking (v0.4.0), and the final release (v1.0.0) | 190 |
+| Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0), seat booking (v0.4.0), and the final release (v1.0.0) | 208 |
 | Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0) and payment (v0.5.0) | 174 |
 | Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0) | 175 |
 
-Commit counts are the commits on the `main` branch, including merge commits, as of 27 December 2026, including the pull requests of v1.0.0. They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
+Commit counts are the commits on the `main` branch, including merge commits, as of 28 December 2026, including the pull requests of v1.0.0. They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.

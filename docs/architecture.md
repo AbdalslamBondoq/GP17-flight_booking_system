@@ -82,9 +82,11 @@ All pages use one HTML document and one style sheet (NFR-03). The layout depends
 
 | Window width | Layout |
 |---|---|
-| 360 px to 640 px | The parts of a flight result and the fields of the flight form are placed below each other. Tables are displayed as a list of records. |
-| 641 px to 1100 px | A flight result uses three columns. Tables are still displayed as a list of records. |
-| More than 1100 px | Tables use columns. The content has a maximum width of 1120 px and is centered. |
+| 360 px to 720 px | The fields of the search, the parts of a flight result, and the fields of the flight form are placed below each other. Tables are displayed as a list of records. |
+| 721 px to 1100 px | The filters are placed above the flight results, and the price summary is placed below the seat map. Tables are still displayed as a list of records. |
+| More than 1100 px | The filters and the price summary are placed beside the content. Tables use columns. The content has a maximum width of 1280 px and is centered. |
+
+The pages use the Inter font from Google Fonts when the internet is available, and a system font otherwise. The search page uses `src/web/hero.svg`, an original drawing.
 
 Long names, cities, and email addresses can break into several lines, so they do not make a page wider than the window.
 
