@@ -14,11 +14,21 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>
         Flight Booking
       </strong>
-      <nav id="guest-nav" hidden>
+      <nav id="customer-nav" class="tabs" aria-label="Customer pages" hidden>
+        <button data-page="search">Flights</button>
+        <button data-page="bookings">My Bookings</button>
+      </nav>
+      <nav id="admin-nav" class="tabs" aria-label="Flight administration" hidden>
+        <button data-section="flights">Manage Flights</button>
+        <button data-section="airports">Airports</button>
+        <button data-section="aircraft">Aircraft</button>
+      </nav>
+      <nav id="guest-nav" aria-label="Account" hidden>
         <button id="show-login" class="secondary">Log in</button>
         <button id="show-register">Sign up</button>
       </nav>
       <div id="account" hidden>
+        <svg class="avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0z"/></svg>
         <span><b id="who"></b><small id="role"></small></span>
         <button id="logout" class="secondary">Log out</button>
       </div>
@@ -29,14 +39,17 @@
     <p id="message" role="status"></p>
 
     <form id="login" class="card" hidden>
+      <svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h9v14h-9M4 12h10M11 8l4 4-4 4"/></svg>
       <h1>Welcome back</h1>
       <p class="hint">Log in to book and manage your flights.</p>
       <label>Email <input name="email" type="email" autocomplete="username" required></label>
       <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
       <button>Log in</button>
+      <p class="switch">No account yet? <a href="#register" data-form="register">Sign up</a></p>
     </form>
 
     <form id="register" class="card" hidden>
+      <svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0z"/></svg>
       <h1>Create your account</h1>
       <p class="hint">Sign up as a customer to book flights.</p>
       <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
@@ -44,12 +57,8 @@
       <label>Password (at least 8 characters)
         <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
       <button>Sign up</button>
+      <p class="switch">Already have an account? <a href="#login" data-form="login">Log in</a></p>
     </form>
-
-    <nav id="customer-nav" class="tabs" aria-label="Customer pages" hidden>
-      <button class="secondary" data-page="search">Find a flight</button>
-      <button class="secondary" data-page="bookings">My Bookings</button>
-    </nav>
 
     <section id="customer" hidden>
       <h1>Find a flight</h1>
@@ -133,11 +142,6 @@
     </section>
 
     <section id="admin" hidden>
-      <nav id="admin-nav" class="tabs" aria-label="Flight administration">
-        <button class="secondary" data-section="flights">Flights</button>
-        <button class="secondary" data-section="airports">Airports</button>
-        <button class="secondary" data-section="aircraft">Aircraft</button>
-      </nav>
       <div id="flights-section">
         <div class="title">
           <h1>Flights</h1>
@@ -180,6 +184,8 @@
       </table>
     </section>
   </main>
+
+  <footer><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>Flight Booking System, Software Engineering project of group 17</footer>
 
   <dialog id="add-dialog" aria-labelledby="add-title">
     <form id="add-form">
