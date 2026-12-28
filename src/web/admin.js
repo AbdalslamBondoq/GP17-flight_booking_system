@@ -8,7 +8,12 @@ const SECTIONS = {
   airports: { load: showAirports, name: "airport" },
   aircraft: { load: showAircraft, name: "aircraft" },
 };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const PAGE_SIZE = 10;
 let editedId = null;
+let allFlights = [];
+let allAirports = [];
+let flightPage = 1;
 
 async function showSection(section) {
   for (const id of Object.keys(SECTIONS)) $(id + "-section").hidden = id !== section;
@@ -29,7 +34,8 @@ function labelled(label, ...content) {
 function showRows(section, rows) {
   if (!rows.length) {
     const row = document.createElement("tr");
-    const empty = cell(`No ${section} yet.`);
+    const filtered = [...new FormData(document.querySelector(`[data-filter="${section}"]`) ?? undefined).values()].some(Boolean);
+    const empty = cell(filtered ? `No ${section} match these filters.` : `No ${section} yet.`);
     empty.colSpan = 9;
     row.append(empty);
     rows = [row];
@@ -43,8 +49,8 @@ function recordRow(section, record, cells, edit) {
   const actions = document.createElement("div");
   actions.className = "actions";
   actions.append(
-    button("Edit", edit),
-    button("Delete", async () => {
+    iconButton("edit", "Edit", edit),
+    iconButton("delete", "Delete", async () => {
       if (!confirm(`Delete this ${name}?`)) return;
       await api("DELETE", `/${section}/${record.id}`);
       await load();
@@ -72,8 +78,19 @@ async function saveRecord(section, data) {
   showMessage(`The ${name} was saved.`);
 }
 
+function filterValues(section) {
+  return Object.fromEntries(new FormData(document.querySelector(`[data-filter="${section}"]`)));
+}
+
 async function showAirports() {
-  const airports = await api("GET", "/airports");
+  allAirports = await api("GET", "/airports");
+  showAirportRows();
+}
+
+function showAirportRows() {
+  const { code, city } = filterValues("airports");
+  const includes = (text, part) => text.toLowerCase().includes(part.trim().toLowerCase());
+  const airports = allAirports.filter((airport) => includes(airport.code, code) && includes(airport.city, city));
   showRows("airports", airports.map((airport) => recordRow("airports", airport,
     [labelled("Code", airport.code), labelled("City", airport.city)],
     () => openRecord("airport", airport))));
@@ -87,18 +104,49 @@ async function showAircraft() {
 }
 
 function shownTime(time) {
-  return time.replace("T", " ").replace("Z", "");
+  const [year, month, day] = time.slice(0, 10).split("-");
+  return `${Number(day)} ${MONTHS[month - 1]} ${year}, ${time.slice(11, 16)}`;
 }
 
 async function showFlights() {
-  const flights = await api("GET", "/flights");
+  allFlights = await api("GET", "/flights");
+  const select = document.querySelector('[data-filter="flights"]').elements.origin;
+  const chosen = select.value;
+  const origins = [...new Set(allFlights.map((flight) => flight.origin))].sort();
+  select.replaceChildren(new Option("All origins", ""), ...origins.map((code) => new Option(code, code)));
+  select.value = origins.includes(chosen) ? chosen : "";
+  showFlightRows();
+}
+
+function pageButton(text, page, disabled = false) {
+  const element = button(text, () => {
+    flightPage = page;
+    showFlightRows();
+  });
+  element.disabled = disabled;
+  element.toggleAttribute("aria-current", text === String(flightPage));
+  return element;
+}
+
+function showFlightRows() {
+  const { origin, status: chosen } = filterValues("flights");
+  const found = allFlights.filter((flight) => (!origin || flight.origin === origin) && (!chosen || flight.status === chosen));
+  const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+  flightPage = Math.min(flightPage, pages);
+  // Only the pages next to the current one are listed, so many flights do not make a long row of buttons.
+  const near = Array.from({ length: pages }, (_, index) => index + 1).filter((page) => Math.abs(page - flightPage) <= 2);
+  $("flight-pages").hidden = pages === 1;
+  $("flight-pages").replaceChildren(
+    pageButton("Previous", flightPage - 1, flightPage === 1),
+    ...near.map((page) => pageButton(String(page), page)),
+    pageButton("Next", flightPage + 1, flightPage === pages),
+  );
+  const flights = found.slice((flightPage - 1) * PAGE_SIZE, flightPage * PAGE_SIZE);
   showRows("flights", flights.map((flight) => {
-    const status = document.createElement("span");
-    status.className = flight.status === "SCHEDULED" ? "on" : "off";
-    status.textContent = STATUS[flight.status];
+    const status = pill(STATUS[flight.status], flight.status === "SCHEDULED" ? "on" : "off");
     return recordRow("flights", flight, [
       labelled("Flight", flight.flight_number),
-      labelled("Route", `${flight.origin} to ${flight.destination}`),
+      labelled("Route", `${flight.origin} → ${flight.destination}`),
       labelled("Departure (UTC)", shownTime(flight.departure_time)),
       labelled("Arrival (UTC)", shownTime(flight.arrival_time)),
       labelled("Aircraft", flight.aircraft),
@@ -154,6 +202,15 @@ $("import-flights").onclick = () => attempt(async () => {
   }));
   showMessage(`Imported flights: ${result.imported}. Rejected flights: ${result.rejected.length}.`);
 });
+
+for (const [section, show] of Object.entries({ flights: showFlightRows, airports: showAirportRows })) {
+  const form = document.querySelector(`[data-filter="${section}"]`);
+  form.oninput = () => {
+    flightPage = 1;
+    show();
+  };
+  form.onsubmit = (event) => event.preventDefault();
+}
 
 for (const link of document.querySelectorAll("#admin-nav button")) {
   link.onclick = () => attempt(async () => {

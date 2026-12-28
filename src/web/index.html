@@ -144,21 +144,35 @@
     <section id="admin" hidden>
       <div id="flights-section">
         <div class="title">
-          <h1>Flights</h1>
+          <h1>Manage flights</h1>
           <div class="actions">
             <button id="import-flights" class="secondary">Import from airline</button>
             <button id="add-flight">Add flight</button>
           </div>
         </div>
         <ul id="rejected"></ul>
+        <form class="panel filters" data-filter="flights">
+          <select name="origin" aria-label="Origin"><option value="">All origins</option></select>
+          <select name="status" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="SCHEDULED">Scheduled</option>
+            <option value="DELAYED">Delayed</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </form>
         <table>
           <thead><tr><th>Flight</th><th>Route</th><th>Departure (UTC)</th><th>Arrival (UTC)</th><th>Aircraft</th>
             <th>Seats</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="flights-rows"></tbody>
         </table>
+        <nav id="flight-pages" aria-label="Pages of flights"></nav>
       </div>
       <div id="airports-section">
         <div class="title"><h1>Airports</h1><button id="add-airport">Add airport</button></div>
+        <form class="panel filters" data-filter="airports">
+          <input name="code" placeholder="Code" aria-label="Find by code" maxlength="3" autocomplete="off">
+          <input name="city" placeholder="City" aria-label="Find by city" autocomplete="off">
+        </form>
         <table>
           <thead><tr><th>Code</th><th>City</th><th>Actions</th></tr></thead>
           <tbody id="airports-rows"></tbody>
