@@ -15,7 +15,7 @@ Modules (see `docs/incremental_development_plan.md`):
 | `notifications` | v0.6.0 (implemented) | Simulated booking confirmations |
 | `records` | v1.0.0 (implemented) | Read-only lists of users and bookings for the System Manager |
 
-Shared files: `main.py` starts the application, `database.py` holds the SQLite schema, `setup_manager.py` creates the System Manager account, `load_sample_data.py` adds the demo airports and aircraft, and `web/` holds the pages, which work from 360 px (mobile) to 1920 px (desktop).
+Shared files: `main.py` starts the application, `database.py` holds the SQLite schema, `setup_manager.py` creates the System Manager account, `load_sample_data.py` adds the demo airports and aircraft, `prepare_server.py` prepares the database of an online server (see the [deployment guide](../docs/deployment_guide.md)), and `web/` holds the pages, which work from 360 px (mobile) to 1920 px (desktop).
 
 ## Run the application
 
@@ -43,6 +43,7 @@ To view, pay for, or cancel your bookings, select **My Bookings**. The page also
 | `FLIGHT_DB` | Path of the database file. The default is `flight_booking.db` in the repository root. |
 | `AIRLINE_DATA` | Path of the simulated airline data. The default is `data/airline_schedules.json`. |
 | `SECURE_COOKIES` | Set to `1` when the application is served over HTTPS. |
+| `MANAGER_PASSWORD`, `ADMIN_PASSWORD` | Passwords of the two accounts that `prepare_server.py` creates on an online server. |
 
 ## Run the application with Docker
 
