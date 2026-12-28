@@ -60,6 +60,7 @@ This document describes how the system is tested and records the test results fo
 | Sign up, search, book, pay, view the e-ticket, and cancel on a phone and on a desktop | NFR-03 | System | v1.0.0 |
 | Every page and dialog fits the window at 360, 768, 1101, and 1920 px, with long names and cities | NFR-03 | System | v1.0.0 |
 | The three roles use a new installation together, from the first administrator account to a booked seat | FR-01 to FR-10, FR-15, FR-16 | System | v1.0.0 |
+| List all flights in pages of six, and search without a route or a date | FR-04 | Component, integration, system | v1.0.0 |
 | The price slider, the status filters, and the pages of flights show the correct records | FR-05, FR-11, FR-15 | System | v1.0.0 |
 | An ended session returns the user to the login page | FR-03 | System | v1.0.0 |
 | Every endpoint needs a login, except registration, login, and logout, and belongs to one role | FR-03, NFR-04 | Integration | v1.0.0 |
@@ -74,6 +75,6 @@ This document describes how the system is tested and records the test results fo
 | v0.4.0 | 97 | 97 | 0 | 4 unit, 33 component, 58 integration, 2 system, including the 75 tests of v0.3.0. One integration test sends two simultaneous requests for the same seat four times, and only one request obtains the hold each time. The seat map and booking pages were also checked in Chrome at 360 px and 1280 px. |
 | v0.5.0 | 125 | 125 | 0 | 5 unit, 47 component, 68 integration, 5 system, including the 97 tests of v0.4.0. One integration test sends two simultaneous payments for the same booking four times, and only one is accepted each time. The payment and e-ticket pages were also checked in Chrome at 360 px and 1280 px. |
 | v0.6.0 | 168 | 168 | 0 | 11 unit, 67 component, 80 integration, 10 system, including the 125 tests of v0.5.0. The refund is tested exactly 14 days before departure and one second on each side. One integration test sends two simultaneous cancellations for the same booking four times, and only one is accepted each time. The My Bookings page was also checked in Chrome at 360 px and 1280 px. |
-| v1.0.0 | 199 | 199 | 0 | 11 unit, 67 component, 82 integration, 39 system, including the 168 tests of v0.6.0. The first check of all pages with long names and cities found search results and a flights table wider than the window, and broken button texts in the administrators table. These problems were corrected. The new system tests fail with the earlier pages and pass with the corrected ones. All tests were run again after the new page design. |
+| v1.0.0 | 202 | 202 | 0 | 11 unit, 68 component, 83 integration, 40 system, including the 168 tests of v0.6.0. The first check of all pages with long names and cities found search results and a flights table wider than the window, and broken button texts in the administrators table. These problems were corrected. The new system tests fail with the earlier pages and pass with the corrected ones. All tests were run again after the new page design and the change of the search. |
 
 For each working version, record the `pytest` summary, explain any failure and how it was fixed, and link the pull request.

@@ -22,7 +22,7 @@ Use test names and passwords only. The sample flights leave a number of days aft
 | 0:30 | Administrator | Log in and show the airports and aircraft. Add one airport, edit it, and delete it. | FR-03, FR-16, NFR-04 |
 | 1:00 | Administrator | Import the airline flights. Six are imported and two are rejected with a reason. Edit the price of one flight, and log out. | FR-15 |
 | 1:30 | Customer | Sign up and log in. | FR-01, FR-03 |
-| 1:50 | Customer | Search from Amman to Aqaba, 20 days from today. Set a maximum price and sort the results. | FR-04, FR-05, NFR-02 |
+| 1:50 | Customer | Show the list of all flights. Search from Amman to Aqaba, 20 days from today. Set a maximum price and sort the results. | FR-04, FR-05, NFR-02 |
 | 2:15 | Customer | View the seats, select one, and book it. Show the 10-minute countdown. | FR-06, FR-07, FR-08 |
 | 2:35 | Customer | Select **Simulate a failed payment**. The booking is cancelled and the seat is released. | FR-09 |
 | 2:50 | Customer | Book the seat again and select **Pay**. Show the e-ticket. | FR-09, FR-10 |
