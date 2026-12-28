@@ -16,6 +16,7 @@ from .bookings_mgmt.routes import router as bookings_mgmt_router
 from .flights.routes import router as flights_router
 from .notifications.routes import router as notifications_router
 from .payment.routes import router as payment_router
+from .records.routes import router as records_router
 from .search.routes import router as search_router
 
 WEB_FOLDER = Path(__file__).parent / "web"
@@ -42,5 +43,6 @@ def create_app(db_path: str | None = None) -> FastAPI:
     app.include_router(payment_router)
     app.include_router(bookings_mgmt_router)
     app.include_router(notifications_router)
+    app.include_router(records_router)
     app.mount("/", StaticFiles(directory=WEB_FOLDER, html=True), name="web")
     return app
