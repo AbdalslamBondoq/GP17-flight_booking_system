@@ -48,7 +48,7 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 |---|---|
 | `docs/` | Project description, requirements, incremental plan, architecture, AI development log, traceability matrix, and testing |
 | `uml/` | Editable Mermaid diagram sources; `uml/rendered/` holds exported images |
-| `src/` | Application source code produced through the Agentic AI workflow |
+| `src/` | Application source code produced through the Agentic AI workflow. [src/README.md](src/README.md) explains how to run it. |
 | `tests/` | Unit, integration, and system tests |
 | `prompts/` | Markdown records of the tasks and prompts given to the coding agent |
 | `data/` | Small sample or seed data |
@@ -68,11 +68,7 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 
 Details are in [docs/incremental_development_plan.md](docs/incremental_development_plan.md).
 
-## 6. Run the Application
-
-Python 3.10 or newer is required. The commands are in [src/README.md](src/README.md), and the tests are described in [tests/README.md](tests/README.md). The [demonstration guide](docs/demonstration_guide.md) shows all functions in less than 5 minutes.
-
-## 7. Contributions
+## 6. Contributions
 
 | Team member | Main responsibility | Commits |
 |---|---|---|
