@@ -30,3 +30,4 @@ The summary of every task is in [`docs/ai_development_log.md`](../docs/ai_develo
 | [v1.0.0-users-and-bookings-lists.md](v1.0.0-users-and-bookings-lists.md) | v1.0.0 | Lists of users and bookings for the System Manager |
 | [v1.0.0-render-deployment.md](v1.0.0-render-deployment.md) | v1.0.0 | Online deployment on Render |
 | [v1.0.0-design-check.md](v1.0.0-design-check.md) | v1.0.0 | Check of the new page design |
+| [v1.0.0-role-sequence-diagrams.md](v1.0.0-role-sequence-diagrams.md) | v1.0.0 | Sequence diagrams of the administrator and the System Manager |
