@@ -94,6 +94,38 @@ Rendered image: [deployment_docker.png](rendered/deployment_docker.png)
 
 The files are `compose.yaml` and the folder `docker/`. The commands are in [src/README.md](../src/README.md).
 
+### Online Deployment on Render
+
+The online version uses one web service. Render provides HTTPS and forwards the requests to the backend, which also serves the web pages.
+
+```mermaid
+flowchart LR
+    subgraph Client["Client Device"]
+        Browser["Web Browser"]
+    end
+
+    GitHub["GitHub Repository<br/>branch main"]
+
+    subgraph Render["Render, free plan (Frankfurt)"]
+        Proxy["HTTPS address<br/>flight-booking-gp17.onrender.com"]
+        subgraph Service["Web Service"]
+            Prepare["prepare_server.py<br/>accounts and sample flights"]
+            API["FastAPI Backend Application<br/>and web pages"]
+            DB[("SQLite file<br/>deleted at every restart")]
+        end
+    end
+
+    Browser <-->|HTTPS| Proxy
+    Proxy <-->|HTTP| API
+    GitHub -->|"Manual deploy"| Service
+    Prepare -->|"Runs before the backend starts"| DB
+    API <-->|"SQL queries"| DB
+```
+
+Rendered image: [deployment_render.png](rendered/deployment_render.png)
+
+The settings and the limits are in the [deployment guide](../docs/deployment_guide.md).
+
 ## 3. Deployment Nodes
 
 | Node | Description |
