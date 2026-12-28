@@ -23,6 +23,7 @@ The system scope and users are described in [`project_description.md`](project_d
 | FR&#8209;14 | Confirmation | After confirming a booking, the system records a simulated confirmation notification that the customer can view. | System |
 | FR&#8209;15 | Manage Flights | The admin can add, edit, and delete flights, and can import flight schedules from the simulated Airline Flight Data System. When a flight is added or imported, the system creates its seats based on the aircraft capacity. | Admin |
 | FR&#8209;16 | Manage Airports and Aircraft | The admin can manage airport and aircraft information. | Admin |
+| FR&#8209;17 | View Users and Bookings | The System Manager can view all user accounts and all bookings. The lists are read-only and never show passwords or password hashes. | System Manager |
 
 ## 2. Non-Functional Requirements
 

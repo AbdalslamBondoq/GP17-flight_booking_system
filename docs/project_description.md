@@ -54,7 +54,7 @@ Airline administrators use accounts provided by the System Manager to:
 
 ### 4.3 System Manager
 
-The System Manager creates and configures airline administrator accounts in advance. Only the System Manager can provision these accounts.
+The System Manager creates and configures airline administrator accounts in advance. Only the System Manager can provision these accounts. The System Manager can also view all users and bookings, but cannot change them.
 
 ### 4.4 System Responsibilities
 
@@ -78,6 +78,7 @@ The system is responsible for:
 
 - Customer registration, login, and logout.
 - Creation and configuration of airline administrator accounts by the System Manager.
+- Read-only lists of all users and bookings for the System Manager.
 - Flight search by origin, destination, and travel date.
 - Filtering and sorting search results by price and time.
 - Seat availability checks, seat selection, and 10-minute seat holds.
