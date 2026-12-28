@@ -24,3 +24,4 @@ The summary of every task is in [`docs/ai_development_log.md`](../docs/ai_develo
 | [v0.6.0-booking-management-design.md](v0.6.0-booking-management-design.md) | v0.6.0-design | Design of My Bookings, cancellation, refunds, and confirmation notifications |
 | [v0.6.0-booking-management-implementation.md](v0.6.0-booking-management-implementation.md) | v0.6.0 | Implementing My Bookings, cancellation, refunds, and confirmation notifications |
 | [v1.0.0-final-release.md](v1.0.0-final-release.md) | v1.0.0 | Final integration, responsive pages, and documentation |
+| [v1.0.0-page-design.md](v1.0.0-page-design.md) | v1.0.0 | New design of the web pages |
