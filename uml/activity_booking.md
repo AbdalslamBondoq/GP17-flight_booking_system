@@ -17,7 +17,7 @@ flowchart LR
     subgraph CustomerLane["Customer"]
         Start(("&nbsp;")) --> C1[Open Flight Booking System]
         C1 --> C2[Enter login credentials]
-        C3[Enter origin, destination and date]
+        C3[Browse all flights or enter an origin, a destination or a date]
         C3b[Optionally filter and sort results]
         C4[Select flight]
         C5[Select seat]
@@ -88,7 +88,7 @@ Rendered image: [activity_booking.png](rendered/activity_booking.png)
 | Activity | Description |
 |---|---|
 | Customer Login | The customer enters their email and password to access the system. |
-| Search Flights | The customer searches by origin, destination, and travel date. |
+| Search Flights | The page first displays all available flights. The customer can then search by origin, destination, travel date, or any combination of them (FR-04). |
 | No Flights Found | If no flights match, the system displays a message and the customer can search again. |
 | Filter and Sort | The customer can optionally filter and sort the results by price and time (FR-05). |
 | Select Flight | The customer selects a suitable flight. |
