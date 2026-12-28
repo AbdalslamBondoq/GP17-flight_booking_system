@@ -21,6 +21,8 @@
 
 **Expected final outcome.** A functional web application with flight search, seat selection and booking, simulated payment, e-ticket and booking confirmation, booking management and cancellation with refunds, and flight administration.
 
+**Online version.** https://flight-booking-gp17.onrender.com. The first visit can take about one minute. See the [deployment guide](docs/deployment_guide.md).
+
 **Main technology and tools.** Python with FastAPI (backend), HTML/CSS/JavaScript (frontend), SQLite (database), pytest (testing), Mermaid (diagrams), Claude Code (Agentic AI implementation), GitHub (version control and pull requests).
 
 ## 3. Architecture and Diagrams
