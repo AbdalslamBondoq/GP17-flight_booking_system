@@ -38,6 +38,8 @@
 | [Class Diagram](uml/class_diagram.md) | Main domain classes, attributes, operations, and relationships. |
 | [Booking Sequence Diagram](uml/sequence_booking.md) | Seat hold, simulated payment, confirmation, and hold expiry. |
 | [Cancellation Sequence Diagram](uml/sequence_cancellation.md) | Viewing bookings, cancellation, and refund calculation. |
+| [Flight Management Sequence Diagram](uml/sequence_flight_management.md) | How the airline administrator adds and imports flights. |
+| [System Management Sequence Diagram](uml/sequence_system_management.md) | How the System Manager creates administrators and views the users and bookings. |
 | [Booking Activity Diagram](uml/activity_booking.md) | Customer booking workflow and alternative payment outcomes. |
 | [Booking State Diagram](uml/state_booking.md) | Booking lifecycle: Pending, Confirmed, Cancelled, Expired, Completed. |
 | [Entity Relationship Diagram](uml/erd.md) | Database tables, keys, and relationships. |

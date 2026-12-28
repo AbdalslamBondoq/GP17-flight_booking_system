@@ -112,5 +112,7 @@ The online version runs on the free plan of Render as one web service without Do
 - [Booking Activity Diagram](../uml/activity_booking.md)
 - [Booking Sequence Diagram](../uml/sequence_booking.md)
 - [Cancellation Sequence Diagram](../uml/sequence_cancellation.md)
+- [Flight Management Sequence Diagram](../uml/sequence_flight_management.md)
+- [System Management Sequence Diagram](../uml/sequence_system_management.md)
 - [Booking State Diagram](../uml/state_booking.md)
 - [Entity Relationship Diagram](../uml/erd.md)
