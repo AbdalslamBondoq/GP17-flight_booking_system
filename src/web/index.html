@@ -64,12 +64,12 @@
       <div id="hero">
         <p class="eyebrow">Search, book, and fly</p>
         <h1>Book Your Next <em>Flight</em> with&nbsp;Ease</h1>
-        <p class="lead">Choose your route and travel date. Dates and times are in UTC.</p>
+        <p class="lead">Search by route or date, or browse all flights. Times are in UTC.</p>
         <form id="search-form">
-          <label><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg><span>From</span><select name="origin_id" required></select></label>
+          <label><svg class="icon solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg><span>From</span><select name="origin_id"></select></label>
           <button id="swap" type="button" class="secondary" aria-label="Swap the two airports"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button>
-          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>To</span><select name="destination_id" required></select></label>
-          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Travel date</span><input name="travel_date" type="date" required></label>
+          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>To</span><select name="destination_id"></select></label>
+          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Travel date</span><input name="travel_date" type="date"></label>
           <button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Search flights</button>
         </form>
         <ul class="points">
@@ -101,6 +101,7 @@
           <h2>Available flights</h2>
           <p id="result-text" role="status"></p>
           <ul id="found"></ul>
+          <nav id="result-pages" class="pages" aria-label="Pages of results"></nav>
         </div>
       </div>
       <h2 class="why">Why book <em>with us</em>?</h2>
@@ -239,7 +240,7 @@
             <th>Seats</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="flights-rows"></tbody>
         </table>
-        <nav id="flight-pages" aria-label="Pages of flights"></nav>
+        <nav id="flight-pages" class="pages" aria-label="Pages of flights"></nav>
       </div>
       <div id="airports-section">
         <div class="title"><h1>Airports</h1><button id="add-airport">Add airport</button></div>

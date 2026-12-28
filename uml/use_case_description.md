@@ -55,7 +55,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Description | Allows customers to find flights using their travel details. |
 | Preconditions | The customer is logged in. |
 | Trigger | The customer submits a flight search. |
-| Main Flow | 1. The customer opens the flight search page. 2. The customer selects the origin and destination airports and enters the travel date. 3. The system validates the search information. 4. The system finds the flights that match and have not departed or been cancelled. 5. The system displays each flight with its times, price, status, and number of available seats, ordered by departure time. |
+| Main Flow | 1. The customer opens the flight search page, and the system displays all available flights. 2. The customer selects an origin, a destination, a travel date, or any combination of them. 3. The system validates the search information. 4. The system finds the flights that match and have not departed or been cancelled. 5. The system displays each flight with its times, price, status, and number of available seats, ordered by departure time. |
 | Alternative Flow | If the origin and destination are the same, or the travel date is in the past, the system displays a message and does not search. If no flights match, the system displays a message indicating that no flights were found. |
 | Postconditions | Matching flights are displayed to the customer. |
 
@@ -295,7 +295,7 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 2. Administrator accounts are created in advance by the System Manager.
 3. Public administrator registration is not allowed.
 4. Only authorized administrators can access administrative management functions.
-5. Customers search for flights using origin, destination, and travel date.
+5. Customers browse all available flights or search using origin, destination, and travel date.
 6. A selected seat is held for 10 minutes.
 7. A held or booked seat cannot be selected by another customer.
 8. A pending booking is confirmed only after successful payment while the seat hold is active.

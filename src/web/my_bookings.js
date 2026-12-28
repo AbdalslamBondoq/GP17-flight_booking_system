@@ -129,7 +129,7 @@ document.querySelector('[data-page="search"]').onclick = () => {
   showMessage("");
   showCustomerPage("search");
   // The number of available seats may have changed.
-  if (lastSearch && !$("results").hidden) attempt(showResults);
+  attempt(showResults);
 };
 document.querySelector('[data-page="bookings"]').onclick = () => {
   $("booking-filter").value = "";

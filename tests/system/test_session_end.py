@@ -24,7 +24,8 @@ def test_customer_returns_to_the_login_page(db, page):
     expect = playwright_api.expect
     accounts.register_customer(db, "Lina", "lina@example.com", PASSWORD)
     log_in(page, "lina@example.com")
-    expect(page.locator("#search-form")).to_be_visible()
+    # The page is ready when it shows the result of loading all flights.
+    expect(page.locator("#result-text")).to_have_text("No flights were found.")
     with db:
         db.execute("DELETE FROM sessions")
     page.get_by_role("button", name="My Bookings", exact=True).click()

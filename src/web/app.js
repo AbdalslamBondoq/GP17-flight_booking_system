@@ -83,6 +83,21 @@ function iconButton(name, text, action) {
   return element;
 }
 
+// Shows the buttons that open the pages of a long list.
+function showPages(id, pages, current, open) {
+  const pageButton = (text, page, disabled = false) => {
+    const element = button(text, () => open(page));
+    element.disabled = disabled;
+    element.toggleAttribute("aria-current", text === String(current));
+    return element;
+  };
+  // Only the pages next to the current one are listed, so a long list does not make a long row of buttons.
+  const near = Array.from({ length: pages }, (_, index) => index + 1).filter((page) => Math.abs(page - current) <= 2);
+  $(id).hidden = pages <= 1;
+  $(id).replaceChildren(pageButton("Previous", current - 1, current === 1),
+    ...near.map((page) => pageButton(String(page), page)), pageButton("Next", current + 1, current === pages));
+}
+
 function pill(text, className) {
   const element = document.createElement("span");
   element.className = `pill ${className}`;

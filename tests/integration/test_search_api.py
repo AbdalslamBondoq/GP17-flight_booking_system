@@ -84,10 +84,17 @@ def test_search_returns_the_details_of_each_flight(customer, route):
     }
 
 
+def test_customer_can_search_without_a_route_or_a_date(customer, route):
+    assert numbers(customer, {}) == ["FB101", "FB102", "FB103"]
+    assert numbers(customer, {"origin_id": route["origin_id"]}, sort="price_low") == ["FB102", "FB101", "FB103"]
+    assert numbers(customer, {"origin_id": route["destination_id"]}) == []
+    assert numbers(customer, {"travel_date": TRAVEL_DATE}, max_price="100") == ["FB102"]
+
+
 def test_search_without_matches_returns_a_message(customer, route):
     next_day = str(TODAY + timedelta(days=31))
     result = customer.get("/api/search/flights", params=route | {"travel_date": next_day}).json()
-    assert result == {"flights": [], "message": "No flights were found for this route and date."}
+    assert result == {"flights": [], "message": "No flights were found."}
 
 
 def test_results_are_filtered_and_sorted(customer, route):
