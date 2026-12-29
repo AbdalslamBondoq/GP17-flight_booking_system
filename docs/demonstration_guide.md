@@ -12,7 +12,7 @@ Use a new database, so that the flights and the seats are the same every time:
 4. Run `python -m src.load_sample_data`.
 5. Run `uvicorn --factory src.main:create_app` and open http://127.0.0.1:8000.
 
-The steps also work on the [online version](https://flightbookinggp17.alwaysdata.net), where the accounts and the sample flights are already created. Start then at 0:30, and show at the end how the System Manager creates an administrator. Users and bookings of earlier visits stay in its database, so sign up with new email addresses. If it is not available, use the [second copy](https://flight-booking-gp17.onrender.com) and open it a few minutes earlier, because its first visit can take one minute. See the [deployment guide](deployment_guide.md).
+The steps also work on the [online version](https://flight-booking-gp17.onrender.com), where the accounts and the sample flights are already created. Start then at 0:30, and show at the end how the System Manager creates an administrator. Open the online version a few minutes earlier, because its first visit can take one minute. See the [deployment guide](deployment_guide.md).
 
 Use test names and passwords only. The sample flights leave a number of days after the import, so import them on the day of the demonstration.
 

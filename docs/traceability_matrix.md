@@ -17,7 +17,7 @@ Use case IDs refer to the [Use Case Descriptions](../uml/use_case_description.md
 | FR-05 | Filter Results | UC-04 Filter and Sort Results | [Use cases](../uml/use_case_description.md), [Search specification](search_specification.md) | v0.3.0 | `src/search`, `src/web/search.js` | `tests/component/test_search_service.py`, `tests/integration/test_search_api.py`, `tests/system/test_flight_search_page.py` | Apply price and time filters and check the returned flights. Sort the results and check their order. | Tested |
 | FR-06 | View Seats | UC-05 View Available Seats | [Use cases](../uml/use_case_description.md), [Class diagram](../uml/class_diagram.md), [Booking specification](booking_specification.md) | v0.4.0 | `src/booking`, `src/web/booking.js` | `tests/component/test_booking_service.py`, `tests/integration/test_booking_api.py`, `tests/system/test_seat_booking_page.py` | Open a flight with available, held, and booked seats. Verify that the seat map shows each seat's current status for that flight. | Tested |
 | FR-07 | Book Seat | UC-06 Select Seat, UC-07 Create Booking | [Booking activity](../uml/activity_booking.md), [Booking sequence](../uml/sequence_booking.md), [Booking specification](booking_specification.md) | v0.4.0 | `src/booking`, `src/web/booking.js` | `tests/component/test_booking_service.py`, `tests/integration/test_booking_api.py`, `tests/system/test_seat_booking_page.py`, `tests/system/test_keyboard_booking.py` | As a logged-in customer, select an available seat and submit the booking request. Verify that a PENDING booking references the correct customer, flight, and seat. | Tested |
-| FR-08 | Prevent Double Booking | UC-07 Create Booking, UC-08 Hold Seat for 10 Minutes, UC-21 Expire Seat Hold | [Booking sequence](../uml/sequence_booking.md), [Booking states](../uml/state_booking.md), [ERD](../uml/erd.md), [Booking specification](booking_specification.md) | v0.4.0 | `src/booking`, `src/web/booking.js` | `tests/component/test_booking_service.py`, `tests/integration/test_booking_api.py`, `tests/system/test_seat_booking_page.py` | Submit two simultaneous requests for the same flight seat. Verify that only one obtains the hold. Let the 10-minute hold expire and verify that the pending booking becomes EXPIRED and the seat becomes available again. | Tested |
+| FR-08 | Prevent Double Booking | UC-07 Create Booking, UC-08 Hold Seat for 10 Minutes | [Booking sequence](../uml/sequence_booking.md), [Booking states](../uml/state_booking.md), [ERD](../uml/erd.md), [Booking specification](booking_specification.md) | v0.4.0 | `src/booking`, `src/web/booking.js` | `tests/component/test_booking_service.py`, `tests/integration/test_booking_api.py`, `tests/system/test_seat_booking_page.py` | Submit two simultaneous requests for the same flight seat. Verify that only one obtains the hold. Let the 10-minute hold expire and verify that the pending booking becomes EXPIRED and the seat becomes available again. | Tested |
 | FR-09 | Pay | UC-09 Complete Simulated Payment, UC-19 Confirm Booking | [Booking sequence](../uml/sequence_booking.md), [Booking states](../uml/state_booking.md), [Payment specification](payment_specification.md) | v0.5.0 | `src/payment`, `src/web/booking.js` | `tests/component/test_payment_service.py`, `tests/integration/test_payment_api.py`, `tests/system/test_payment_page.py`, `tests/system/test_keyboard_booking.py` | With an active hold, verify that successful payment confirms the booking and marks the seat as BOOKED. Verify that failed payment cancels the booking and releases the seat. A late payment result must leave an expired booking unconfirmed. | Tested |
 | FR-10 | E-ticket | UC-10 Generate E-ticket | [Booking sequence](../uml/sequence_booking.md), [ERD](../uml/erd.md), [Payment specification](payment_specification.md) | v0.5.0 | `src/payment`, `src/web/booking.js` | `tests/unit/test_ticket_number.py`, `tests/component/test_payment_service.py`, `tests/integration/test_payment_api.py`, `tests/system/test_payment_page.py`, `tests/system/test_printed_ticket.py` | Verify that a confirmed booking has an e-ticket with a unique ticket number. Verify that failed payment and hold expiry produce no ticket. | Tested |
 | FR-11 | View Bookings | UC-12 View My Bookings | [Use cases](../uml/use_case_description.md), [Cancellation sequence](../uml/sequence_cancellation.md), [Booking management specification](booking_management_specification.md) | v0.6.0 | `src/bookings_mgmt`, `src/web/my_bookings.js` | `tests/component/test_bookings_mgmt_service.py`, `tests/integration/test_bookings_mgmt_api.py`, `tests/system/test_my_bookings_page.py` | Use two customer accounts. Verify that each sees only their own bookings and the current status of each booking. | Tested |
@@ -41,25 +41,25 @@ Use case IDs refer to the [Use Case Descriptions](../uml/use_case_description.md
 
 Every functional requirement has at least one use case, and every use case belongs to at least one requirement. The names of the use cases are in the [Use Case Descriptions](../uml/use_case_description.md).
 
-| Requirement | UC01 | UC02 | UC03 | UC04 | UC05 | UC06 | UC07 | UC08 | UC09 | UC10 | UC11 | UC12 | UC13 | UC14 | UC15 | UC16 | UC17 | UC18 | UC19 | UC20 | UC21 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| FR-01 Register | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
-| FR-02 Admin Account Creation |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |
-| FR-03 Login and Logout |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
-| FR-04 Search Flights |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
-| FR-05 Filter Results |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
-| FR-06 View Seats |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
-| FR-07 Book Seat |   |   |   |   |   | ✓ | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
-| FR-08 Prevent Double Booking |   |   |   |   |   |   | ✓ | ✓ |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |
-| FR-09 Pay |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   | ✓ |   |   |
-| FR-10 E-ticket |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |
-| FR-11 View Bookings |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |
-| FR-12 Cancel Booking |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |
-| FR-13 Refund |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |
-| FR-14 Confirmation |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |
-| FR-15 Manage Flights |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |
-| FR-16 Manage Airports and Aircraft |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ | ✓ |   |   |   |   |
-| FR-17 View Users and Bookings |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |
+| Requirement | UC01 | UC02 | UC03 | UC04 | UC05 | UC06 | UC07 | UC08 | UC09 | UC10 | UC11 | UC12 | UC13 | UC14 | UC15 | UC16 | UC17 | UC18 | UC19 | UC20 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| FR-01 Register | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-02 Admin Account Creation |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |
+| FR-03 Login and Logout |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-04 Search Flights |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-05 Filter Results |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-06 View Seats |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-07 Book Seat |   |   |   |   |   | ✓ | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-08 Prevent Double Booking |   |   |   |   |   |   | ✓ | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-09 Pay |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   | ✓ |   |
+| FR-10 E-ticket |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |
+| FR-11 View Bookings |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |
+| FR-12 Cancel Booking |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |
+| FR-13 Refund |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |
+| FR-14 Confirmation |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |
+| FR-15 Manage Flights |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |
+| FR-16 Manage Airports and Aircraft |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ | ✓ |   |   |   |
+| FR-17 View Users and Bookings |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |
 
 ## 4. Design Artifact References
 

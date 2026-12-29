@@ -126,33 +126,6 @@ Rendered image: [deployment_render.png](rendered/deployment_render.png)
 
 The settings and the limits are in the [deployment guide](../docs/deployment_guide.md).
 
-### Online Deployment on alwaysdata
-
-This is the main online version. It also uses one web service, and the database file is kept in the folder of the account.
-
-```mermaid
-flowchart LR
-    subgraph Client["Client Device"]
-        Browser["Web Browser"]
-    end
-
-    subgraph Host["alwaysdata"]
-        Proxy["HTTPS address<br/>flightbookinggp17.alwaysdata.net"]
-        subgraph Site["Site of the type User program"]
-            Prepare["prepare_server.py<br/>accounts and sample flights"]
-            API["FastAPI Backend Application<br/>and web pages"]
-        end
-        DB[("SQLite file<br/>in the folder of the account")]
-    end
-
-    Browser <-->|HTTPS| Proxy
-    Proxy <-->|HTTP| API
-    Prepare -->|"Runs before the backend starts"| DB
-    API <-->|"SQL queries"| DB
-```
-
-Rendered image: [deployment_alwaysdata.png](rendered/deployment_alwaysdata.png)
-
 ## 3. Deployment Nodes
 
 | Node | Description |
