@@ -14,7 +14,6 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Airline Administrator | Manages flights, airports, and aircraft information. |
 | System Manager | Creates and configures administrator accounts in advance. Views all users and bookings. |
 | Airline Flight Data System | External system (simulated) that provides flight schedules and prices for UC-15. |
-| Time | Starts UC-21 when the 10 minutes of a seat hold have passed. |
 
 ## 3. Use Case Descriptions
 
@@ -303,21 +302,6 @@ The descriptions are based on the Use Case Diagram and the functional requiremen
 | Main Flow | 1. The System Manager opens Users or Bookings. 2. The system displays the records, the newest first. A user has a name, email, role, status, and creation time. A booking has a customer, flight, departure, seat, amount, and status. 3. The System Manager can filter the records by name or email, and by role or booking status. 4. The System Manager selects Refresh to display new records. |
 | Alternative Flow | If no records match the filters, the system displays a message. Other roles are denied access. |
 | Postconditions | The records are displayed. No account or booking is changed by the System Manager. |
-
-### UC-21: Expire Seat Hold
-
-| Field | Description |
-|---|---|
-| Use Case ID | UC-21 |
-| Use Case Name | Expire Seat Hold |
-| Primary Actor | Time |
-| Description | Ends a seat hold that was not paid in time, so that other customers can select the seat (FR-08). |
-| Preconditions | A PENDING booking holds a seat. |
-| Trigger | 10 minutes have passed since the booking was created. |
-| Main Flow | 1. The background task checks the pending bookings every 30 seconds. 2. The system finds the bookings whose hold has ended. 3. In one database transaction, the system marks these bookings as EXPIRED and their seats as AVAILABLE. |
-| Alternative Flow | If a user searches for flights, opens the seats, books, or pays before the next check, the system expires the ended holds first. If no hold has ended, nothing is changed. |
-| Postconditions | The booking is EXPIRED, and the seat is AVAILABLE. |
-| Related Use Cases | Ends a hold that was created in UC-08 Hold Seat for 10 Minutes. |
 
 ## 4. General Business Rules
 
