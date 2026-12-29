@@ -21,7 +21,7 @@
 
 **Expected final outcome.** A functional web application with flight search, seat selection and booking, simulated payment, e-ticket and booking confirmation, booking management and cancellation with refunds, and flight administration.
 
-**Online version.** https://flight-booking-gp17.onrender.com. The first visit can take about one minute. See the [deployment guide](docs/deployment_guide.md).
+**Online version.** https://flightbookinggp17.alwaysdata.net, and a second copy at https://flight-booking-gp17.onrender.com. The first visit to the second copy can take about one minute. See the [deployment guide](docs/deployment_guide.md).
 
 **Main technology and tools.** Python with FastAPI (backend), HTML/CSS/JavaScript (frontend), SQLite (database), pytest (testing), Mermaid (diagrams), Claude Code (Agentic AI implementation), GitHub (version control and pull requests).
 
@@ -78,7 +78,7 @@ Details are in [docs/incremental_development_plan.md](docs/incremental_developme
 | Team member | Main responsibility | Commits |
 |---|---|---|
 | Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0), seat booking (v0.4.0), and the final release (v1.0.0) | 221 |
-| Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0), payment (v0.5.0), deployment with Docker, and the lists of users and bookings (v1.0.0) | 198 |
+| Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0), payment (v0.5.0), deployment with Docker, and the lists of users and bookings (v1.0.0) | 201 |
 | Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0), online deployment, and the check of the page design (v1.0.0) | 212 |
 
 Commit counts are the commits on the `main` branch, including merge commits, as of 29 December 2026, including the pull requests of v1.0.0. They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
