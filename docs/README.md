@@ -12,5 +12,6 @@
 | [booking_specification.md](booking_specification.md) | Seat map, pending bookings, and the 10-minute seat hold |
 | [payment_specification.md](payment_specification.md) | Simulated payment, booking confirmation, and e-tickets |
 | [booking_management_specification.md](booking_management_specification.md) | My Bookings, cancellation, refunds, and confirmation notifications |
+| [deployment_guide.md](deployment_guide.md) | Settings, updates, and limits of the online versions |
 | [demonstration_guide.md](demonstration_guide.md) | Steps that show all functions in less than 5 minutes |
 | [testing.md](testing.md) | Test strategy and results for each version |

@@ -63,13 +63,13 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 
 | Version | Capability introduced | Status |
 |---|---|---|
-| v0.1.0-design / v0.1.0 | User accounts, authentication, administrator account creation | Implemented and tested |
-| v0.2.0-design / v0.2.0 | Flight, airport, and aircraft administration | Implemented and tested, pending review |
-| v0.3.0-design / v0.3.0 | Flight search, filtering, and sorting | Implemented and tested, pending review |
-| v0.4.0-design / v0.4.0 | Seat availability, pending bookings, and 10-minute seat holds | Implemented and tested, pending review |
-| v0.5.0-design / v0.5.0 | Simulated payment, booking confirmation, and e-tickets | Implemented and tested, pending review |
-| v0.6.0-design / v0.6.0 | My Bookings, cancellation, refunds, and confirmation notifications | Implemented and tested, pending review |
-| v1.0.0 | Final integrated release, responsive pages, and complete workflow tests | Implemented and tested, pending review |
+| v0.1.0-design / v0.1.0 | User accounts, authentication, administrator account creation | Implemented, tested, and reviewed |
+| v0.2.0-design / v0.2.0 | Flight, airport, and aircraft administration | Implemented, tested, and reviewed |
+| v0.3.0-design / v0.3.0 | Flight search, filtering, and sorting | Implemented, tested, and reviewed |
+| v0.4.0-design / v0.4.0 | Seat availability, pending bookings, and 10-minute seat holds | Implemented, tested, and reviewed |
+| v0.5.0-design / v0.5.0 | Simulated payment, booking confirmation, and e-tickets | Implemented, tested, and reviewed |
+| v0.6.0-design / v0.6.0 | My Bookings, cancellation, refunds, and confirmation notifications | Implemented, tested, and reviewed |
+| v1.0.0 | Final integrated release, responsive pages, and complete workflow tests | Implemented, tested, and reviewed |
 
 Details are in [docs/incremental_development_plan.md](docs/incremental_development_plan.md).
 
@@ -77,7 +77,7 @@ Details are in [docs/incremental_development_plan.md](docs/incremental_developme
 
 | Team member | Main responsibility | Commits |
 |---|---|---|
-| Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0), seat booking (v0.4.0), and the final release (v1.0.0) | 221 |
+| Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0), seat booking (v0.4.0), and the final release (v1.0.0) | 229 |
 | Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0), payment (v0.5.0), deployment with Docker, and the lists of users and bookings (v1.0.0) | 201 |
 | Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0), online deployment, and the check of the page design (v1.0.0) | 212 |
 
