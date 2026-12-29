@@ -5,25 +5,27 @@ The system scope and users are described in [`project_description.md`](project_d
 
 ## 1. Functional Requirements
 
-| ID | Requirement | Description | Actor |
-|---|---|---|---|
-| FR&#8209;01 | Register | The customer can register a new account. | Customer |
-| FR&#8209;02 | Admin Account Creation | The System Manager creates and configures administrator accounts in advance. Public administrator registration is not allowed. | System Manager |
-| FR&#8209;03 | Login and Logout | Customers, administrators, and the System Manager can log in and log out using their accounts. | Customer, Admin, System Manager |
-| FR&#8209;04 | Search Flights | The customer can search for flights by origin, destination, and date. Each of them is optional, and all available flights are listed when none is given. | Customer |
-| FR&#8209;05 | Filter Results | The customer can filter and sort search results by price and time. | Customer |
-| FR&#8209;06 | View Seats | The customer can view available seats for a flight. | Customer |
-| FR&#8209;07 | Book Seat | A logged-in customer can select an available seat on a flight and create a PENDING booking. | Customer |
-| FR&#8209;08 | Prevent Double Booking | When a pending booking is created, the system holds the seat for 10 minutes. Only one booking can hold or reserve the same seat on the same flight at a time. If the hold expires before confirmation, the system marks the pending booking as EXPIRED and releases the seat. | System |
-| FR&#8209;09 | Pay | The customer can make a simulated payment for a pending booking. If payment succeeds while the seat hold is active, the system marks the booking as CONFIRMED and the seat as BOOKED. If payment fails while the hold is active, the system marks the booking as CANCELLED and releases the seat. | Customer |
-| FR&#8209;10 | E-ticket | The system issues an e-ticket only after successful payment and booking confirmation. | System |
-| FR&#8209;11 | View Bookings | The customer can view their own bookings and the current status of each booking. | Customer |
-| FR&#8209;12 | Cancel Booking | The customer can cancel their own confirmed booking before departure. The system marks the booking as CANCELLED and releases the seat. | Customer |
-| FR&#8209;13 | Refund | For a customer cancellation at least 14 days before departure, the system records a refund of 50% of the amount paid. For a cancellation less than 14 days before departure, the refund is zero. | System |
-| FR&#8209;14 | Confirmation | After confirming a booking, the system records a simulated confirmation notification that the customer can view. | System |
-| FR&#8209;15 | Manage Flights | The admin can add, edit, and delete flights, and can import flight schedules from the simulated Airline Flight Data System. When a flight is added or imported, the system creates its seats based on the aircraft capacity. | Admin |
-| FR&#8209;16 | Manage Airports and Aircraft | The admin can manage airport and aircraft information. | Admin |
-| FR&#8209;17 | View Users and Bookings | The System Manager can view all user accounts and all bookings. The lists are read-only and never show passwords or password hashes. | System Manager |
+| ID | Requirement | Description | Actor | Priority |
+|---|---|---|---|---|
+| FR&#8209;01 | Register | The system shall allow a customer to register a new account. | Customer | Essential |
+| FR&#8209;02 | Admin Account Creation | The system shall allow only the System Manager to create and configure administrator accounts. Public administrator registration is not allowed. | System Manager | Essential |
+| FR&#8209;03 | Login and Logout | The system shall allow customers, administrators, and the System Manager to log in and log out using their accounts. | Customer, Admin, System Manager | Essential |
+| FR&#8209;04 | Search Flights | The system shall allow a customer to search for flights by origin, destination, and date. Each of them is optional, and all available flights are listed when none is given. | Customer | Essential |
+| FR&#8209;05 | Filter Results | The system shall allow a customer to filter and sort search results by price and time. | Customer | Recommended |
+| FR&#8209;06 | View Seats | The system shall show a customer the available seats of a flight. | Customer | Essential |
+| FR&#8209;07 | Book Seat | The system shall allow a logged-in customer to select an available seat on a flight and create a PENDING booking. | Customer | Essential |
+| FR&#8209;08 | Prevent Double Booking | When a pending booking is created, the system shall hold the seat for 10 minutes. Only one booking can hold or reserve the same seat on the same flight at a time. If the hold expires before confirmation, the system marks the pending booking as EXPIRED and releases the seat. | System | Essential |
+| FR&#8209;09 | Pay | The system shall allow a customer to make a simulated payment for a pending booking. If payment succeeds while the seat hold is active, the system marks the booking as CONFIRMED and the seat as BOOKED. If payment fails while the hold is active, the system marks the booking as CANCELLED and releases the seat. | Customer | Essential |
+| FR&#8209;10 | E-ticket | The system shall issue an e-ticket only after successful payment and booking confirmation. | System | Essential |
+| FR&#8209;11 | View Bookings | The system shall allow a customer to view their own bookings and the current status of each booking. | Customer | Essential |
+| FR&#8209;12 | Cancel Booking | The system shall allow a customer to cancel their own confirmed booking before departure. The system marks the booking as CANCELLED and releases the seat. | Customer | Essential |
+| FR&#8209;13 | Refund | The system shall record a refund of 50% of the amount paid for a customer cancellation at least 14 days before departure. For a cancellation less than 14 days before departure, the refund is zero. | System | Essential |
+| FR&#8209;14 | Confirmation | After confirming a booking, the system shall record a simulated confirmation notification that the customer can view. | System | Recommended |
+| FR&#8209;15 | Manage Flights | The system shall allow an admin to add, edit, and delete flights, and to import flight schedules from the simulated Airline Flight Data System. When a flight is added or imported, the system creates its seats based on the aircraft capacity. | Admin | Essential |
+| FR&#8209;16 | Manage Airports and Aircraft | The system shall allow an admin to manage airport and aircraft information. | Admin | Essential |
+| FR&#8209;17 | View Users and Bookings | The system shall allow the System Manager to view all user accounts and all bookings. The lists are read-only and never show passwords or password hashes. | System Manager | Recommended |
+
+An **Essential** requirement is needed for the main workflows of the customer or the administrators. A **Recommended** requirement improves the system. All of them are implemented.
 
 ## 2. Non-Functional Requirements
 
