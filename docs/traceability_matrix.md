@@ -37,7 +37,31 @@ Use case IDs refer to the [Use Case Descriptions](../uml/use_case_description.md
 | NFR-03 | Responsive UI | Customer-facing and administrative web pages | [C4 container](../uml/c4_container.md), [Architecture](architecture.md), [Incremental plan](incremental_development_plan.md) | v1.0.0 | `src/web/index.html`, `src/web/style.css` | `tests/system/test_responsive_pages.py`, `tests/system/test_complete_workflow.py` | At screen widths of 360 px and 1920 px, complete the booking workflow and open the relevant administrative screens. Verify that there is no horizontal scrolling and that controls and results remain usable. | Tested |
 | NFR-04 | Admin-only Access | UC-02 Log In / Log Out, UC-15 Manage Flights, UC-16 Manage Airports, UC-17 Manage Aircraft | [Use cases](../uml/use_case_description.md), [Architecture](architecture.md) | v0.1.0 and v0.2.0 | `src/auth/access.py`, `src/flights/routes.py` | `tests/integration/test_auth_api.py`, `tests/integration/test_flights_api.py`, `tests/integration/test_access_control.py` | Verify role assignment at login in v0.1.0. In v0.2.0, verify that airline administrators can manage flight, airport, and aircraft data and that the backend rejects these requests from other roles. | Tested |
 
-## 3. Design Artifact References
+## 3. Requirement and Use Case Matrix
+
+Every functional requirement has at least one use case, and every use case belongs to at least one requirement. The names of the use cases are in the [Use Case Descriptions](../uml/use_case_description.md).
+
+| Requirement | UC01 | UC02 | UC03 | UC04 | UC05 | UC06 | UC07 | UC08 | UC09 | UC10 | UC11 | UC12 | UC13 | UC14 | UC15 | UC16 | UC17 | UC18 | UC19 | UC20 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| FR-01 Register | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-02 Admin Account Creation |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |
+| FR-03 Login and Logout |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-04 Search Flights |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-05 Filter Results |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-06 View Seats |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-07 Book Seat |   |   |   |   |   | ✓ | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-08 Prevent Double Booking |   |   |   |   |   |   | ✓ | ✓ |   |   |   |   |   |   |   |   |   |   |   |   |
+| FR-09 Pay |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   | ✓ |   |
+| FR-10 E-ticket |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |   |
+| FR-11 View Bookings |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |
+| FR-12 Cancel Booking |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |
+| FR-13 Refund |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |
+| FR-14 Confirmation |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |
+| FR-15 Manage Flights |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |   |   |   |   |   |
+| FR-16 Manage Airports and Aircraft |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ | ✓ |   |   |   |
+| FR-17 View Users and Bookings |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | ✓ |
+
+## 4. Design Artifact References
 
 | Artifact | Scope |
 |---|---|
@@ -57,7 +81,7 @@ Use case IDs refer to the [Use Case Descriptions](../uml/use_case_description.md
 | [Deployment Diagram](../uml/deployment_diagram.md) | Deployment structure |
 | [Architecture](architecture.md) | Application layers, access control, simulated services, and booking rules |
 
-## 4. Status Definitions
+## 5. Status Definitions
 
 | Status | Meaning |
 |---|---|
@@ -67,6 +91,6 @@ Use case IDs refer to the [Use Case Descriptions](../uml/use_case_description.md
 | Tested | The relevant tests have run successfully and the results are recorded. |
 | Verified | The evidence has been reviewed against the requirement's acceptance criteria. |
 
-## 5. Maintenance
+## 6. Maintenance
 
 Update the affected rows whenever a requirement, use case, diagram, or planned version changes. During implementation, add links to the actual source files, tests, and recorded results. Update a requirement's status when the corresponding evidence is available.
