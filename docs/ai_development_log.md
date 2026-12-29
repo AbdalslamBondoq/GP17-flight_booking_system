@@ -9,6 +9,8 @@ This log records how the team used AI agents during development, as required by 
 - **Workflow:** one team member drafted the foundation with an AI agent. The other members then improved it with their own agent. Later, all three members revised the same documents and diagrams together.
 - **Review:** the AI produced drafts and suggestions. Team members reviewed every output against the project instructions and course slides, corrected it, and merged it through a pull request.
 - **Repeated iteration:** AI output often needed several rounds of correction before it matched our case study and the course notation.
+- **Shared work:** the work was shared equally by the three members. Each member led two of the six increments: Abdullah v0.1.0 and v0.4.0, Ahmad v0.2.0 and v0.5.0, and Abdusalam v0.3.0 and v0.6.0. All three worked on v0.1.0-design and v1.0.0.
+- **Names in the log:** the name in a row is the member who directed the agent and uploaded that part. It does not mean that the other members took no part in it.
 
 ## Log
 
