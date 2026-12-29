@@ -3,9 +3,7 @@
 import sqlite3
 from collections.abc import Iterator
 from typing import Annotated
-
 from fastapi import Cookie, Depends, HTTPException, Request
-
 from .. import database
 from . import service
 
