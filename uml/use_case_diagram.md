@@ -4,13 +4,15 @@
 
 This diagram illustrates the interactions between the Flight Booking System and its main actors.
 
-The system has three main actors:
+The system has three main human actors:
 
 - **Customer:** Registers, logs in, searches for flights, selects seats, creates bookings, completes simulated payments, and manages reservations.
 - **Airline Administrator:** Manages flight, airport, and aircraft information.
 - **System Manager:** Creates and configures administrator accounts in advance. Views all users and bookings.
 
 It also has one external supporting actor, the **Airline Flight Data System** (simulated), which provides flight schedules for UC-15.
+
+**Time** is also an actor, because the clock starts UC-21 without any user.
 
 Payment processing and booking notifications are simulated internal system functions. They are not external services and do not require integration with third-party systems.
 
@@ -23,6 +25,8 @@ flowchart LR
     Customer(["Customer"])
     Admin(["Airline Administrator"])
     Manager(["System Manager"])
+
+    Time(["«Time»<br/>10 minutes passed"])
 
     Airline(["«External System»<br/>Airline Flight Data System<br/>(simulated)"])
 
@@ -45,6 +49,7 @@ flowchart LR
             UC12(["UC-12 View My Bookings"])
             UC13(["UC-13 Cancel Booking"])
             UC14(["UC-14 Calculate Refund"])
+            UC21(["UC-21 Expire Seat Hold"])
         end
 
         subgraph AdminCases["Administration Use Cases"]
@@ -77,6 +82,9 @@ flowchart LR
     %% EXTERNAL SYSTEM ASSOCIATION
     UC15 ---- Airline
 
+    %% TIME ASSOCIATION
+    UC21 ---- Time
+
     %% SYSTEM MANAGER ASSOCIATIONS
     Manager --- UC02
     Manager --- UC18
@@ -97,9 +105,9 @@ flowchart LR
     classDef usecase fill:#438dd5,stroke:#2e6295,color:#fff
 
     classDef external fill:#999999,stroke:#6b6b6b,color:#fff
-    class Customer,Admin,Manager actor
+    class Customer,Admin,Manager,Time actor
     class Airline external
-    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC19,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17,UC18,UC20 usecase
+    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC19,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17,UC18,UC20,UC21 usecase
 ```
 
 Rendered image: [use_case_diagram.png](rendered/use_case_diagram.png)
@@ -111,6 +119,7 @@ Rendered image: [use_case_diagram.png](rendered/use_case_diagram.png)
 | Customer | Registers, logs in, searches for flights, selects seats, creates bookings, completes simulated payments, and manages bookings. |
 | Airline Administrator | Logs in and manages flights, airports, and aircraft information. |
 | System Manager | Creates and configures administrator accounts in advance. Views all users and bookings. |
+| Time | Starts the expiry of a seat hold when its 10 minutes have passed. |
 
 ## 4. Main Use Cases
 
@@ -126,6 +135,7 @@ Rendered image: [use_case_diagram.png](rendered/use_case_diagram.png)
 | UC-06 Select Seat | Allows customers to select an available seat. |
 | UC-07 Create Booking | Creates a pending booking for the selected flight and seat. |
 | UC-08 Hold Seat for 10 Minutes | Temporarily holds the selected seat while payment is pending. |
+| UC-21 Expire Seat Hold | Expires a pending booking whose hold has ended and releases its seat. |
 | UC-09 Complete Simulated Payment | Processes a simulated payment for a pending booking. |
 | UC-19 Confirm Booking | Confirms the booking when payment succeeds and the seat hold is still active. |
 | UC-10 Generate E-ticket | Generates an e-ticket after successful booking confirmation. |
