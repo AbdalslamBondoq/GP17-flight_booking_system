@@ -27,7 +27,7 @@ flowchart TB
 
     customer -->|"HTTPS"| web
     admin -->|"HTTPS"| web
-    manager -->|"Creates administrator accounts<br/>[HTTPS]"| web
+    manager -->|"Creates administrator accounts,<br/>views users and bookings<br/>[HTTPS]"| web
 
     web -->|"HTTPS / JSON"| api
 
