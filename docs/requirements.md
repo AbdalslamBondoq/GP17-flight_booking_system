@@ -27,12 +27,12 @@ The system scope and users are described in [`project_description.md`](project_d
 
 ## 2. Non-Functional Requirements
 
-| ID | Requirement | Description |
-|---|---|---|
-| NFR&#8209;01 | Password Hashing | Passwords must be stored using secure hashing, not as plain text. |
-| NFR&#8209;02 | Search Speed | Search results should appear within 3 seconds, measured from submitting the search until the results are displayed, with up to 1,000 flights in the database. |
-| NFR&#8209;03 | Responsive UI | All pages are usable at screen widths from 360 px (mobile) to 1920 px (desktop) without horizontal scrolling, and a customer can complete a booking on both a mobile and a desktop browser. |
-| NFR&#8209;04 | Admin-only Access | Only authorized administrators can access flight, airport, and aircraft management pages. |
+| ID | Requirement | Description | Verified by |
+|---|---|---|---|
+| NFR&#8209;01 | Password Hashing | Passwords must be stored using secure hashing, not as plain text. | Unit and component tests of the stored hashes |
+| NFR&#8209;02 | Search Speed | Search results should appear within 3 seconds, measured from submitting the search until the results are displayed, with up to 1,000 flights in the database. | System test that measures the time in the browser |
+| NFR&#8209;03 | Responsive UI | All pages are usable at screen widths from 360 px (mobile) to 1920 px (desktop) without horizontal scrolling, and a customer can complete a booking on both a mobile and a desktop browser. | System tests at widths from 360 px to 1920 px |
+| NFR&#8209;04 | Admin-only Access | Only authorized administrators can access flight, airport, and aircraft management pages. | Integration tests of the access rules |
 
 ## 3. Assumptions
 
@@ -60,7 +60,16 @@ The system scope and users are described in [`project_description.md`](project_d
 - Development will follow the required incremental development approach.
 - The project will use an Agentic AI development workflow.
 
-## 5. Requirement ID Convention
+## 5. Platform Requirements
+
+| Part | Required | Recommended |
+|---|---|---|
+| Client | A current web browser with JavaScript, and a screen width of at least 360 px | Google Chrome, which the system tests use |
+| Server | Python 3.10 or newer, and the packages in `requirements.txt` | Docker with Compose, to run the frontend and the backend in separate containers |
+| Database | SQLite, which is included in Python | A persistent disk, so that the data is kept after a restart |
+| External services | None. The airline system, the payments, and the notifications are simulated. | HTTPS with `SECURE_COOKIES=1` for an online version |
+
+## 6. Requirement ID Convention
 
 - `FR` identifies a Functional Requirement.
 - `NFR` identifies a Non-Functional Requirement.
