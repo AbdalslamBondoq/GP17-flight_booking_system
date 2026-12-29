@@ -35,7 +35,7 @@ The team reviewed the alternatives and selected the following technologies.
 | Database | SQLite |
 | Testing | pytest |
 | Deployment (optional) | Docker Compose with nginx |
-| Online version | Render, free plan |
+| Online versions | alwaysdata, and Render (free plan) |
 | Development tools | Claude Code and GitHub |
 
 ## Key Design Decisions
@@ -98,7 +98,7 @@ The application can run without Docker, and the backend then also serves the pag
 
 ### 8. Online deployment
 
-The online version runs on the free plan of Render as one web service without Docker. The backend serves the pages and the API, and Render adds HTTPS, so the session cookie is sent only over HTTPS (`SECURE_COOKIES=1`). The free plan does not keep files, so `src/prepare_server.py` creates the first accounts and the sample flights at every start. This is suitable for a demonstration, but a real system needs persistent storage. See the [deployment guide](deployment_guide.md).
+The application is online on alwaysdata and on the free plan of Render. Both run it as one web service without Docker. The backend serves the pages and the API, and the hosting service adds HTTPS, so the session cookie is sent only over HTTPS (`SECURE_COOKIES=1`). alwaysdata keeps the database file in the folder of the account. The free plan of Render does not keep files, so `src/prepare_server.py` creates the first accounts and the sample flights at every start. This is suitable for a demonstration, but a real system needs persistent storage. See the [deployment guide](deployment_guide.md).
 
 ## Diagrams
 
