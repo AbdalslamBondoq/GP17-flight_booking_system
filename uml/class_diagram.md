@@ -16,11 +16,11 @@ The system also includes a System Manager role responsible for creating and conf
 classDiagram
 
     class User {
-        +int id
-        +string name
-        +string email
-        +string passwordHash
-        +boolean isActive
+        -int id
+        -string name
+        -string email
+        -string passwordHash
+        -boolean isActive
         +login()
         +logout()
     }
@@ -48,44 +48,44 @@ classDiagram
     }
 
     class Airport {
-        +int id
-        +string code
-        +string city
+        -int id
+        -string code
+        -string city
     }
 
     class Aircraft {
-        +int id
-        +string registration
-        +string model
-        +int capacity
+        -int id
+        -string registration
+        -string model
+        -int capacity
     }
 
     class Flight {
-        +int id
-        +string flightNumber
-        +datetime departureTime
-        +datetime arrivalTime
-        +decimal price
-        +FlightStatus status
+        -int id
+        -string flightNumber
+        -datetime departureTime
+        -datetime arrivalTime
+        -decimal price
+        -FlightStatus status
         +createSeats()
     }
 
     class Seat {
-        +int id
-        +string seatNumber
-        +SeatStatus status
+        -int id
+        -string seatNumber
+        -SeatStatus status
         +hold()
         +release()
         +markAsBooked()
     }
 
     class Booking {
-        +int id
-        +datetime createdAt
-        +datetime holdExpiresAt
-        +BookingStatus status
-        +decimal totalAmount
-        +decimal refundAmount
+        -int id
+        -datetime createdAt
+        -datetime holdExpiresAt
+        -BookingStatus status
+        -decimal totalAmount
+        -decimal refundAmount
         +confirm()
         +cancel()
         +expire()
@@ -94,23 +94,23 @@ classDiagram
     }
 
     class Payment {
-        +int id
-        +decimal amount
-        +PaymentStatus status
-        +datetime paymentDate
+        -int id
+        -decimal amount
+        -PaymentStatus status
+        -datetime paymentDate
     }
 
     class Ticket {
-        +int id
-        +string ticketNumber
-        +datetime issuedAt
+        -int id
+        -string ticketNumber
+        -datetime issuedAt
         +issue()
     }
 
     class Notification {
-        +int id
-        +string message
-        +datetime createdAt
+        -int id
+        -string message
+        -datetime createdAt
     }
 
     class PaymentService {
@@ -243,6 +243,8 @@ Rendered image: [class_diagram.png](rendered/class_diagram.png)
 
 
 ## 5. Notes
+
+- Attributes are private (`-`) and operations are public (`+`).
 
 - The `Seat` status represents whether a seat is AVAILABLE, HELD, or BOOKED.
   

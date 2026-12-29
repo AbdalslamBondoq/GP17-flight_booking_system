@@ -8,14 +8,14 @@ This diagram shows the Flight Booking System as a black box, its users, the exte
 flowchart TD
     Customer["«Person»<br/><b>Customer</b><br/>Searches flights, books seats, makes payments and manages bookings."]
     Admin["«Person»<br/><b>Airline Administrator</b><br/>Manages flights, airports and aircraft."]
-    Manager["«Person»<br/><b>System Manager</b><br/>Creates and configures administrator accounts in advance."]
-    System["«Software System»<br/><b>Flight Booking System</b><br/>Customers book flights, airline administrators manage flight data, and the system manager creates administrator accounts."]
+    Manager["«Person»<br/><b>System Manager</b><br/>Creates administrator accounts and views all users and bookings."]
+    System["«Software System»<br/><b>Flight Booking System</b><br/>Customers book flights, airline administrators manage flight data, and the system manager creates administrator accounts and views users and bookings."]
     Airline["«External System»<br/><b>Airline Flight Data System</b><br/>Owned by the airline companies. Provides flight schedules and prices. Simulated in this project."]
 
-    Customer -->|Searches, books, pays and manages bookings| System
-    Admin -->|Manages flights, airports and aircraft| System
-    Manager -->|Creates administrator accounts| System
-    System -->|Requests flight schedules and prices| Airline
+    Customer -->|"Searches, books, pays and manages bookings<br/>[HTTPS]"| System
+    Admin -->|"Manages flights, airports and aircraft<br/>[HTTPS]"| System
+    Manager -->|"Creates administrator accounts,<br/>views users and bookings<br/>[HTTPS]"| System
+    System -->|"Requests flight schedules and prices<br/>[JSON, simulated]"| Airline
 
     classDef person fill:#0b4075,stroke:#082d50,color:#fff
     classDef software fill:#1168bd,stroke:#0b4884,color:#fff
