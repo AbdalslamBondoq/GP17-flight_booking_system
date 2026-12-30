@@ -41,3 +41,9 @@ def test_the_containers_copy_only_existing_files():
         dockerfile = (ROOT / "docker" / f"{name}.Dockerfile").read_text(encoding="utf-8")
         for source in re.findall(r"^COPY (\S+) ", dockerfile, re.MULTILINE):
             assert (ROOT / source).exists(), source
+
+
+def test_nginx_shows_the_page_for_an_unknown_address():
+    nginx = (ROOT / "docker" / "nginx.conf").read_text(encoding="utf-8")
+    page = re.search(r"error_page 404 /(\S+);", nginx).group(1)
+    assert (ROOT / "src" / "web" / page).is_file()
