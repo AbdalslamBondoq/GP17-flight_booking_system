@@ -1,3 +1,6 @@
+@font-face { font-family: Overpass; src: url("overpass.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  /* These values put the text in the middle of a button. */
+  ascent-override: 98%; descent-override: 29%; line-gap-override: 0%; }
 :root {
   color-scheme: dark;
   --page: #050b18; --panel: #0e1830; --field: #0a1224; --head: #122039; --line: #1f2f50; --edge: #55698f;
@@ -8,7 +11,7 @@
 [hidden] { display: none !important; }
 html { scroll-padding-top: 90px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; font: 16px/1.5 Inter, system-ui, sans-serif;
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; font: 17px/1.5 Overpass, system-ui, sans-serif;
   color: var(--text); background: radial-gradient(900px 500px at 90% 0, #0b1a3a, transparent) var(--page); }
 
 /* Icons */
@@ -45,8 +48,9 @@ nav.tabs button[aria-current] { color: var(--blue-light); border-color: var(--bl
 
 /* Text and forms */
 main { flex: 1; width: 100%; max-width: 1312px; margin: 0 auto; padding: 24px 16px 56px; }
-h1 { margin: 0; font-size: 1.8rem; line-height: 1.25; letter-spacing: -.02em; }
-h2 { margin: 0 0 16px; font-size: 1.35rem; letter-spacing: -.01em; }
+h1, h2 { font-weight: 800; letter-spacing: -.025em; }
+h1 { margin: 0; font-size: 1.8rem; line-height: 1.25; }
+h2 { margin: 0 0 16px; font-size: 1.35rem; }
 em { font-style: normal; color: var(--blue-light); }
 a { color: var(--blue-light); }
 .hint { margin: 6px 0 20px; color: var(--muted); }
@@ -58,7 +62,7 @@ a { color: var(--blue-light); }
 label { display: block; margin-bottom: 18px; font-size: .9rem; color: var(--muted); }
 input, select { display: block; width: 100%; min-width: 0; margin-top: 6px; padding: 11px 14px; font: inherit; font-size: 1rem;
   color: var(--text); background: var(--field); border: 1px solid var(--edge); border-radius: 10px; }
-button { padding: 10px 18px; font: inherit; font-weight: 600; color: #fff; background: var(--blue);
+button { padding: 10px 18px; font: inherit; font-weight: 600; line-height: 1.4; color: #fff; background: var(--blue);
   border: 1px solid transparent; border-radius: 10px; cursor: pointer; }
 button:hover { background: #1f55e0; }
 button.secondary { color: var(--text); background: transparent; border-color: var(--edge); }
