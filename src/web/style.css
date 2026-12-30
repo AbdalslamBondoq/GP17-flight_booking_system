@@ -291,7 +291,7 @@ button.danger:hover { background: var(--red-back); }
 /* Dialogs */
 dialog { width: min(480px, calc(100% - 32px)); padding: 24px; color: var(--text); background: var(--panel);
   border: 1px solid var(--line); border-radius: var(--radius); }
-dialog h2 { margin: -24px -24px 20px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+dialog h2 { margin: -24px -24px 20px; padding: 18px 24px; background: var(--head); }
 #flight-dialog { width: min(760px, calc(100% - 32px)); }
 #flight-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 #flight-form :is(h2, .error, .actions) { grid-column: 1 / -1; }
