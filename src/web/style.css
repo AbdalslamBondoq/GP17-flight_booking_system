@@ -173,12 +173,12 @@ td .actions { flex-wrap: nowrap; }
 #flights-section :is(th, td) { padding-inline: 10px; white-space: nowrap; }
 #bookings-table :is(th, td) { padding-inline: 10px; }
 #bookings-table button { padding: 6px 10px; font-size: .9rem; }
-.pill { display: inline-block; padding: 3px 11px; font-size: .85rem; font-weight: 600; white-space: nowrap; color: #b4c2df;
-  background: #1d2a45; border-radius: 99px; }
-.pill.on { color: var(--green); background: #0f3227; }
-.pill.off { color: var(--red); background: #3a1720; }
-.pill.waiting { color: var(--amber); background: #3a2c10; }
-.pill.done { color: #7cc7ff; background: #10304d; }
+.pill { display: inline-block; padding: 3px 11px; font-size: .85rem; font-weight: 600; white-space: nowrap; color: #a3aec0;
+  background: #2a3342; border-radius: 6px; }
+.pill.on { color: var(--green); background: var(--green-back); }
+.pill.off { color: var(--red); background: var(--red-back); }
+.pill.waiting { color: var(--amber); background: var(--amber-back); }
+.pill.done { color: var(--blue-light); background: var(--head); }
 .off { color: var(--red); }
 .icon-button { position: relative; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; }
 .icon-button.edit { color: var(--blue-light); border-color: #3560b8; }
@@ -284,7 +284,7 @@ button.danger:hover { background: #321620; }
 #ticket .actions button { width: auto; }
 #notifications { margin-top: 36px; }
 #notification-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-#notification-list li { padding: 14px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+#notification-list li { padding: 14px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 #notification-list small { display: block; color: var(--muted); }
 
 /* Dialogs */
