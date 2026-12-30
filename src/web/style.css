@@ -159,15 +159,15 @@ input[type="radio"] { flex: none; width: 18px; height: 18px; margin: 0; accent-c
 #discover > .icon { width: 56px; height: 56px; color: var(--act); transform: rotate(30deg); }
 
 /* Tables */
-table { width: 100%; border-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 25%); }
+table { width: 100%; border-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 th, td { padding: 14px 16px; text-align: left; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 /* Long names and emails can break, but short words such as a status or a button cannot. */
 th, td :is(span, button) { overflow-wrap: normal; }
-th { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--head); border: 0; }
+th { font-size: .9rem; color: var(--muted); background: var(--head); border: 0; }
 th:first-child { border-top-left-radius: var(--radius); }
 th:last-child { border-top-right-radius: var(--radius); }
-td:first-child { font-weight: 600; }
+td:first-child { font-weight: 700; }
+tbody tr:hover td { background: var(--head); }
 td small { display: block; font-weight: 400; }
 td .actions { flex-wrap: nowrap; }
 #flights-section :is(th, td) { padding-inline: 10px; white-space: nowrap; }
@@ -181,7 +181,8 @@ td .actions { flex-wrap: nowrap; }
 .pill.done { color: var(--blue-light); background: var(--head); }
 .off { color: var(--red); }
 .icon-button { position: relative; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; }
-.icon-button.edit { color: var(--blue-light); border-color: #3560b8; }
+.icon-button, .icon-button:hover { background: none; }
+.icon-button.edit { color: var(--blue-light); border-color: #4a78ad; }
 .icon-button.delete { color: var(--red); border-color: #a34450; }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; padding: 16px; }
 .filters :is(input, select) { margin: 0; }
