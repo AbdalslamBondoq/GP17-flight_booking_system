@@ -51,7 +51,6 @@ function flightCard(flight) {
   const card = element("li", "", "flight");
   const seats = flight.available_seats;
   card.append(
-    block("tile", icon("plane")),
     block("route", stop(flight.departure_time, flight.origin, flight.origin_city),
       block("path", element("small", durationText(flight)), icon("plane"), element("small", "Non-stop")),
       stop(flight.arrival_time, flight.destination, flight.destination_city)),
