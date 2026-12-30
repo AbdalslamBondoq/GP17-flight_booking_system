@@ -253,19 +253,19 @@ td .actions { flex-wrap: nowrap; }
 #held-details dd, #ticket-details dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
 #payment-form { align-self: start; }
 #payment-form .title h2 { margin: 0; }
-#time-left { margin: 0; padding: 5px 14px; font-weight: 700; color: var(--amber); background: #3a2c10; border-radius: 99px; }
+#time-left { margin: 0; padding: 5px 14px; font-weight: 700; color: var(--amber); background: var(--amber-back); border-radius: 6px; }
 .total { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; margin: 0 0 20px;
   font-weight: 600; }
-.total b { font-size: 1.6rem; color: var(--blue-light); }
+.total b { font-size: 1.6rem; font-weight: 800; }
 #pay { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 50px; }
 button.danger { margin-top: 10px; color: var(--red); background: none; border-color: #a34450; }
-button.danger:hover { background: #321620; }
+button.danger:hover { background: var(--red-back); }
 #payment-form .hint { margin: 16px 0 0; text-align: center; }
 #payment-error:empty { display: none; }
 .result { display: block; width: 92px; height: 92px; margin: 12px auto 20px; padding: 20px; fill: none; stroke: #fff; stroke-width: 2;
   stroke-linecap: round; stroke-linejoin: round; border-radius: 50%; }
-.good { background: #1fae5a; box-shadow: 0 0 0 10px #123a2c; }
-.bad { background: #e5484d; box-shadow: 0 0 0 10px #3a1c28; }
+.good { background: #1fae5a; box-shadow: 0 0 0 10px var(--green-back); }
+.bad { background: #e5484d; box-shadow: 0 0 0 10px var(--red-back); }
 #held:not(.ended) .result, .ended :is(.journey, #held-details) { display: none; }
 #held.ended { grid-template-columns: minmax(0, 1fr); text-align: center; }
 .ended h3 { font-size: 1.7rem !important; }
