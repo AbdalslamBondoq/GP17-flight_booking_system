@@ -33,3 +33,4 @@ The summary of every task is in [`docs/ai_development_log.md`](../docs/ai_develo
 | [v1.0.0-role-sequence-diagrams.md](v1.0.0-role-sequence-diagrams.md) | v1.0.0 | Sequence diagrams of the administrator and the System Manager |
 | [v1.0.0-alwaysdata-deployment.md](v1.0.0-alwaysdata-deployment.md) | v1.0.0 | Online version on alwaysdata |
 | [v1.0.0-design-notation.md](v1.0.0-design-notation.md) | v1.0.0 | Notation of the requirements and diagrams |
+| [v1.0.0-not-found-page.md](v1.0.0-not-found-page.md) | v1.0.0 | Page for unknown addresses, missing tests, and automatic test run |

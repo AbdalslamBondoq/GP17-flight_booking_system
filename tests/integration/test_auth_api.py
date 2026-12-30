@@ -89,6 +89,14 @@ def test_deactivated_admin_loses_access_until_activated_again(manager, client):
     assert log_in(client, ADMIN).status_code == 200
 
 
+def test_two_admins_cannot_have_the_same_email(manager):
+    manager.post("/api/admins", json=ADMIN)
+    answer = manager.post("/api/admins", json=ADMIN | {"name": "Second"})
+    assert answer.status_code == 409
+    assert "already registered" in answer.json()["detail"]
+    assert len(manager.get("/api/admins").json()) == 1
+
+
 def test_unknown_admin_is_reported(manager):
     assert manager.patch("/api/admins/999", json={"name": "X"}).status_code == 404
 

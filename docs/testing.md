@@ -71,6 +71,8 @@ This document describes how the system is tested and records the test results fo
 | A customer books and pays with the keyboard only | FR-07, FR-09, FR-10 | System | v1.0.0 |
 | All text of the printed e-ticket can be read on white paper | FR-10 | System | v1.0.0 |
 | The System Manager refreshes, filters, and opens the next page of the users and bookings | FR-17 | System | v1.0.0 |
+| An unknown address shows a page with a link to the first page, also in the nginx container | Usability | Unit, system | v1.0.0 |
+| A failed check of the seat holds does not stop the background task | FR-08 | Component | v1.0.0 |
 
 ## 4. Results by Version
 
@@ -82,6 +84,8 @@ This document describes how the system is tested and records the test results fo
 | v0.4.0 | 97 | 97 | 0 | 4 unit, 33 component, 58 integration, 2 system, including the 75 tests of v0.3.0. One integration test sends two simultaneous requests for the same seat four times, and only one request obtains the hold each time. The seat map and booking pages were also checked in Chrome at 360 px and 1280 px. |
 | v0.5.0 | 125 | 125 | 0 | 5 unit, 47 component, 68 integration, 5 system, including the 97 tests of v0.4.0. One integration test sends two simultaneous payments for the same booking four times, and only one is accepted each time. The payment and e-ticket pages were also checked in Chrome at 360 px and 1280 px. |
 | v0.6.0 | 168 | 168 | 0 | 11 unit, 67 component, 80 integration, 10 system, including the 125 tests of v0.5.0. The refund is tested exactly 14 days before departure and one second on each side. One integration test sends two simultaneous cancellations for the same booking four times, and only one is accepted each time. The My Bookings page was also checked in Chrome at 360 px and 1280 px. |
-| v1.0.0 | 228 | 228 | 0 | 15 unit, 77 component, 88 integration, 48 system, including the 168 tests of v0.6.0. The first check of all pages with long names and cities found search results and a flights table wider than the window, and broken button texts in the administrators table. These problems were corrected. The new system tests fail with the earlier pages and pass with the corrected ones. All tests were run again after the new page design, the change of the search, and the lists of users and bookings. The new lists were also checked in Chrome at widths from 360 px to 1920 px. A later check of the new design found two problems: the printed e-ticket had pale text on white paper, and the keyboard position was lost when a booking step opened. Both were corrected and have their own system tests. |
+| v1.0.0 | 232 | 232 | 0 | 16 unit, 78 component, 89 integration, 49 system, including the 168 tests of v0.6.0. The first check of all pages with long names and cities found search results and a flights table wider than the window, and broken button texts in the administrators table. These problems were corrected. The new system tests fail with the earlier pages and pass with the corrected ones. All tests were run again after the new page design, the change of the search, and the lists of users and bookings. The new lists were also checked in Chrome at widths from 360 px to 1920 px. A later check of the new design found two problems: the printed e-ticket had pale text on white paper, and the keyboard position was lost when a booking step opened. Both were corrected and have their own system tests. |
+
+GitHub runs all tests for every pull request (`.github/workflows/tests.yml`).
 
 For each working version, record the `pytest` summary, explain any failure and how it was fixed, and link the pull request.
