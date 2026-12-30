@@ -275,10 +275,10 @@ button.danger:hover { background: var(--red-back); }
 #ticket h2 { margin: 0; font-size: 1.9rem; }
 #ticket-text:empty { margin: 0 0 12px; }
 .strip { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--head); border: 1px solid var(--line);
-  border-radius: 14px; text-align: left; }
+  border-radius: var(--radius); overflow: hidden; text-align: left; }
 .strip .journey { background: none; border: 0; }
-.strip > :last-child { padding: 20px 28px; border-left: 1px dashed var(--edge); }
-#ticket-number { margin: 2px 0; font-size: 1.4rem; font-weight: 700; letter-spacing: .02em; }
+.strip > :last-child { padding: 20px 28px; background: var(--stub); border-left: 2px dashed var(--edge-soft); }
+#ticket-number { margin: 2px 0; font-size: 1.4rem; font-weight: 800; letter-spacing: .02em; }
 #ticket-details { grid-template-columns: auto 1fr auto 1fr; gap: 10px 20px; margin: 24px 8px; text-align: left; }
 #ticket .actions { justify-content: center; }
 #ticket .actions button { width: auto; }
@@ -345,7 +345,7 @@ footer .icon { color: var(--act); }
   .filters { grid-template-columns: minmax(0, 1fr); }
   #flight-form, #flight-details { display: block; }
   #held, .strip { grid-template-columns: minmax(0, 1fr); }
-  .strip > :last-child { border-left: 0; border-top: 1px dashed var(--edge); }
+  .strip > :last-child { border-left: 0; border-top: 2px dashed var(--edge-soft); }
   #ticket { padding: 24px 16px; }
   #ticket-details { grid-template-columns: auto 1fr; }
   .picture { margin-bottom: 16px; }
@@ -355,7 +355,7 @@ footer .icon { color: var(--act); }
 
 @media print {
   /* The light colors of the dark page cannot be read on white paper. */
-  :root { --text: #000; --muted: #444; --line: #888; --edge: #888; --blue-light: #1d4ed8; }
+  :root { --text: #000; --muted: #444; --line: #888; --edge: #888; --edge-soft: #888; --stub: #fff; --blue-light: #1d4ed8; }
   header, footer, .back, #message, #ticket .actions { display: none; }
   body, .card, .strip { color: #000; background: #fff; box-shadow: none; }
 }
