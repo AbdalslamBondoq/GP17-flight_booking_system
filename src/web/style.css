@@ -23,22 +23,21 @@ body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; font
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Header */
-header { position: sticky; top: 0; z-index: 2; background: rgb(5 11 24 / 88%); border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px); }
+header { position: sticky; top: 0; z-index: 2; background: #0a0e16; }
 .bar { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between;
   max-width: 1312px; margin: 0 auto; padding: 12px 16px; }
-.brand { display: flex; gap: 8px; align-items: center; font-size: 1.3rem; letter-spacing: -.02em; }
+.brand { display: flex; gap: 8px; align-items: center; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
 .brand svg { width: 28px; fill: var(--act); transform: rotate(45deg); }
 nav, #account, .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 #account { gap: 12px; overflow-wrap: anywhere; }
 #account span { flex: 1 1 0; min-width: 90px; max-width: 260px; line-height: 1.25; }
 #account small { display: block; color: var(--muted); }
-.avatar { width: 38px; height: 38px; padding: 9px; color: var(--blue-light); background: #10214a; border-radius: 50%; }
+.avatar { width: 38px; height: 38px; padding: 9px; color: var(--act-ink); background: var(--act); border-radius: 50%; }
 nav.tabs { gap: 4px 28px; }
-nav.tabs button { padding: 8px 0; font-weight: 500; color: #c3cfe6; background: none; border: 0;
-  border-bottom: 2px solid transparent; border-radius: 0; }
+nav.tabs button { padding: 8px 0; font-weight: 600; color: #c8d0dd; background: none; border: 0;
+  border-bottom: 3px solid transparent; border-radius: 0; }
 nav.tabs button:hover { color: #fff; }
-nav.tabs button[aria-current] { color: var(--blue-light); border-color: var(--act); }
+nav.tabs button[aria-current] { color: #fff; border-color: var(--act); }
 
 /* On wide windows the links are in the middle of the bar. */
 @media (min-width: 1101px) {
