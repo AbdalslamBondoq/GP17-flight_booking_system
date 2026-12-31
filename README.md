@@ -70,6 +70,8 @@ The architecture is explained in [docs/architecture.md](docs/architecture.md).
 | v0.5.0-design / v0.5.0 | Simulated payment, booking confirmation, and e-tickets | Implemented, tested, and reviewed |
 | v0.6.0-design / v0.6.0 | My Bookings, cancellation, refunds, and confirmation notifications | Implemented, tested, and reviewed |
 | v1.0.0 | Final integrated release, responsive pages, and complete workflow tests | Implemented, tested, and reviewed |
+| v1.0.1 | Documentation update of the prompt records. The application code does not change. | Released |
+| v1.0.2 | README update: version table and commit counts. The application code does not change. | Released |
 
 Details are in [docs/incremental_development_plan.md](docs/incremental_development_plan.md).
 
@@ -78,7 +80,7 @@ Details are in [docs/incremental_development_plan.md](docs/incremental_developme
 | Team member | Main responsibility | Commits |
 |---|---|---|
 | Abdullah Jaber | Project description, requirement IDs, component and deployment diagrams, traceability matrix, use case descriptions; user accounts (v0.1.0), seat booking (v0.4.0), and the final release (v1.0.0) | 238 |
-| Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0), payment (v0.5.0), deployment with Docker, and the lists of users and bookings (v1.0.0) | 225 |
-| Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0), online deployment, and the check of the page design (v1.0.0) | 233 |
+| Ahmad Ababneh | State, class, ER, activity, and sequence diagrams; design consistency reviews; flight administration (v0.2.0), payment (v0.5.0), deployment with Docker, and the lists of users and bookings (v1.0.0) | 226 |
+| Abdusalam Bondoq | Repository setup, initial requirements, C4 diagrams, incremental plan; flight search (v0.3.0) and booking management (v0.6.0), online deployment, and the check of the page design (v1.0.0) | 237 |
 
-Commit counts are the commits on the `main` branch, including merge commits, as of 31 December 2026, including the pull requests of v1.0.0. They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
+Commit counts are the commits on the `main` branch, including merge commits, as of 31 December 2026, including the pull requests of v1.0.0, v1.0.1, and v1.0.2. They are taken from `git shortlog -sne main`, with each member's GitHub account and local Git names added together, and are updated at each tagged release. Commit count alone does not measure the quality of a contribution.
